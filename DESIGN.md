@@ -418,6 +418,8 @@ Each katori:
 - Label: nutrient name (caption, `ink2`) above the centre, amount used (Anek 600, 15, `ink`) below it.
 - Physicality: a soft contact shadow under each katori (ink at 7 %, 1.6 pt down), a white highlight arc on the upper-left of its lip, and a white inner lip line on the plate rim. Dark mode lowers each to a faint glint.
 
+**Near is judged against the meals still to come.** A katori turns near when what is left today is less than the allowances of the usual meals still ahead (so 85 % at 1 PM is near, while 90 % at 9:30 PM after dinner is simply a day that landed on target). After the last usual meal, only the over state shows. The engine owns this calculation; the plate only draws it.
+
 | State | Fill | Meniscus | Rim | Text cue (under the plate) |
 |---|---|---|---|---|
 | Under 80 % | `broth` | `ink2` | `rule` | none |
@@ -520,7 +522,7 @@ Button labels are verbs first: "Check my lunch", "Log it", "Use this swap", "Ask
 
 ### 8.7 Charts
 
-Swift Charts, `ink2` marks, budget as a dashed `rule` line, lab results as `pen` point marks with labels on the same timeline. Every chart has an `accessibilityChartDescriptor` (audio graph) and a one-line text summary above it ("Potassium stayed under budget on 5 of 7 days").
+Swift Charts, `ink2` marks, budget as a dashed `ink3` line with its value labelled (a `rule`-coloured line disappears on white), a day over budget drawn with a 2 pt `skip` outline plus the word "Over" (never colour alone), lab results as `pen` point marks with labels on the same timeline. Every chart has an `accessibilityChartDescriptor` (audio graph) and a one-line text summary above it ("Potassium stayed under budget on 5 of 7 days").
 
 ---
 
@@ -751,7 +753,7 @@ Notifications are for medicines and caregivers. Everything else is opt-in and ra
 | Evening summary | Off | Passive | One a day, at the time chosen | "Thursday: potassium stayed under your limit." |
 | Rhythm at risk | Off (opt-in, flagged) | Passive | At most one a week | See section 15.4 |
 
-Rules: quiet hours apply to everything except medicine reminders the person scheduled inside them; no marketing pushes ever; no notification mentions a lab value or a condition on the lock screen unless the person turned on detailed previews (default previews say "Medicine reminder" or "Alert about Mummy"). Notification channel health is a release metric: the share of people who turn notifications off within 30 days is watched alongside retention.
+Rules: quiet hours apply to everything except medicine reminders the person scheduled inside them and urgent help events, which always come through; a caregiver can also turn on "Safety alerts during quiet hours" so a Skip today alert does not wait until morning (default off, an open decision); no marketing pushes ever; no notification mentions a lab value or a condition on the lock screen unless the person turned on detailed previews (default previews say "Medicine reminder" or "Alert about Mummy"). Notification channel health is a release metric: the share of people who turn notifications off within 30 days is watched alongside retention.
 
 ---
 
@@ -991,4 +993,6 @@ Builds with zero warnings; light, dark and AX5 screenshots reviewed; Hindi strin
 5. Free plan check limit: when three full checks are used, the log sheet says so before the next check, and safety checks still run. Is a partial check (safety rules only) acceptable as the free fourth check?
 6. Recipe photography: commission real top-down photographs on steel thalis, or stay typographic at launch (the boards are typographic).
 7. App icon: the boards include a draft (steel thali on pen-deep blue). A proper logo brief is a separate piece of work.
-8. Allow pixlpin.com in the environment's network settings if you want its references reviewed in the next pass.
+8. Caregiver alerts at night: should Skip today alerts wait for the caregiver's quiet hours (current default), or break through like urgent help?
+9. Family sharing and plans: when Kamla is on Free and Priya pays for Plus, does Priya's plan cover sharing (the boards assume yes)?
+10. Allow pixlpin.com in the environment's network settings if you want its references reviewed in the next pass.
