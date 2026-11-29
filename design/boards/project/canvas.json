@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-11-29T09:55:47Z"
+  "at": "2026-11-29T11:34:36Z"
  },
  "title": "VeenaAI iOS design v2",
  "launch": {
@@ -412,8 +412,18 @@
    "radius": 44,
    "is_interactive": true
   },
-  "barcode.dc.html": {
+  "barcode-notfound.dc.html": {
    "x": 3290,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Scan a packet: barcode not found",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "barcode.dc.html": {
+   "x": 3760,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -423,7 +433,7 @@
    "is_interactive": true
   },
   "menu.dc.html": {
-   "x": 3760,
+   "x": 4230,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -433,7 +443,7 @@
    "is_interactive": true
   },
   "search.dc.html": {
-   "x": 4230,
+   "x": 4700,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -829,8 +839,18 @@
    "radius": 44,
    "is_interactive": true
   },
-  "verdict-ax5.dc.html": {
+  "portion-hi-ax5.dc.html": {
    "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Hindi confirm portion at AX5 text size",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-ax5.dc.html": {
+   "x": 3290,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -879,6 +899,7 @@
   "voice.dc.html",
   "voice-confirm.dc.html",
   "barcode-scan.dc.html",
+  "barcode-notfound.dc.html",
   "barcode.dc.html",
   "menu.dc.html",
   "search.dc.html",
@@ -921,6 +942,7 @@
   "today-hi.dc.html",
   "verdict-hi.dc.html",
   "verdict-hi-ax3.dc.html",
+  "portion-hi-ax5.dc.html",
   "verdict-ax5.dc.html"
  ],
  "notes": {
@@ -953,7 +975,7 @@
    "y": 0,
    "text": "Check a meal: photo, voice, label, menu, search, verdict",
    "kind": "title1",
-   "maxW": 4620,
+   "maxW": 5090,
    "page": "check"
   },
   "kitchen-title": {
@@ -993,7 +1015,7 @@
    "y": 0,
    "text": "Every person, every mode: dark, Hindi and the largest text",
    "kind": "title1",
-   "maxW": 3210,
+   "maxW": 3680,
    "page": "modes"
   },
   "system-read": {

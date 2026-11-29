@@ -5,7 +5,7 @@
  --pen:#2539A6;--penDeep:#18246F;--onPen:#FFFFFF;--penWash:rgba(37,57,166,.10);
  --go:#16794A;--goFill:#1E9A5C;--less:#8F5300;--lessFill:#E19A0C;--skip:#B3261E;--skipFill:#DC3B2E;--ask:#555C59;
  --onGo:#FFFFFF;--onLess:#17191A;--onSkip:#FFFFFF;--onAsk:#FFFFFF;
- --broth:rgba(23,25,26,.12);--brothNear:rgba(225,154,12,.30);--brothOver:rgba(220,59,46,.24);
+ --broth:rgba(23,25,26,.12);--brothNear:rgba(23,25,26,.20);--brothOver:rgba(23,25,26,.30);--sos:#D70015;--recDot:#FF3B30;
  --plateRim:#DADEDA;--plateHi:#FAFBFA;--plateEdge:#C4CAC6;--bowl:#EDEFEC;
  --fillSeg:rgba(118,124,121,.14);--fillTog:rgba(118,124,121,.22);--tabSel:rgba(118,124,121,.15);
  --glass:rgba(250,251,250,.80);--glassEdge:0 0 0 .5px rgba(23,25,26,.10),0 8px 28px rgba(23,25,26,.10);
@@ -22,7 +22,7 @@
  --pen:#86A8FF;--penDeep:#C9D6FF;--onPen:#121413;--penWash:rgba(134,168,255,.18);
  --go:#5FD39A;--goFill:#2FA46B;--less:#F5B94F;--lessFill:#C9860A;--skip:#FF8A80;--skipFill:#D9483D;--ask:#A7AEAA;
  --onGo:#121413;--onLess:#121413;--onSkip:#121413;--onAsk:#121413;
- --broth:rgba(242,243,241,.14);--brothNear:rgba(201,134,10,.34);--brothOver:rgba(217,72,61,.30);
+ --broth:rgba(242,243,241,.14);--brothNear:rgba(242,243,241,.22);--brothOver:rgba(242,243,241,.32);--sos:#D70015;--recDot:#FF453A;
  --plateRim:#262A29;--plateHi:#3A3F3D;--plateEdge:#4A514E;--bowl:#202423;
  --fillSeg:rgba(118,124,121,.24);--fillTog:rgba(118,124,121,.34);--tabSel:rgba(160,166,163,.16);
  --glass:rgba(32,35,34,.78);--glassEdge:0 0 0 .5px rgba(255,255,255,.10),0 8px 28px rgba(0,0,0,.40);
@@ -202,23 +202,23 @@
 .pl-bed{fill:var(--surface)}
 .pl-bedline{fill:none;stroke:var(--rule);stroke-width:1}
 .k-rim{fill:var(--plateHi);stroke:var(--plateEdge);stroke-width:1.5}
-.k-rim.over{stroke:var(--skip);stroke-width:2}
+.k-rim.over{stroke:var(--ink);stroke-width:2.5}
 .k-rim.nobudget{stroke-dasharray:3 3}
 .k-bowl{fill:var(--bowl)}
 .k-shadow{fill:rgba(23,25,26,.07)}.scr.dark .k-shadow{fill:rgba(0,0,0,.45)}
 .k-hi{fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round}.scr.dark .k-hi{stroke:rgba(255,255,255,.16)}
 .pl-lip{fill:none;stroke:#fff;stroke-width:1.2}.scr.dark .pl-lip{stroke:rgba(255,255,255,.07)}
 .pl-lathe{fill:none;stroke:var(--rule);stroke-width:.7;opacity:.8}
-.k-g{stroke-width:1.5;stroke-dasharray:2 2}.k-g.go{stroke:var(--go)}.k-g.less{stroke:var(--less)}.k-g.skip{stroke:var(--skip)}.k-g.ask{stroke:var(--ink2)}
+.k-g{stroke-width:1.5;stroke-dasharray:2 2}.k-g.go,.k-g.ask{stroke:var(--ink2)}.k-g.less,.k-g.skip{stroke:var(--ink);stroke-width:2}
 .k-f0{fill:var(--broth)}.k-f1{fill:var(--brothNear)}.k-f2{fill:var(--brothOver)}
-.k-m0{stroke:var(--ink2);stroke-width:1.75}.k-m1{stroke:var(--less);stroke-width:2}.k-m2{stroke:var(--skip);stroke-width:2}
+.k-m0{stroke:var(--ink2);stroke-width:1.75}.k-m1{stroke:var(--ink);stroke-width:2.5}.k-m2{stroke:var(--ink);stroke-width:2.5}
 .k-name{fill:var(--ink2);font:500 12px var(--text)}
 .k-val{fill:var(--ink);font:600 15px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums}
 .p-fig{fill:var(--ink);font:600 40px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .p-unit{fill:var(--ink2);font:500 15px var(--text)}
 .p-cap{fill:var(--ink2);font:400 13px var(--text)}
 .hatch line{stroke-width:1.25}
-.hatch.go line{stroke:var(--go)}.hatch.less line{stroke:var(--less)}.hatch.skip line{stroke:var(--skip)}.hatch.ask line{stroke:var(--ink2)}
+.hatch.go line,.hatch.ask line{stroke:var(--ink2)}.hatch.less line,.hatch.skip line{stroke:var(--ink);stroke-width:1.6}
 .stop-a{stop-color:var(--plateHi)}.stop-b{stop-color:var(--plateRim)}
 .fillrise{animation:fillRise 600ms var(--ease) both}
 @keyframes fillRise{from{transform:translateY(var(--from,0px))}to{transform:none}}
@@ -293,7 +293,7 @@
  background:linear-gradient(#2B2F2E,#1E2221);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 3px 8px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.6);transition:transform 160ms var(--ease)}
 .rb2:active .rbtn{transform:scale(.95)}
 .rbtn.big{width:78px;height:78px;border-radius:39px}
-.rbtn .rdot{position:absolute;bottom:9px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--dvPen)}
+.rbtn .rdot{position:absolute;bottom:9px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--recDot)}
 .shutter{width:78px;height:78px;border-radius:39px;box-shadow:inset 0 0 0 4px var(--dvInk);display:flex;align-items:center;justify-content:center}
 .shutter::after{content:"";width:62px;height:62px;border-radius:31px;background:var(--dvInk)}
 .u-pen{background-image:linear-gradient(var(--dvPen),var(--dvPen));background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:2px;animation:uDraw 360ms var(--ease) both}
@@ -301,6 +301,30 @@
 .dev .k-name{fill:var(--dvInk2)}
 @media (prefers-reduced-motion:reduce){.cpanel,.dev,.greyed{animation:fadeIn 200ms both}.u-pen{animation:none}}
 
+
+/* emergency call (system convention, urgent help only) */
+.btnsos{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 20px;border-radius:12px;font:600 17px/1 var(--text);background:var(--sos);color:#fff!important;text-decoration:none!important}
+/* household-measure stepper (DESIGN.md 8.3) */
+.stp{display:flex;align-items:center;height:56px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.stp .sb2b{width:56px;height:56px;display:flex;align-items:center;justify-content:center;color:var(--pen);flex:none}
+.stp .sv{flex:1;text-align:center;font:600 22px/1 var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stp .sv small{font:500 15px/1 var(--text);color:var(--ink2);margin-left:4px}
+.units{display:flex;gap:6px;flex-wrap:wrap}
+.units>span{height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:4px;font:500 15px/1 var(--text);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ruleStrong)}
+.units>.on{background:var(--penWash);color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
+/* rolling digits: a column that rolls up once (timer, barcode number) */
+.roll{display:inline-block;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
+.roll>span{display:block;animation:rollUp 520ms var(--ease) both}
+.roll>span>b{display:block;height:1em;font-weight:inherit}
+@keyframes rollUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.roll>span{animation:none;transform:translateY(-50%)}}
+/* provenance line: who set it and when */
+.prov{display:block;font:400 13px/18px var(--text);color:var(--pen)}
+/* hand-drawn pen annotation */
+.anno{position:absolute;color:var(--pen);font:500 14px/18px var(--text);white-space:nowrap}
+.anno svg{position:absolute;overflow:visible}
+
+svg.ghost{overflow:visible}
 /* misc */
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center;font:600 15px/1 var(--disp);font-stretch:90%;flex:none;box-shadow:inset 0 0 0 1px var(--rule)}
 .hairline{height:1px;background:var(--rule)}

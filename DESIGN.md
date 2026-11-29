@@ -74,6 +74,7 @@ All nutrient values, lab values, limits and medicine rules shown in this file an
 4. **Dark pen.** #8DA0FF read as lavender on the warm-black ground; it is now #86A8FF (hue 223°), with better contrast.
 5. **Plans placement.** FLOW says show the price right after the first win; the brief says never on clinical screens or during a check. Resolution: one plans screen at the end of first run, after the personalised budgets (a win that is not a verdict), with "Continue with Free" given equal weight. Never adjacent to a verdict.
 6. **Streaks.** The brief bans streaks; the STREAK carousel and your note ask for one. Resolution: Rhythm (section 15). It passes the STREAK filter, counts checking rather than eating well, never appears on a clinical screen, and ships behind `FeatureFlags.rhythm` for half of new users.
+8. **Founder's Pixlpin review (November 2026).** Katoris are always grey (no amber or red tints); the capture menu is a single column of labelled rows; confirm sheets use household-measure steppers with a live verdict and a plate-level answer; who set each target and when is shown in pen; the emergency call and the recording dot keep their system red.
 7. **Check a meal button.** Implemented as the tab bar's bottom accessory on iOS 26 and later (a full-width labelled button above the tabs), with a floating labelled button as the iOS 17 to 25 fallback. Its label names the person being checked for ("Check a meal for Mummy" in caregiver mode).
 
 ---
@@ -141,12 +142,14 @@ Defined in `DesignSystem/Resources/Colors.xcassets` with Any and Dark appearance
 | `skipFill` | #DC3B2E | #D9483D | Skip today glyph fill |
 | `ask` | #555C59 | #A7AEAA | Ask first text and glyph fill |
 | `broth` | ink at 12 % | ink at 14 % | Katori fill when not near or over |
-| `brothNear` | lessFill at 30 % | lessFill at 34 % | Katori fill in the near state (what is left won't cover the meals still ahead) |
-| `brothOver` | skipFill at 24 % | skipFill at 30 % | Katori fill above 100 % |
+| `brothNear` | ink at 20 % | ink at 22 % | Katori fill in the near state (what is left won't cover the meals still ahead) |
+| `brothOver` | ink at 30 % | ink at 32 % | Katori fill above 100 % |
+| `sos` | #D70015 | #D70015 | The emergency call button on urgent help, and nothing else (Apple's increased-contrast system red; white text 5.38:1) |
 
 Rules:
 - Neutrals carry the app. Count the pen on a screen: one primary button, selection, links, and edits. If more than that is blue, something is wrong.
-- Verdict colours appear only with a verdict, and always with their shape and word. The katori near and over tints are the one exception the brief allows, and they always carry a text cue ("Near today's limit").
+- Verdict colours appear only with a verdict, and always with their shape and word. Katoris are always steel grey: near and over are shown by a darker grey, an ink meniscus or rim and a text cue ("Near today's limit"), never by amber or red. This overrides the master prompt's 80 % amber and 100 % red tints (founder decision, after the Pixlpin review), so green, amber and red only ever mean a verdict. Verified sources are marked with a grey `checkmark.seal` or a text tag, never a green check.
+- Two system conventions keep their red, small and far from any verdict: the recording dot (5 pt, system red) and the emergency call button on urgent help (`sos`).
 - Nothing else gets colour: no category colours, no coloured icons, no coloured section headers, no purple anywhere.
 - Dark mode is designed, not inverted: the ground is a warm-black steel, cards lift by lightness (not shadow), pen lightens to stay legible, fills deepen so glyphs keep their weight.
 
@@ -424,8 +427,8 @@ Each katori:
 | State | Fill | Meniscus | Rim | Text cue (under the plate) |
 |---|---|---|---|---|
 | Not near (enough left for the meals ahead) | `broth` | `ink2` | `rule` | none |
-| Near (less left than the meals ahead need) | `brothNear` | `less` | `rule` | "Potassium is near today's limit." |
-| Over 100 % | `brothOver` | `skip` | `skip` 2 pt | "Potassium is over today's limit." |
+| Near (less left than the meals ahead need) | `brothNear` (darker grey) | `ink`, 2.5 pt | `rule` | "Potassium is near today's limit." |
+| Over 100 % | `brothOver` (darkest grey) | `ink`, 2.5 pt | `ink` 2.5 pt | "Potassium is over today's limit." |
 | No budget yet | empty bowl | none | `rule` dashed | "Add a lab report to set this." |
 
 The centre number is chosen by the engine: the nutrient with the least room left relative to its budget, weighted toward the most fragile organ (kidney before heart before metabolic). It shows what is **left**, because Kamla's question is "what can I still eat?".
@@ -436,7 +439,7 @@ Performance: the plate redraws only when the day's totals change; katori fill an
 
 ### 7.3 Ghost portion
 
-On the verdict screen and in swaps, a row of mini katoris (one per tracked nutrient) shows today's fill plus what this meal would add, drawn as a **ballpoint hatch**: 45° lines, 1.25 pt, 5 pt apart, clipped to the band between the current level and the projected level, topped by a dashed line. The hatch takes the colour of that nutrient's result for this meal: `ink2` within 80 % of the meal allowance, `less` up to 100 %, `skip` above. So the nutrient that decided the verdict stands out without a legend, even when the day as a whole has room. If the projection passes 100 %, the hatch continues to the rim and the rim takes the over state. When the person taps Log it, the hatch turns into solid fill with one `.smooth` spring (section 9.4). This makes "what will this do to my day" visible before eating, which no text can do as fast.
+On the verdict screen and in swaps, a row of mini katoris (one per tracked nutrient) shows today's fill plus what this meal would add, drawn as a **ballpoint hatch**: 45° lines, 1.25 pt, 5 pt apart, clipped to the band between the current level and the projected level, topped by a dashed line. The hatch is always grey: `ink2` for nutrients within 80 % of the meal allowance, and a heavier `ink` hatch (1.6 pt) for the nutrient that decides the verdict, so it stands out without any colour or legend. If the projection passes 100 %, the hatch continues to the rim and the rim takes the over state. When the person taps Log it, the hatch turns into solid fill with one `.smooth` spring (section 9.4). This makes "what will this do to my day" visible before eating, which no text can do as fast.
 
 ### 7.4 Recipe card
 
@@ -452,7 +455,7 @@ A printed recipe with the kitchen's edits written over it in ballpoint blue.
 
 ### 7.5 Range band
 
-For lab values. A 12 pt tall track in `surface2` with radius 6; the person's target zone as a `rule`-outlined band filled with `broth`; the reading as an 18 pt `ink` marker (a vertical 3 pt bar with a 7 pt dot on top), the value printed above the marker. Values outside the track clamp to the ends with a small arrow. Endpoints labelled under the track in `caption`. If the doctor set the range, the zone outline is `pen` and a footnote names them. VoiceOver: "Potassium 5.2 millimoles per litre, on 9 November. Your range is 3.5 to 5.0. Above range."
+For lab values. A 12 pt tall track in `surface2` with radius 6; the person's target zone as a `rule`-outlined band filled with `broth`; the reading as an 18 pt `ink` marker (a vertical 3 pt bar with a 7 pt dot on top), the value printed above the marker. Values outside the track clamp to the ends with a small arrow. Endpoints labelled under the track in `caption`. If the doctor set the range, the zone outline is `pen` and a footnote names them. The person's own reading carries a pen annotation, "you, 9 November", with a short hand-drawn arrow to the marker (a stroke like a ballpoint, not a handwriting font). Where a doctor's target replaces a standard value, the standard value stays visible, struck through in pen, with the doctor's value beside it in pen, exactly like the recipe card's edits. VoiceOver: "Potassium 5.2 millimoles per litre, on 9 November. Your range is 3.5 to 5.0. Above range."
 
 ### 7.6 Veena, the guide
 
@@ -483,6 +486,10 @@ Press: scale 0.97 and `penDeep` fill, `.snappy(duration: 0.18)`, on touch-down; 
 
 Button labels are verbs first: "Check my lunch", "Log it", "Use this swap", "Ask Dr Mehta", "Confirm 4 values".
 
+### 8.1b Who set it, and when
+
+Every clinician target, budget change and medicine carries a provenance line in `pen`, `footnote`: who set it, when, and who entered it ("Set by Dr Mehta on 12 October. Entered by Priya on 13 October."; "Updated 23 November by Priya."). In a family app, knowing who changed what is part of trust. The same line appears in the verdict breakdown next to the target it used.
+
 ### 8.2 Rows and lists
 
 - **Standard row:** 52 min height, 16 horizontal padding, optional 32-point leading symbol tile (`surface2`, radius 8, symbol in `ink`), title in `body`, secondary line in `subheadline` `ink2`, trailing value or chevron.
@@ -497,7 +504,7 @@ Button labels are verbs first: "Check my lunch", "Log it", "Use this swap", "Ask
 - **Toggle chip:** capsule, selected = `penWash` fill, `pen` label, a leading checkmark; unselected = `surface` fill with a `rule` edge. Selection never relies on colour alone: the check carries it.
 - **Segmented control:** system `Picker(.segmented)`, used for language, nutrient picker on Week, portion sizes.
 - **Toggle:** system `Toggle`, tinted `pen`, not green (green means Go ahead here).
-- **Stepper for portions:** a custom control showing household measures: `½`, `1`, `1½`, `2` katori as a segmented row plus "Other" for a custom amount. Each option 44 high.
+- **Household-measure stepper:** a 56-point control (− value unit +) that moves in half steps, with the measure chosen from capsule chips above it (katori, roti, glass, spoon, piece). No keypad: typing "0.5" is hard for older users. At AX5 the stepper grows to 104 points and the measure chips stack as a list.
 
 ### 8.4 Cards and wells
 
@@ -577,18 +584,20 @@ Every way of logging food (camera, barcode, photos from the library, voice) uses
 | Phase | What the surface is | What happens around it |
 |---|---|---|
 | 0. Closed | The Check a meal accessory, a pen capsule above the tab bar | Normal screen |
-| 1. Menu | The capsule grows upward from its own position into a white panel, inset 8 pt, corner radius concentric with the display (about 40 pt). Inside: "Check my lunch", the usual dishes as chips, six tools in a 3 × 2 grid (large line symbols with a small plus badge, each with its label: Take a photo, Scan a packet, From your photos, Say it, Restaurant menu, Search dishes), the free-check line and a close button in the bottom-right corner | The screen behind fades to grey (saturation to 0, brightness down 6 %) and stops taking touches; tapping it closes the panel. The tab bar slides down under the panel |
-| 2a. Voice | The panel's fill cross-fades to near-black and it grows to fit a recorder: an inset display holding the live transcript (recognised foods underlined in pen as they are heard), a pen playhead needle with dots at both ends, the waveform growing to its left, a dotted line ahead of it, the timer in tabular figures and "Listening in Hindi". Under the display, three raised round buttons with labels: Done, Pause (a pen dot under it while recording), Delete | Recording starts on tap, not on hold: easier for older hands. No looping animation except the real waveform |
-| 2b. Camera | The panel turns dark and grows to almost the full screen; its display becomes the live viewfinder with the circular plate guide and the size hint. Buttons: Flash, the shutter (a large ring), Photos | The camera session starts when the morph lands, so the morph never stutters; until then the display shows the last frame or a neutral dark |
-| 2c. Barcode | Dark, medium height. The display shows the viewfinder with the playhead turned horizontal as the scan line. When a code is read the line settles on it and the product name appears in the display. Buttons: Torch, Pause, Type the number | If no barcode is found in 8 seconds, the display offers "Read the label instead" |
+| 1. Menu | The capsule grows upward from its own position into a white panel, inset 8 pt, corner radius concentric with the display (about 40 pt). Inside: "Check my lunch", the usual dishes as chips, then the six tools as a single column of 56-point rows, each an SF Symbol in a tile, its label and a one-line hint (Take a photo, Scan a packet, From your photos, Say it, Restaurant menu, Search dishes). A grid of icons breaks at AX5 and in Devanagari, so it is never used. Then the free-check line and a close button in the bottom-right corner | The screen behind fades to grey (saturation to 0, brightness down 6 %) and stops taking touches; tapping it closes the panel. The tab bar slides down under the panel |
+| 2a. Voice | The panel's fill cross-fades to near-black and it grows to fit a recorder: an inset display holding the live transcript in Hind (recognised foods underlined in pen as they are heard; tap a word to fix it), a pen playhead needle with dots at both ends, the waveform growing to its left, a dotted line ahead of it, the timer in tabular figures whose digits roll into place, and "Listening in Hindi". Under the display, three raised round buttons with labels: Done, Pause (a small system-red dot under it while recording), Delete. Delete sits at the far end from Done and is undone from a toast ("Recording deleted. Undo"), never confirmed with a dialog | Recording starts on tap, not on hold: easier for older hands. No looping animation except the real waveform |
+| 2b. Camera | The panel turns dark and grows to almost the full screen; its display becomes the live viewfinder with the circular plate guide and the size hint. A segmented control inside the card switches between Dish, Barcode and Nutrition label without going back to the menu (many Indian packets are not in barcode databases, so the label is the fallback that matters). Buttons: Flash, the shutter (a large ring), Photos | The camera session starts when the morph lands, so the morph never stutters; until then the display shows the last frame or a neutral dark |
+| 2c. Barcode | Dark, medium height. The display shows the viewfinder with the playhead turned horizontal as the scan line. When a code is read the line settles on it, the barcode number rolls into place digit by digit, and the product name appears in the display. Buttons: Torch, Pause, Type it | If the code is unknown, the display says "We don't know this barcode yet" and offers Photograph the label (primary) and Type the number; Search is one of the card buttons. A blurry dish photo offers Search dishes with the search already filled in |
 | 2d. Photos | Stays white and grows to fit an inline photo picker (`PhotosPicker` with the inline style, no permission needed), recent photos first | |
 | 3. Confirm | On Done, the shutter or a scan, the surface cross-fades back to `surface` and grows into the large confirm sheet (dish and portion, the voice item list, or the label values) | The captured photo or transcript stays in place at the top of the sheet: it does not fly anywhere |
 | 4. Verdict | The confirm sheet becomes the verdict sheet (section 9.3) | |
-| 5. Logged | On Log, the verdict sheet shrinks to the height of a row and slides down into its new place in "Logged today"; the plate's katoris rise to their new levels on `VNMotion.fill`, the centre number counts, and the "Lunch logged, Undo" toast appears | The tab bar and the accessory return. Closing at any earlier phase reverses the same path back into the accessory |
+| 5. Logged | On Log, the verdict sheet shrinks to the height of a row and slides into its new place in "Logged today" (about 0.35 s). Only once it has landed do the plate's katoris rise to their new levels (about 0.35 s), then the centre number counts and the "Lunch logged, Undo" toast appears. One thing moves at a time, so the eye can follow it | The tab bar and the accessory return. Closing at any earlier phase reverses the same path back into the accessory |
 
 **Why the capture tools are dark.** A dark surface lowers glare around a live camera, makes the waveform and scan line easy to see, and marks "the app is listening or looking" without a red light. It stays dark in light mode, the way the system camera does.
 
 **SwiftUI.** One overlay above the `TabView` owns the surface; its shape is a single `RoundedRectangle(cornerRadius:style: .continuous)` whose fill, height and corner radius are driven by `phase`, with the accessory linked by `matchedGeometryEffect(id: "capture", in:)` so the capsule and the panel are one object. Content swaps inside the container with `.transition(.blurReplace)` (iOS 17). The screen behind gets `.saturation(0)` and `.brightness(-0.06)` animated on the same spring, plus `.allowsHitTesting(false)`. The waveform is a `Canvas` fed by `AVAudioRecorder` metering at 30 Hz; the transcript comes from `SFSpeechRecognizer` (on device where the language supports it).
+
+**Every capture ends in confirmation.** No tool goes straight to a verdict: the confirm sheet always shows what was understood (dish, portion in household measures) with "Not right? Change dish" beside the name, and the verdict only appears after the person checks it. A confident verdict on a misread dish is the fastest way to lose trust.
 
 **Feedback.** Menu opens: `.impact(weight: .light)`. Recording starts and stops: system dictation sounds plus `.impact(weight: .light)`. Shutter and successful scan: `.success`. No haptic when the surface closes.
 
@@ -869,17 +878,17 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 ### C. Log and check (the core loop)
 
-**C15. Capture menu** (15). Phase 1 of the capture surface (section 9.4), opened from Check a meal: the accessory grows into a white panel over a greyed screen. Title "Check my lunch" (or "Check Mummy's lunch"). "Your usual" chips (one tap re-checks a usual dish at its usual portion). Six labelled tools in a 3 × 2 grid: Take a photo, Scan a packet, From your photos, Say it, Restaurant menu, Search dishes. Free plan line: "1 full check left today. Safety checks always run." Close button bottom right; tapping the grey screen also closes. A11y: focus moves to the title; each tool is a button with its label; at accessibility sizes the grid becomes a list.
+**C15. Capture menu** (15). Phase 1 of the capture surface (section 9.4), opened from Check a meal: the accessory grows into a white panel over a greyed screen. Title "Check my lunch" (or "Check Mummy's lunch"). "Your usual" chips (one tap re-checks a usual dish at its usual portion). Six tools as a single column of 56-point rows, each an SF Symbol tile, a label and a one-line hint: Take a photo, Scan a packet, From your photos, Say it, Restaurant menu, Search dishes. Free plan line: "1 full check left today. Safety checks always run." Close button bottom right; tapping the grey screen also closes. A11y: focus moves to the title; each row is a button with its label and hint; rows grow with Dynamic Type and never truncate.
 
 **C16. Photo capture** (16). Phase 2b: the panel turns into a dark, almost full-screen device card. Its display is the live viewfinder with a circular plate guide ("Fit the plate inside the circle") and the hint "Keep a katori or spoon in view for size". Buttons under the display: Flash, the 72-point shutter, Photos. On capture: the frame freezes and the surface becomes the confirm sheet; skeleton candidates over 300 ms. Error: "Too dark to see the food. Turn on a light or use Flash."
 
-**C17. Confirm dish and portion** (17). Photo thumbnail; "What is this?" with up to three candidates labelled Likely / Maybe, each with its Hindi name; per item a portion control in household measures; the photo's estimate shown as a range ("From the photo: 1 to 1½ katori"); when the verdict would differ between the low and high ends, one clarifying question ("Is this closer to one katori or one and a half?"). Primary: Check this meal (56).
+**C17. Confirm dish and portion** (17). The confirm sheet (phase 3). Top: the photo thumbnail, "Lunch, 1:12 PM", the dish name and "Not right? Change dish" (opens Search with the name filled in). A live-check well: a This meal / Today switch, the plate-level verdict ("Have less for this plate") and the ghost-portion katoris, all updating as amounts change. "On your plate": one row per dish (rajma, rice, salad) with its Hindi name and its own glyph and word; the main dish shows the photo's estimate as a range ("The photo shows 1 to 1½ katori. How much will you eat?"), measure chips (katori, spoon, glass, piece; roti for breads) and a 56-point stepper in half steps. When a different amount would change the verdict, a line says so at the exact amount ("At 1½ katori it becomes Skip today"): this is the one clarifying question of the engine's uncertainty rule, answered by the stepper. Then "Add a dish", and the time row "Now, 1:12 PM" with "I ate this earlier" (native date and time picker; caregivers often log after the fact). Primary: Check this meal (56). A11y: the verdict well is a live region that announces a change of verdict; steppers are adjustable elements; tested in Hindi at AX5 (board portion-hi-ax5).
 
-**C18. Barcode and label** (18). Phase 2c: a dark device card with the viewfinder and a horizontal pen scan line; when the code is read the line settles on it and the product name appears. Buttons: Torch, Pause, Type the number. If the barcode is unknown, the display offers "Read the label instead" (label OCR). The result is the confirm sheet: product, serving size and per-serving nutrients, each confirmed by the person ("Potassium isn't on this label. We'll use a typical value: 210 mg, marked as estimated."). Primary: Check this.
+**C18. Barcode and label** (18). Phase 2c: a dark device card with the viewfinder and a horizontal pen scan line; when the code is read the line settles on it, the number rolls into place and the product name appears. The Dish / Barcode / Label switch sits inside the card. Unknown barcode: "We don't know this barcode yet. Many local packets aren't listed. The nutrition label works just as well." with Photograph the label (primary) and Type the number. The result is the confirm sheet: product, serving size, "Not right? Change product", and per-serving nutrients, each confirmed by the person ("Potassium isn't on this label. We'll use a typical value: 210 mg, marked as estimated."). Primary: Check this.
 
 **C19. Menu scan** (19). Photograph a restaurant menu. Results: "Best for you here" with the top three Go ahead choices first, then every recognised dish with its verdict glyph and word, grouped by verdict. Footnote: "Restaurant dishes vary. Checked at a typical portion." Offline: menu reading needs the connection; the screen says so and offers Search dishes instead.
 
-**C20. Voice log** (20). Phase 2a: the dark recorder card (section 9.4): live transcript with pen underlines on recognised foods, the pen playhead and waveform, the timer, "Listening in Hindi", and Done, Pause, Delete. Tap to start, Done to finish. Then the confirm sheet lists the items with portions and Check this meal. Error inside the display: "Didn't catch that. Tap Pause, then try again."
+**C20. Voice log** (20). Phase 2a: the dark recorder card (section 9.4): live Hind transcript with pen underlines on recognised foods ("Tap a word to fix it"), the pen playhead and waveform, the rolling-digit timer, "Listening in Hindi", and Done, Pause (small system-red dot while recording), Delete (undoable from a toast). Tap to start, Done to finish. Then the confirm sheet lists the items with steppers, the time row and Check this meal. Error inside the display: "Didn't catch that. Tap Pause, then try again."
 
 **C21. Search** (21). Search field with Hindi and English names and spelling variants ("rajma", "राजमा", "rajmah"). Rows show the dish, its other name, and a 16-point verdict glyph for a typical portion. Results within 50 ms. Empty query: recent and usual dishes. No results: "No dish called 'rajmha'. Did you mean rajma?" plus "Add it as a new dish".
 
@@ -931,7 +940,7 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 **F41. Caregiver view of a person** (41). "Mummy's today": the plate, recent verdicts, alerts, medicines taken; a permission line ("You can see Mummy's meals and alerts. Editing her medicines is off."). The Check a meal accessory reads "Check a meal for Mummy".
 
-**F42. Invite and permissions** (42). Granular switches written in plain words ("See her meals and verdicts", "Get alerts", "See lab results", "See medicines", "Edit her conditions and medicines"), revocable any time, consent time stamps; invite by link through the share sheet.
+**F42. Invite and permissions** (42). Granular switches written in plain words, each with one plain sentence under it saying exactly what the other person will see or get ("See her meals and verdicts", "Get alerts", "See lab results", "See medicines", "Edit her conditions and medicines"), revocable any time, consent time stamps; invite by link through the share sheet.
 
 **F43. Alerts** (43). A list of caregiver alerts (Skip today meals, out-of-range lab results, missed medicines if allowed) with time and why; quiet hours; per-type switches.
 
@@ -945,7 +954,7 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 **G47. About the evidence** (47). Where rules come from (named guidelines with years), the rule version, sign-off by specialists (names and dates once real), how verdicts are decided in four plain steps, and "Report a correction".
 
-**G48. Urgent help** (48). Triggered by red-flag text in a question or log ("chest pain", "very low sugar", "can't breathe"). Stops the check. Title "Get help now", one line on why ("You mentioned chest pain."), Call 112 (serious button, 56), Call Priya, Call Dr Mehta, "While you wait" steps (clinically reviewed copy only), Show my medical information. No verdict, no Veena mark, no haptic.
+**G48. Urgent help** (48). Triggered by red-flag text in a question or log ("chest pain", "very low sugar", "can't breathe"). Stops the check. Title "Get help now", one line on why ("You mentioned chest pain."), Call 112 (56, the system emergency red `sos`, the iOS Emergency SOS convention and the only red button in the app), Call Priya, Call Dr Mehta, "While you wait" steps (clinically reviewed copy only), Show my medical information. No verdict, no Veena mark, no haptic.
 
 **G48b. Rhythm detail** (new, flag). Section 15.3.
 

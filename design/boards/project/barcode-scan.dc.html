@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<style>body{margin:0;background:#C9CDCA}.found{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:20px;background:rgba(18,20,19,.78);color:var(--dvInk);font:600 17px/22px var(--text);animation:fadeIn 260ms 600ms both}.dev .ph.h{animation:settle 700ms var(--ease) both}@keyframes settle{from{transform:translateY(-70px)}}</style>
+<style>body{margin:0;background:#C9CDCA}.found{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:20px;background:rgba(18,20,19,.78);color:var(--dvInk);font:600 17px/22px var(--text);animation:fadeIn 260ms 600ms both}.dev .ph.h{animation:settle 700ms var(--ease) both}@keyframes settle{from{transform:translateY(-70px)}}.bcn{font:600 15px/1 var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;letter-spacing:1px;color:var(--dvInk2);margin-bottom:4px}.dseg{display:flex;gap:2px;padding:3px;margin:12px 6px 0;border-radius:12px;background:rgba(255,255,255,.08)}.dseg>span,.dseg>a{flex:1;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:500 15px/1 var(--text);color:var(--dvInk2)!important}.dseg>.on{background:#3B403E;color:var(--dvInk)!important;font-weight:600}</style>
 </helmet>
 <main class="scr {{theme}}">
 <div class="greyed" aria-hidden="true"><div class="content">
@@ -59,7 +59,7 @@
 </div>
 <div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
 <section class="dev" aria-label="Scanning a barcode">
-  <a class="disp" href="barcode.dc.html" style="display:block;height:372px" aria-label="Found Daily Grain masala oats. Open the label values.">
+  <a class="disp" href="barcode.dc.html" style="display:block;height:330px" aria-label="Found Daily Grain masala oats. Open the label values.">
     <svg class="vf" viewBox="0 0 360 340" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A food packet held up to the camera, its barcode in view">
   <rect width="360" height="340" fill="#3A3530"/>
   <rect x="-20" y="210" width="400" height="160" fill="#4A433C"/>
@@ -76,10 +76,11 @@
 </svg>
     <div style="position:absolute;inset:0;background:rgba(0,0,0,.18)"></div>
     <div class="ph h" style="left:84px;right:84px;top:198px"></div>
-    <div class="found"><span class="hs g8"><i class="i i-check s18 b" style="color:var(--dvPen)"></i>Found: Daily Grain masala oats</span><span class="dcap" style="text-align:left">Reading the label values</span></div>
+    <div class="found"><span class="bcn" aria-label="Barcode 8 901234 567890">8 901234 56<span class="roll"><span><b>1</b><b>7</b></span></span><span class="roll"><span style="animation-delay:80ms"><b>3</b><b>8</b></span></span><span class="roll"><span style="animation-delay:160ms"><b>5</b><b>9</b></span></span><span class="roll"><span style="animation-delay:240ms"><b>2</b><b>0</b></span></span></span><span class="hs g8"><i class="i i-check s18 b" style="color:var(--dvPen)"></i>Found: Daily Grain masala oats</span></div>
     <span class="gbtn" style="position:absolute;left:14px;top:14px;background:rgba(18,20,19,.55);color:#fff;box-shadow:none" aria-hidden="true"><i class="i i-x s18 b"></i></span>
   </a>
-  <div class="rbtns">
+  <div class="dseg" role="radiogroup" aria-label="What are you scanning"><a href="camera.dc.html" role="radio" aria-checked="false">Dish</a><span class="on" role="radio" aria-checked="true">Barcode</span><a href="barcode-notfound.dc.html" role="radio" aria-checked="false">Label</a></div>
+  <div class="rbtns" style="padding-top:12px">
     <button class="rb2"><span class="rbtn"><i class="i i-bolt s24"></i></span>Torch</button>
     <button class="rb2"><span class="rbtn big"><i class="i i-pause s28 b"></i></span>Pause</button>
     <button class="rb2"><span class="rbtn"><i class="i i-pencil s24"></i></span>Type it</button>

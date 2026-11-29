@@ -1,4 +1,4 @@
-<!--{"title":"Take a photo: camera","w":390,"h":844,"style":".guide-c{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;border:2px dashed rgba(255,255,255,.85)}.hpill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:16px;background:rgba(18,20,19,.62);color:#fff;font:500 14px/18px var(--text)}.dev .rbtns .rb2 .rbtn{width:58px;height:58px}"}-->
+<!--{"title":"Take a photo: camera","w":390,"h":844,"style":".guide-c{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;border:2px dashed rgba(255,255,255,.85)}.hpill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:16px;background:rgba(18,20,19,.62);color:#fff;font:500 14px/18px var(--text)}.dev .rbtns .rb2 .rbtn{width:58px;height:58px}.dseg{display:flex;gap:2px;padding:3px;margin:12px 6px 0;border-radius:12px;background:rgba(255,255,255,.08)}.dseg>span,.dseg>a{flex:1;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font:500 15px/1 var(--text);color:var(--dvInk2)!important}.dseg>.on{background:#3B403E;color:var(--dvInk)!important;font-weight:600}"}-->
 <main class="scr {{theme}}">
 <div class="greyed" aria-hidden="true"><div class="content">
   <div class="hs between ltwrap" style="padding-top:10px;align-items:flex-start">
@@ -46,7 +46,7 @@
 </div>
 <!--sb-->
 <section class="dev" style="top:58px" aria-label="Camera. Point at your plate.">
-  <div class="disp" style="height:calc(100% - 118px)">
+  <div class="disp" style="height:calc(100% - 170px)">
     <svg class="vf" viewBox="0 0 390 844" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Live camera view: a steel thali with a katori of rajma, rice and a small salad">
   <defs>
     <filter id="cmSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -117,7 +117,8 @@
     <p class="hpill" style="bottom:18px">Keep a katori or spoon in view for size</p>
     <a class="gbtn" href="log-sheet.dc.html" aria-label="Close" style="position:absolute;left:14px;top:14px;background:rgba(18,20,19,.55);color:#fff;box-shadow:none"><i class="i i-x s18 b"></i></a>
   </div>
-  <div class="rbtns" style="align-items:center;padding-top:14px">
+  <div class="dseg" role="radiogroup" aria-label="What are you photographing"><span class="on" role="radio" aria-checked="true">Dish</span><a href="barcode-scan.dc.html" role="radio" aria-checked="false">Barcode</a><a href="barcode-notfound.dc.html" role="radio" aria-checked="false">Label</a></div>
+  <div class="rbtns" style="align-items:center;padding-top:12px">
     <button class="rb2"><span class="rbtn"><i class="i i-bolt s24"></i></span>Flash</button>
     <a class="rb2" href="portion.dc.html" aria-label="Take photo"><span class="shutter"></span></a>
     <a class="rb2" href="photos.dc.html"><span class="rbtn"><i class="i i-photo s24"></i></span>Photos</a>

@@ -17,7 +17,7 @@ PAGES = [
         ['today', 'today-scrolled', 'nutrient', 'day-summary', 'week', 'rhythm'],
         ['logged', 'today-empty', 'offline']]),
     ('check', 'Check a meal', 'Check a meal: photo, voice, label, menu, search, verdict', [
-        ['log-sheet', 'camera', 'photos', 'portion', 'voice', 'voice-confirm', 'barcode-scan', 'barcode', 'menu', 'search'],
+        ['log-sheet', 'camera', 'photos', 'portion', 'voice', 'voice-confirm', 'barcode-scan', 'barcode-notfound', 'barcode', 'menu', 'search'],
         ['verdict-go', 'verdict-less', 'verdict-breakdown', 'swaps', 'verdict-skip', 'ask-first', 'urgent']]),
     ('kitchen', 'Kitchen', 'Kitchen: recipes with the kitchen\'s edits in pen', [
         ['kitchen', 'recipe', 'recipe-off', 'cooking', 'week-plan', 'shopping', 'family-meal']]),
@@ -30,7 +30,7 @@ PAGES = [
     ('platform', 'Widgets and lock screen', 'Widgets, Live Activity and the lock screen', [
         ['widgets', 'lock-screen', 'live-activity']]),
     ('modes', 'Dark, Hindi, AX5', 'Every person, every mode: dark, Hindi and the largest text', [
-        ['today-dark', 'verdict-dark', 'recipe-dark', 'today-hi', 'verdict-hi', 'verdict-hi-ax3', 'verdict-ax5']]),
+        ['today-dark', 'verdict-dark', 'recipe-dark', 'today-hi', 'verdict-hi', 'verdict-hi-ax3', 'portion-hi-ax5', 'verdict-ax5']]),
 ]
 
 TITLES = {}
