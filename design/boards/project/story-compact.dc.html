@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story, compact</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}
+.story-stage{position:absolute;inset:0;background:var(--ground)}
+.lg-d{display:none}.scr.dark .lg-l{display:none}.scr.dark .lg-d{display:inline}
+.device{position:absolute;width:414px;height:868px;padding:12px;border-radius:60px;background:#101112;box-shadow:0 0 0 1px rgba(23,25,26,.10),0 30px 60px -10px rgba(23,25,26,.28)}
+.device>.scr{border-radius:48px}
+.fb{display:block;height:9px;border-radius:5px;background:var(--rule)}
+.pfig{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.pfig .fig{font-size:46px}
+.pfig .u{display:block;font:500 15px/20px var(--text);color:var(--ink2);margin-top:4px}
+.pfig .c{display:block;font:400 13px/18px var(--text);color:var(--ink2)}
+.rl{display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1}
+.rl>span{display:block;transform:translateY(-50%);animation:stRoll 11000ms linear both}
+.rl>span>b{display:block;height:1em;font-weight:inherit}
+@keyframes stRoll{0%,64.55%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,0,0,1)}69.55%,100%{transform:translateY(-50%)}}
+.newrow{max-height:76px;overflow:hidden;animation:stRow 11000ms linear both}
+@keyframes stRow{0%,61.36%{max-height:0;opacity:0;animation-timing-function:cubic-bezier(.2,0,0,1)}63.64%{opacity:.2}65.91%,100%{max-height:76px;opacity:1}}
+.story .k-rise{animation:stRise 11000ms linear both}
+@keyframes stRise{0%,63.64%{transform:translateY(var(--dy));animation-timing-function:cubic-bezier(.2,0,0,1)}71.82%,100%{transform:none}}
+.acc a{animation:stPress 11000ms linear both}
+@keyframes stPress{0%,9.55%{transform:none}10.45%{transform:scale(.96)}11.82%,100%{transform:none}}
+.cap{position:absolute;left:8px;right:8px;top:120px;bottom:8px;z-index:60;background:#161717;clip-path:inset(576px 12px 84px 12px round 28px);opacity:0;overflow:hidden;animation:stCap 11000ms linear both}
+@keyframes stCap{0%{clip-path:inset(576px 12px 84px 12px round 28px);opacity:0}11.73%{clip-path:inset(576px 12px 84px 12px round 28px);opacity:0}11.82%{clip-path:inset(576px 12px 84px 12px round 28px);opacity:1;animation-timing-function:cubic-bezier(.2,0,0,1)}16.36%{clip-path:inset(0 0 0 0 round 36px);opacity:1}26.82%{clip-path:inset(0 0 0 0 round 36px);opacity:1}29.55%,100%{clip-path:inset(0 0 0 0 round 36px);opacity:0}}
+.cap-in{position:absolute;inset:0;animation:stCapIn 11000ms linear both}
+@keyframes stCapIn{0%,12.73%{opacity:0}15.45%,100%{opacity:1}}
+.cap .vf{position:absolute;inset:0}
+.cap .ring{position:absolute;left:50%;top:38%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.cap .shut{position:absolute;left:50%;bottom:36px;width:72px;height:72px;margin-left:-36px;border-radius:50%;box-shadow:inset 0 0 0 4px #fff}
+.cap .shut::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;animation:stShut 11000ms linear both}
+@keyframes stShut{0%,22.73%{transform:none}23.64%{transform:scale(.9)}25.00%,100%{transform:none}}
+.flash{position:absolute;left:8px;right:8px;top:120px;bottom:8px;border-radius:36px;background:#fff;z-index:61;opacity:0;pointer-events:none;animation:stFlash 11000ms linear both}
+@keyframes stFlash{0%,24.55%{opacity:0}25.09%{opacity:.45}27.27%,100%{opacity:0}}
+.vs{position:absolute;left:8px;right:8px;bottom:8px;height:600px;border-radius:36px;background:var(--surface);z-index:62;box-shadow:0 -10px 30px rgba(23,25,26,.10);transform:translateY(106%);animation:stSheet 11000ms linear both;padding:10px 20px 0}
+@keyframes stSheet{0%,27.27%{transform:translateY(106%);animation-timing-function:cubic-bezier(.2,0,0,1)}31.36%{transform:none}57.73%{transform:none;animation-timing-function:cubic-bezier(.4,0,1,1)}60.91%,100%{transform:translateY(106%)}}
+.vs .grabber{margin:0 auto 14px}
+.vs .vgh *{animation:none!important;stroke-dashoffset:0!important}
+.vs-b{position:absolute;left:20px;right:20px;bottom:24px;display:flex;flex-direction:column;gap:10px}
+.up{animation:stUp 11000ms linear both}
+@keyframes stUp{0%,28.64%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.2,0,0,1)}31.82%,100%{opacity:1;transform:none}}
+.up.d1{animation-delay:100ms}.up.d2{animation-delay:200ms}.up.d3{animation-delay:300ms}.up.d4{animation-delay:400ms}
+.story .toast{animation:stToast 11000ms linear both}
+@keyframes stToast{0%,65.45%{opacity:0;transform:translateX(-50%) translateY(-20px);animation-timing-function:cubic-bezier(.2,0,0,1)}68.64%,100%{opacity:1;transform:translateX(-50%)}}
+.finger{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(150,156,153,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 2px 10px rgba(0,0,0,.25);z-index:90;opacity:0;pointer-events:none;animation:stFinger 11000ms linear both}
+@keyframes stFinger{0.00%{transform:translate(173px,702px) scale(1);opacity:0}5.45%{transform:translate(173px,702px) scale(1);opacity:1}9.55%{transform:translate(173px,702px) scale(1);opacity:1}10.45%{transform:translate(173px,702px) scale(0.82);opacity:1}11.82%{transform:translate(173px,702px) scale(1);opacity:1}13.64%{transform:translate(173px,702px) scale(1);opacity:0}17.27%{transform:translate(173px,742px) scale(1);opacity:0}19.09%{transform:translate(173px,742px) scale(1);opacity:1}23.18%{transform:translate(173px,742px) scale(0.82);opacity:1}24.55%{transform:translate(173px,742px) scale(1);opacity:1}26.36%{transform:translate(173px,742px) scale(1);opacity:0}48.18%{transform:translate(173px,702px) scale(1);opacity:0}50.45%{transform:translate(173px,702px) scale(1);opacity:1}54.55%{transform:translate(173px,702px) scale(0.82);opacity:1}55.91%{transform:translate(173px,702px) scale(1);opacity:1}57.73%{transform:translate(173px,702px) scale(1);opacity:0}100.00%{transform:translate(173px,702px) scale(1);opacity:0}}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px}
+.step{display:flex;gap:16px;align-items:flex-start;color:var(--ink3)}
+.step .n{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 16px/1 var(--disp);font-variant-numeric:tabular-nums;background:var(--surface2);color:var(--ink3)}
+.step .h{font:600 22px/28px var(--disp);font-stretch:90%;color:inherit}
+.step .s{font:400 16px/23px var(--text);color:inherit;margin-top:4px;max-width:440px}
+.step.on{color:var(--ink)}.step.on .n{background:var(--pen);color:var(--onPen)}.step.on .s{color:var(--ink2)}
+.st1{animation:stOn1 11000ms linear both}.st1 .n{animation:stOn1n 11000ms linear both}
+.st2{animation:stOn2 11000ms linear both}.st2 .n{animation:stOn2n 11000ms linear both}
+@keyframes stOn1{0%,26.36%{color:var(--ink)}29.09%,100%{color:var(--ink3)}}
+@keyframes stOn1n{0%,26.36%{background:var(--pen);color:var(--onPen)}29.09%,100%{background:var(--surface2);color:var(--ink3)}}
+@keyframes stOn2{0%,26.36%{color:var(--ink3)}29.09%,57.27%{color:var(--ink)}60.00%,100%{color:var(--ink3)}}
+@keyframes stOn2n{0%,26.36%{background:var(--surface2);color:var(--ink3)}29.09%,57.27%{background:var(--pen);color:var(--onPen)}60.00%,100%{background:var(--surface2);color:var(--ink3)}}
+.st3{animation:stOn3 11000ms linear both}.st3 .n{animation:stOn3n 11000ms linear both}
+@keyframes stOn3{0%,57.27%{color:var(--ink3)}60.00%,100%{color:var(--ink)}}
+@keyframes stOn3n{0%,57.27%{background:var(--surface2);color:var(--ink3)}60.00%,100%{background:var(--pen);color:var(--onPen)}}
+.cap1,.cap2,.cap3{position:absolute;left:0;right:0;top:0;text-align:center;font:600 20px/26px var(--disp);font-stretch:90%;color:var(--ink)}
+.cap1{opacity:0;animation:stC1 11000ms linear both}.cap2{opacity:0;animation:stC2 11000ms linear both}.cap3{animation:stC3 11000ms linear both}
+@keyframes stC1{0%,26.36%{opacity:1}29.09%,100%{opacity:0}}
+@keyframes stC2{0%,26.36%{opacity:0}29.09%,57.27%{opacity:1}60.00%,100%{opacity:0}}
+@keyframes stC3{0%,57.27%{opacity:0}60.00%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.story *{animation:none!important}}
+</style>
+</helmet>
+<main class="scr {{theme}} story" style="width:390px;height:844px">
+<div class="story-stage"></div>
+<div style="position:absolute;left:16px;right:16px;top:40px;height:26px" aria-hidden="true"><p class="cap1">Check my lunch</p><p class="cap2">Have less, decided by kidney health</p><p class="cap3">Log the swap</p></div>
+<p class="fn c-ink2" style="position:absolute;left:0;right:0;top:74px;text-align:center">Kamla is a sample person. Values are illustrative.</p>
+<div class="device" style="left:50%;top:116px;margin-left:-207px;transform:scale(.86);transform-origin:50% 0"><div class="scr {{theme}}" role="img" aria-label="VeenaAI. Kamla checks her lunch, rajma chawal. The answer is Have less, decided by kidney health. She logs the swap, and the plate shows 1,120 milligrams of potassium left of 2,000 today.">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content" aria-hidden="true">
+  <div class="hs between ltwrap" style="padding-top:10px;align-items:flex-start">
+    <div><h1 class="lt">Today</h1><p class="dateline" style="margin-top:2px">Thursday, 26 November</p></div>
+    <span class="gbtn" style="margin-top:-2px"><span class="num6" style="font-size:17px;color:var(--ink)">K</span></span>
+  </div>
+  <section class="card" style="margin-top:14px;padding:10px 8px 10px;position:relative">
+    <div class="hs center"><svg class="plate" width="330" height="330" viewBox="0 0 330 330" role="img" aria-label="Today's plate after lunch. 1,120 milligrams of potassium left of 2,000 today."><defs><linearGradient id="plRim" x1="0" y1="0" x2="1" y2="1"><stop class="stop-a" offset="0"/><stop class="stop-b" offset=".45"/><stop class="stop-b" offset="1"/></linearGradient><radialGradient id="plBed" cx=".42" cy=".38" r=".7"><stop class="stop-s" offset=".55"/><stop class="stop-w" offset="1"/></radialGradient><pattern id="sthgo" class="hatch go" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="sthless" class="hatch less" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="sthskip" class="hatch skip" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="sthask" class="hatch ask" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern></defs><circle class="pl-rim" cx="165.0" cy="165.0" r="164.2"/><circle class="pl-edge" cx="165.0" cy="165.0" r="164.2"/><circle class="pl-bed" cx="165.0" cy="165.0" r="148.5"/><circle class="pl-lip" cx="165.0" cy="165.0" r="152.6"/><circle class="pl-beat" cx="165.0" cy="165.0" r="158.7"/><circle class="pl-bedline" cx="165.0" cy="165.0" r="148.5"/><circle class="pl-lathe" cx="165.0" cy="165.0" r="61.0"/><circle class="pl-spun" cx="165.0" cy="165.0" r="132.0"/><circle class="pl-spun" cx="165.0" cy="165.0" r="139.4"/><path class="pl-glint" d="M80.5 30.6A158.7 158.7 0 0 1 257.9 36.3"/><clipPath id="stk0"><circle cx="165.0" cy="62.7" r="35.6"/></clipPath><circle class="k-shadow" cx="165.0" cy="64.3" r="40.4"/><circle class="k-rim" cx="165.0" cy="62.7" r="39.6"/><path class="k-hi" d="M128.3 52.9A38.0 38.0 0 0 1 174.8 26.0"/><circle class="k-bowl" cx="165.0" cy="62.7" r="35.6"/><g clip-path="url(#stk0)"><g class="k-rise" style="--dy:18.5px"><rect class="k-f0" x="129.4" y="50.6" width="71.2" height="67.2"/><line class="k-m0" x1="129.4" x2="200.6" y1="50.6" y2="50.6"/></g></g><text class="k-name on" x="165.0" y="66.9" text-anchor="middle" style="font-size:12px">Carbs</text><clipPath id="stk1"><circle cx="262.3" cy="133.4" r="35.6"/></clipPath><circle class="k-shadow" cx="262.3" cy="135.0" r="40.4"/><circle class="k-rim" cx="262.3" cy="133.4" r="39.6"/><path class="k-hi" d="M225.6 123.6A38.0 38.0 0 0 1 272.1 96.7"/><circle class="k-bowl" cx="262.3" cy="133.4" r="35.6"/><g clip-path="url(#stk1)"><g class="k-rise" style="--dy:17.8px"><rect class="k-f0" x="226.7" y="120.6" width="71.2" height="67.2"/><line class="k-m0" x1="226.7" x2="297.9" y1="120.6" y2="120.6"/></g></g><text class="k-name on" x="262.3" y="137.6" text-anchor="middle" style="font-size:12px">Sodium</text><clipPath id="stk2"><circle cx="225.1" cy="247.8" r="35.6"/></clipPath><circle class="k-shadow" cx="225.1" cy="249.4" r="40.4"/><circle class="k-rim" cx="225.1" cy="247.8" r="39.6"/><path class="k-hi" d="M188.4 237.9A38.0 38.0 0 0 1 235.0 211.1"/><circle class="k-bowl" cx="225.1" cy="247.8" r="35.6"/><g clip-path="url(#stk2)"><g class="k-rise" style="--dy:9.3px"><rect class="k-f0" x="189.5" y="240.6" width="71.2" height="53.0"/><line class="k-m0" x1="189.5" x2="260.7" y1="240.6" y2="240.6"/></g></g><text class="k-name on" x="225.1" y="252.0" text-anchor="middle" style="font-size:12px">Fluid</text><clipPath id="stk3"><circle cx="104.9" cy="247.8" r="35.6"/></clipPath><circle class="k-shadow" cx="104.9" cy="249.4" r="40.4"/><circle class="k-rim" cx="104.9" cy="247.8" r="39.6"/><path class="k-hi" d="M68.2 237.9A38.0 38.0 0 0 1 114.7 211.1"/><circle class="k-bowl" cx="104.9" cy="247.8" r="35.6"/><g clip-path="url(#stk3)"><g class="k-rise" style="--dy:15.7px"><rect class="k-f0" x="69.3" y="239.2" width="71.2" height="60.8"/><line class="k-m0" x1="69.3" x2="140.5" y1="239.2" y2="239.2"/></g></g><text class="k-name on" x="104.9" y="252.0" text-anchor="middle" style="font-size:12px">Protein</text><clipPath id="stk4"><circle cx="67.7" cy="133.4" r="35.6"/></clipPath><circle class="k-shadow" cx="67.7" cy="135.0" r="40.4"/><circle class="k-rim" cx="67.7" cy="133.4" r="39.6"/><path class="k-hi" d="M31.0 123.6A38.0 38.0 0 0 1 77.5 96.7"/><circle class="k-bowl" cx="67.7" cy="133.4" r="35.6"/><g clip-path="url(#stk4)"><g class="k-rise" style="--dy:11.4px"><rect class="k-f0" x="32.1" y="137.7" width="71.2" height="43.7"/><line class="k-m0" x1="32.1" x2="103.3" y1="137.7" y2="137.7"/></g></g><text class="k-name dec" x="67.7" y="137.6" text-anchor="middle" style="font-size:12px">Potassium</text></svg></div>
+    <div class="pfig" style="top:120px" aria-hidden="true"><span class="fig">1,<span class="rl"><span><b>4</b><b>1</b></span></span><span class="rl"><span><b>4</b><b>2</b></span></span>0</span><span class="u">mg potassium</span><span class="c">left of 2,000 today</span></div>
+  </section>
+  <h2 class="sh">Logged today</h2>
+  <div class="grp">
+    <div class="newrow"><div class="r"><span class="dish-t"><svg class="dish" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path class="ds-food" d="M5 26c-1-4 2-8 6-8.5c1.5-3 6-3.5 8.5-1c3-1 6.5 1.5 6 5c2.5 2 1.5 6.5-1.5 7.5c-2 2.5-6 3-8.5 1.5c-3 1.5-8 .5-10.5-4.5z"/><path class="ds-thin" d="M10 22l1.6 -0.8"/><path class="ds-thin" d="M15 19l1.7 0.5"/><path class="ds-thin" d="M17 24l1.4 -1"/><path class="ds-thin" d="M13 26l1.6 0.6"/><circle class="ds-food" cx="27.5" cy="16.5" r="9"/><circle class="ds-thin" cx="27.5" cy="16.5" r="6.4"/><ellipse class="ds-dot" cx="25.5" cy="15.5" rx="1.9" ry="1.1" transform="rotate(-30 25.5 15.5)"/><ellipse class="ds-dot" cx="29" cy="17.5" rx="1.9" ry="1.1" transform="rotate(20 29 17.5)"/><ellipse class="ds-dot" cx="26.8" cy="19.2" rx="1.9" ry="1.1" transform="rotate(60 26.8 19.2)"/></svg></span>
+      <span class="t"><span class="bd">Lunch, 1:14 PM</span><span class="s">Rajma chawal, with the swap</span></span>
+      <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span></div></div>
+    <div class="r"><span class="dish-t"><svg class="dish" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle class="ds-food" cx="20" cy="20" r="13"/><circle class="ds-thin" cx="20" cy="20" r="10.4"/><circle class="ds-dot" cx="15.5" cy="16" r="1.7"/><circle class="ds-dot" cx="20.5" cy="14.5" r="1.7"/><circle class="ds-dot" cx="25" cy="17" r="1.7"/><circle class="ds-dot" cx="16.5" cy="21.5" r="1.7"/><circle class="ds-dot" cx="21.5" cy="20.5" r="1.7"/><circle class="ds-dot" cx="25.5" cy="22.5" r="1.7"/><circle class="ds-dot" cx="19" cy="25.5" r="1.7"/><circle class="ds-dot" cx="23.5" cy="26" r="1.7"/></svg></span><span class="t"><span class="fb" style="width:150px"></span><span class="fb" style="width:110px;margin-top:9px;opacity:.7"></span></span><i class="vg vg-go s16"></i></div>
+    <div class="r"><span class="dish-t"><svg class="dish" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><ellipse class="ds-food" cx="13.5" cy="15" rx="7.5" ry="7"/><path class="ds-thin" d="M8.6 13.2a5.6 5.6 0 0 1 3.4-3"/><ellipse class="ds-food" cx="14.5" cy="27.5" rx="7.5" ry="7"/><path class="ds-thin" d="M9.6 25.7a5.6 5.6 0 0 1 3.4-3"/><circle class="ds-food" cx="28" cy="21" r="8.5"/><circle class="ds-thin" cx="28" cy="21" r="5.9"/><circle class="ds-dot" cx="26.5" cy="20" r="1.1"/><circle class="ds-dot" cx="29.8" cy="22.6" r="1.1"/></svg></span><span class="t"><span class="fb" style="width:130px"></span><span class="fb" style="width:150px;margin-top:9px;opacity:.7"></span></span><i class="vg vg-go s16"></i></div>
+  </div>
+</div>
+<div class="fade-bottom"></div>
+<div class="acc"><a href="log-sheet.dc.html"><i class="i i-viewfinder s20 b"></i>Check my lunch</a></div>
+<nav class="tabs" aria-label="Tabs"><a class="tab on" href="today.dc.html" aria-current="page"><i class="i i-plate s24"></i>Today</a><a class="tab" href="kitchen.dc.html"><i class="i i-pan s24"></i>Kitchen</a><a class="tab" href="health.dc.html"><i class="i i-health s24"></i>Health</a><a class="tab" href="family.dc.html"><i class="i i-people s24"></i>Family</a></nav>
+<div class="cap" aria-hidden="true"><div class="cap-in"><svg class="vf" viewBox="0 0 390 844" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Live camera view: a steel thali with a katori of rajma, rice and a small salad">
+  <defs>
+    <filter id="cmSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="cmSoft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="cmGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+    <clipPath id="cmBed"><circle cx="200" cy="404" r="134"/></clipPath>
+    <clipPath id="cmRajma"><circle cx="146" cy="350" r="44"/></clipPath>
+  </defs>
+  <!-- table -->
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="#3b3530"/>
+  <rect x="0" y="0" width="128" height="844" fill="#3e3833"/>
+  <rect x="262" y="0" width="128" height="844" fill="#38322d"/>
+  <path d="M128 0V844M262 0V844" stroke="#2c2723" stroke-width="1.5"/>
+  <path d="M40 0C44 220 36 480 46 844M190 0C186 300 196 560 188 844M318 0C322 260 314 600 322 844" stroke="#342e2a" stroke-width="1" fill="none"/>
+  <!-- thali shadow, rim, bed -->
+  <circle cx="208" cy="414" r="152" fill="#000" opacity=".42" filter="url(#cmSoft)"/>
+  <circle cx="200" cy="404" r="150" fill="#8c918e"/>
+  <path d="M86 336A136 136 0 0 1 214 268" fill="none" stroke="#c4c8c5" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <path d="M318 470A136 136 0 0 1 250 532" fill="none" stroke="#6f7471" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <circle cx="200" cy="404" r="134" fill="#a2a7a4" stroke="#7a7f7c" stroke-width="1.5"/>
+  <g clip-path="url(#cmBed)">
+    <path d="M40 330L250 240L290 262L70 380Z" fill="#fff" opacity=".07"/>
+    <circle cx="200" cy="404" r="60" fill="none" stroke="#959a97" stroke-width="1"/>
+  </g>
+  <!-- rice mound -->
+  <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#000" opacity=".28" filter="url(#cmSoft2)" transform="translate(4 6)"/>
+  <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#d6cfbf"/>
+  <path d="M300 404C304 428 292 452 268 460C246 466 226 460 214 444C238 450 268 446 284 426C292 416 296 410 300 404Z" fill="#bfb7a5"/>
+  <path d="M220 384C222 366 240 356 258 358C246 364 232 374 228 392Z" fill="#ddd7c9"/>
+  <g stroke="#ebe6da" stroke-width="2" stroke-linecap="round"><path d="M236 382l5-2M252 372l5 1M268 384l4 3M246 400l5-1M262 410l4 2M282 398l3 4M232 416l5 1M250 428l4-3M270 432l5 0M288 420l2 4M240 446l5 1M276 448l4-2"/></g>
+  <g stroke="#c4bcaa" stroke-width="1.6" stroke-linecap="round"><path d="M244 390l4 2M260 396l4-2M276 404l3 3M228 400l4 2M256 440l4 1M292 410l2 4"/></g>
+  <!-- salad -->
+  <g>
+    <circle cx="126" cy="470" r="14" fill="#6c7a52"/><circle cx="126" cy="470" r="11.5" fill="#b3bc97"/><circle cx="126" cy="470" r="6" fill="#cdd3b4"/>
+    <circle cx="148" cy="486" r="14" fill="#6c7a52"/><circle cx="148" cy="486" r="11.5" fill="#b3bc97"/><circle cx="148" cy="486" r="6" fill="#cdd3b4"/>
+    <circle cx="170" cy="464" r="13" fill="#97433a"/><path d="M170 456l5 8-5 8-5-8z" fill="#b8665a" opacity=".9"/><circle cx="170" cy="464" r="3" fill="#cf8c7f"/>
+    <circle cx="132" cy="498" r="11" fill="none" stroke="#d2c8c4" stroke-width="3"/>
+    <circle cx="174" cy="492" r="12" fill="#97433a"/><circle cx="174" cy="492" r="3" fill="#cf8c7f"/>
+    <path d="M188 506C198 504 208 498 218 488" fill="none" stroke="#56703a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- spoon -->
+  <g>
+    <path d="M276 498L326 466" stroke="#000" stroke-width="7" stroke-linecap="round" opacity=".25" filter="url(#cmSoft2)" transform="translate(3 4)"/>
+    <ellipse cx="262" cy="506" rx="15" ry="10" transform="rotate(-33 262 506)" fill="#b8bdba"/>
+    <ellipse cx="260" cy="507" rx="9" ry="5.5" transform="rotate(-33 260 507)" fill="#9da29f"/>
+    <path d="M276 498L326 466" stroke="#b8bdba" stroke-width="5" stroke-linecap="round"/>
+    <path d="M286 490L322 467" stroke="#dfe2e0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <!-- rajma katori -->
+  <circle cx="151" cy="356" r="55" fill="#000" opacity=".4" filter="url(#cmSoft2)"/>
+  <circle cx="146" cy="350" r="54" fill="#a6aba8" stroke="#7d827f" stroke-width="1.2"/>
+  <path d="M104 330A46 46 0 0 1 150 300" fill="none" stroke="#d4d7d5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <circle cx="146" cy="350" r="46.5" fill="#6a6f6c"/>
+  <circle cx="146" cy="350" r="44" fill="#55251a"/>
+  <g clip-path="url(#cmRajma)">
+    <circle cx="140" cy="342" r="40" fill="#5f2a1e"/>
+    <g fill="#6d3022"><ellipse cx="128" cy="330" rx="7" ry="4.2" transform="rotate(-20 128 330)"/><ellipse cx="146" cy="324" rx="7" ry="4.2" transform="rotate(15 146 324)"/><ellipse cx="164" cy="334" rx="7" ry="4.2" transform="rotate(40 164 334)"/><ellipse cx="120" cy="350" rx="7" ry="4.2" transform="rotate(70 120 350)"/><ellipse cx="138" cy="346" rx="7" ry="4.2" transform="rotate(-35 138 346)"/><ellipse cx="156" cy="352" rx="7" ry="4.2" transform="rotate(10 156 352)"/><ellipse cx="172" cy="356" rx="7" ry="4.2" transform="rotate(-60 172 356)"/><ellipse cx="130" cy="366" rx="7" ry="4.2" transform="rotate(25 130 366)"/><ellipse cx="148" cy="370" rx="7" ry="4.2" transform="rotate(-10 148 370)"/><ellipse cx="164" cy="374" rx="7" ry="4.2" transform="rotate(50 164 374)"/><ellipse cx="140" cy="386" rx="7" ry="4.2" transform="rotate(-50 140 386)"/></g>
+    <g fill="#46190f"><ellipse cx="137" cy="334" rx="6.5" ry="4" transform="rotate(60 137 334)"/><ellipse cx="156" cy="340" rx="6.5" ry="4" transform="rotate(-25 156 340)"/><ellipse cx="126" cy="358" rx="6.5" ry="4" transform="rotate(-5 126 358)"/><ellipse cx="146" cy="358" rx="6.5" ry="4" transform="rotate(80 146 358)"/><ellipse cx="160" cy="364" rx="6.5" ry="4" transform="rotate(20 160 364)"/><ellipse cx="154" cy="384" rx="6.5" ry="4" transform="rotate(-30 154 384)"/></g>
+    <g fill="#9a5642" opacity=".8"><ellipse cx="127" cy="328" rx="2.4" ry="1.2" transform="rotate(-20 127 328)"/><ellipse cx="145" cy="322" rx="2.4" ry="1.2"/><ellipse cx="137" cy="344" rx="2.4" ry="1.2" transform="rotate(-35 137 344)"/><ellipse cx="155" cy="350" rx="2.4" ry="1.2"/><ellipse cx="129" cy="364" rx="2.4" ry="1.2" transform="rotate(25 129 364)"/><ellipse cx="147" cy="368" rx="2.4" ry="1.2"/></g>
+  </g>
+  <!-- grain and dim: the live frame sits a step back so the guide reads -->
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#cmGrain)"/>
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="#000" opacity=".26"/>
+</svg><span class="ring"></span><span class="shut"></span></div></div>
+<div class="flash"></div>
+<div class="vs" aria-hidden="true">
+  <div class="grabber"></div>
+  <span class="fb up" style="width:110px"></span>
+  <p class="t2 up" style="margin-top:8px">Rajma chawal</p>
+  <span class="fb up" style="width:180px;margin-top:10px;opacity:.7"></span>
+  <div class="hs g16 up d1" style="margin-top:20px"><svg class="vgh less" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><g class="shg"><rect class="sh" x="10.2" y="10.2" width="43.6" height="43.6" rx="5.6" transform="rotate(45 32 32)"/><path class="sy" d="M21 32h22" stroke-width="7"/></g></svg><div><p class="lt c-less">Have less</p><p class="hl" style="margin-top:2px">Decided by kidney health</p></div></div>
+  <div class="up d2" style="margin-top:22px"><svg class="ghost" width="298" height="90" viewBox="0 0 298 90" aria-hidden="true"><defs><pattern id="sghgo" class="hatch go" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="sghless" class="hatch less" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="sghskip" class="hatch skip" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="sghask" class="hatch ask" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern></defs><clipPath id="sgk0"><circle cx="25.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="25.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="25.0" cy="25.0" r="24.2"/><path class="k-hi" d="M3.1 19.1A22.6 22.6 0 0 1 30.9 3.1"/><circle class="k-bowl" cx="25.0" cy="25.0" r="20.2"/><g clip-path="url(#sgk0)"><rect class="k-f0" x="4.8" y="33.9" width="40.5" height="12.3"/><line class="k-m0" x1="4.8" x2="45.2" y1="33.9" y2="33.9"/></g><g clip-path="url(#sgk0)"><rect fill="url(#sghless)" x="4.8" y="22.6" width="40.5" height="11.3"/><line class="k-g less" x1="4.8" x2="45.2" y1="22.6" y2="22.6"/></g><text class="k-name out dec" x="25.0" y="66.0" text-anchor="middle">Potassium</text><text class="k-val dec" x="25.0" y="84.0" text-anchor="middle" style="font-size:14px">+560 mg</text><clipPath id="sgk1"><circle cx="87.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="87.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="87.0" cy="25.0" r="24.2"/><path class="k-hi" d="M65.1 19.1A22.6 22.6 0 0 1 92.9 3.1"/><circle class="k-bowl" cx="87.0" cy="25.0" r="20.2"/><g clip-path="url(#sgk1)"><rect class="k-f0" x="66.8" y="28.6" width="40.5" height="17.6"/><line class="k-m0" x1="66.8" x2="107.2" y1="28.6" y2="28.6"/></g><g clip-path="url(#sgk1)"><rect fill="url(#sghask)" x="66.8" y="16.9" width="40.5" height="11.7"/><line class="k-g ask" x1="66.8" x2="107.2" y1="16.9" y2="16.9"/></g><text class="k-name out" x="87.0" y="66.0" text-anchor="middle">Carbs</text><text class="k-val" x="87.0" y="84.0" text-anchor="middle" style="font-size:14px">+52 g</text><clipPath id="sgk2"><circle cx="149.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="149.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="149.0" cy="25.0" r="24.2"/><path class="k-hi" d="M127.1 19.1A22.6 22.6 0 0 1 154.9 3.1"/><circle class="k-bowl" cx="149.0" cy="25.0" r="20.2"/><g clip-path="url(#sgk2)"><rect class="k-f0" x="128.8" y="27.8" width="40.5" height="18.4"/><line class="k-m0" x1="128.8" x2="169.2" y1="27.8" y2="27.8"/></g><g clip-path="url(#sgk2)"><rect fill="url(#sghask)" x="128.8" y="16.9" width="40.5" height="10.9"/><line class="k-g ask" x1="128.8" x2="169.2" y1="16.9" y2="16.9"/></g><text class="k-name out" x="149.0" y="66.0" text-anchor="middle">Sodium</text><text class="k-val" x="149.0" y="84.0" text-anchor="middle" style="font-size:14px">+410 mg</text><clipPath id="sgk3"><circle cx="211.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="211.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="211.0" cy="25.0" r="24.2"/><path class="k-hi" d="M189.1 19.1A22.6 22.6 0 0 1 216.9 3.1"/><circle class="k-bowl" cx="211.0" cy="25.0" r="20.2"/><g clip-path="url(#sgk3)"><rect class="k-f0" x="190.8" y="26.2" width="40.5" height="20.0"/><line class="k-m0" x1="190.8" x2="231.2" y1="26.2" y2="26.2"/></g><g clip-path="url(#sgk3)"><rect fill="url(#sghask)" x="190.8" y="20.9" width="40.5" height="5.3"/><line class="k-g ask" x1="190.8" x2="231.2" y1="20.9" y2="20.9"/></g><text class="k-name out" x="211.0" y="66.0" text-anchor="middle">Fluid</text><text class="k-val" x="211.0" y="84.0" text-anchor="middle" style="font-size:14px">+0.2 L</text><clipPath id="sgk4"><circle cx="273.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="273.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="273.0" cy="25.0" r="24.2"/><path class="k-hi" d="M251.1 19.1A22.6 22.6 0 0 1 278.9 3.1"/><circle class="k-bowl" cx="273.0" cy="25.0" r="20.2"/><g clip-path="url(#sgk4)"><rect class="k-f0" x="252.8" y="29.1" width="40.5" height="17.2"/><line class="k-m0" x1="252.8" x2="293.2" y1="29.1" y2="29.1"/></g><g clip-path="url(#sgk4)"><rect fill="url(#sghask)" x="252.8" y="16.5" width="40.5" height="12.6"/><line class="k-g ask" x1="252.8" x2="293.2" y1="16.5" y2="16.5"/></g><text class="k-name out" x="273.0" y="66.0" text-anchor="middle">Protein</text><text class="k-val" x="273.0" y="84.0" text-anchor="middle" style="font-size:14px">+14 g</text></svg></div>
+  <div class="well up d3" style="margin-top:14px;padding:12px 14px"><p class="fn c-ink2">Try instead</p><p class="hd" style="margin-top:2px">½ katori rajma, soaked and boiled twice, with 1 katori rice</p>
+    <p class="hs g4" style="margin-top:6px"><i class="vg vg-go s16"></i><span class="fn"><span class="vw vw-go">Go ahead</span> for every condition</span></p></div>
+  <div class="vs-b up d4"><span class="btn xl">Log the swap</span><span class="btn2">Log as it is</span></div>
+</div>
+<div class="toast" aria-hidden="true">Lunch logged<span class="btnp">Undo</span></div>
+<span class="finger" aria-hidden="true"></span>
+<div class="home" aria-hidden="true"></div>
+</div></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

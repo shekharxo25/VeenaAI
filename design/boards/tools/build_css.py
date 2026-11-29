@@ -238,7 +238,7 @@ CSS = r"""
 .tabs a.tab{color:var(--ink)}.tabs a.tab.on{color:var(--pen)}
 .acc{position:absolute;left:20px;right:20px;bottom:92px;height:56px;border-radius:28px;background:var(--pen);box-shadow:0 6px 18px rgba(23,25,26,.12);padding:0;z-index:40}
 .acc a,.acc .accbtn{display:flex;height:56px;border-radius:28px;background:var(--pen);color:var(--onPen)!important;align-items:center;justify-content:center;gap:8px;font:600 17px/1 var(--text);text-decoration:none;transition:transform 160ms var(--ease)}
-.acc a:active{transform:scale(.97)}
+.acc a:active{transform:scale(.96)}
 .fade-bottom{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(to bottom,transparent,var(--ground) 30%);pointer-events:none;z-index:30}
 
 /* buttons */
@@ -249,7 +249,7 @@ CSS = r"""
 .btnk{background:var(--ink);color:var(--surface)!important}
 .btn.xl,.btn2.xl,.btnk.xl{height:56px}
 .btn.sm,.btn2.sm{height:44px;font-size:15px;padding:0 14px}
-.btn:active,.btn2:active,.btnk:active{transform:scale(.97)}.btn:active{background:var(--penDeep)}
+.btn:active,.btn2:active,.btnk:active{transform:scale(.96)}.btn:active{background:var(--penDeep)}
 .btn.dis{background:var(--surface2);color:var(--ink3)!important}
 .bordered{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:12px;background:var(--penWash);color:var(--pen);font:600 15px/1 var(--text);white-space:nowrap;position:relative}
 .bordered::after{content:"";position:absolute;inset:-4px -2px}
@@ -275,7 +275,10 @@ CSS = r"""
 .chev{color:var(--ink3);flex:none}
 
 /* chips, segmented, toggle, stepper */
-.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:var(--surface2);font:500 15px/1 var(--text);color:var(--ink);white-space:nowrap;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:var(--surface2);font:500 15px/1 var(--text);color:var(--ink);white-space:nowrap;flex:none;position:relative}
+.chip::after{content:"";position:absolute;inset:-4px 0}
+.scr a.sub.w5{position:relative}.scr a.sub.w5::after{content:"";position:absolute;inset:-12px -8px}
+.th,.thumb{outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}.scr.dark .th,.scr.dark .thumb{outline-color:oklch(1 0 0 / .1)}
 .chip.out{background:var(--surface);box-shadow:inset 0 0 0 1px var(--ruleStrong)}
 .chip.on{background:var(--penWash);color:var(--pen);box-shadow:none}
 .seg{display:flex;padding:3px;border-radius:12px;background:var(--fillSeg);gap:2px}
@@ -471,7 +474,8 @@ CSS = r"""
 .stp .sb2b{width:56px;height:56px;display:flex;align-items:center;justify-content:center;color:var(--pen);flex:none}
 .stp .sv{flex:1;text-align:center;font:600 22px/1 var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;color:var(--ink)}
 .stp .sv small{font:500 15px/1 var(--text);color:var(--ink2);margin-left:4px}
-.units{display:flex;gap:6px;flex-wrap:wrap}
+.units{display:flex;gap:8px 6px;flex-wrap:wrap}
+.units>span{position:relative}.units>span::after{content:"";position:absolute;inset:-4px 0}
 .units>span{height:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:4px;font:500 15px/1 var(--text);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ruleStrong)}
 .units>.on{background:var(--penWash);color:var(--pen);box-shadow:inset 0 0 0 1.5px var(--pen)}
 /* rolling digits: a column that rolls up once (timer, barcode number) */
@@ -498,10 +502,11 @@ VEENA = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none
          "<path d='M3.5 13h17a8.5 7 0 0 1-17 0z'/><path d='M9 20.2h6'/><path d='M9.5 9.5c-1-1.2.8-2 0-3.5M14.5 9.5c-1-1.2.8-2 0-3.5'/></svg>")
 
 out = [CSS]
+out.append(".btn .i,.btn2 .i,.btnk .i,.acc .i,.bordered .i,.tab.on .i,.rem .i,.i.b{-webkit-mask-image:var(--mb);mask-image:var(--mb)}")
 out.append(".scr{--sig:%s;--wifi:%s;--bat:%s;--wavy:%s;--veena:%s}" % (raw_uri(STATUS['sig']), raw_uri(STATUS['wifi']), raw_uri(STATUS['bat']), raw_uri(WAVY), raw_uri(VEENA)))
 for name, inner in ICONS.items():
-    out.append(".i-%s{--m:%s}" % (name, svg_uri(inner, THICK.get(name, '1.75'))))
-    out.append(".i.b.i-%s{--m:%s}" % (name, svg_uri(inner, '2.1')))
+    # stroke matches the text beside it: 1.5 next to regular text, 2 next to semibold (DESIGN.md section 6)
+    out.append(".i-%s{--m:%s;--mb:%s}" % (name, svg_uri(inner, THICK.get(name, '1.5')), svg_uri(inner, THICK.get(name, '2'))))
 for k, (f, e, s) in G_LIGHT.items():
     out.append(".vg-%s{background-image:%s}" % (k, raw_uri(glyph_svg(k, f, e, s))))
 for k, (f, e, s) in G_DARK.items():

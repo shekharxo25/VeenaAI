@@ -604,6 +604,9 @@ For the HTML prototypes: press 160 ms `cubic-bezier(0.23, 1, 0.32, 1)`; navigati
 - No looping, shimmering, pulsing or parallax anywhere. The only continuous motion in the app is the live voice level while recording (real data) and a cooking timer counting down (real data).
 - High-frequency actions (typing in search, scrolling, switching tabs, marking a medicine taken) get instant feedback and no choreography.
 - Reduce Motion: movement becomes a 0.2 s cross-fade, scale effects are removed, the ghost hatch turns into fill without moving, the voice level shows as a static "Listening" label with a volume value.
+- Press feedback: buttons, the accessory and tool tiles scale to 0.96 while pressed (never below 0.95), as an interruptible transition on transform only, never `transition: all`.
+- Icon swaps (Read aloud to Pause, Mark taken to Taken): cross-fade the two symbols with scale 0.25 to 1, opacity 0 to 1 and blur 4 to 0, on `.smooth`; in SwiftUI, `.contentTransition(.symbolEffect(.replace))`.
+- **The story in motion:** the canvas's Story page plays the core loop as one 11-second scene (`design/boards/STORY-REHEARSAL.md`): check, verdict, Log the swap, then the row lands and the plate rises. It is the reference for how these motions chain, and it uses the tokens above.
 
 ### 9.3 Verdict reveal
 
@@ -695,7 +698,9 @@ Never a haptic for scrolling, typing, or anything repeated more than a few times
 - **Read aloud** on every verdict, explanation and cooking step, in English or Hindi, with `AVSpeechSynthesizer` and the voice chosen in Settings (default `en-IN` and `hi-IN`). The read-aloud button reads verdict, decided by, reason and swap in that order, at the person's chosen rate.
 - **Colour independence.** Every verdict has shape plus word plus colour. Katori states have a text cue. Selection has a check.
 - **Bold Text, Increase Contrast, Reduce Transparency, Smart Invert, Voice Control, Switch Control** all tested; every button has a visible label Voice Control can say.
-- **Targets** at least 44 × 44; main actions 56. No gesture-only actions; every swipe has a button or menu twin.
+- **Targets** at least 44 × 44; main actions 56. Controls drawn smaller keep a 44-point hit area: chips and unit chips (36 tall) extend 4 points above and below, and inline text actions ("Change", "More options", "Not right? Change dish") extend to at least 44. Neighbouring hit areas never overlap, so chip rows keep an 8-point gap. No gesture-only actions; every swipe has a button or menu twin.
+- **Icons** follow the text beside them: 1.5-point strokes next to regular text, 2-point next to semibold, the selected tab, button labels and the medicine times. One symbol per meaning; states come from colour, never separate artwork.
+- **Photos** (the person's own, in the picker and the confirm sheet) carry a 1-point outline at 10 % black, or 10 % white in dark mode, so pale plates never melt into the surface.
 - **Language.** The in-app language switch sets `\.locale` and the string bundle independently of the system language; VoiceOver uses the matching voice; layout direction stays left to right for both.
 - **Cognitive load.** One primary action per screen. Plain words. No time limits except the toast's undo (which is also in the meal's menu afterwards).
 

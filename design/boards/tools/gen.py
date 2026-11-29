@@ -27,7 +27,7 @@ def _katori(cx, cy, r, k, uid, idx, show_text=True, name_size=12, val_size=15):
     inner = r - 4
     top = cy + inner - 2 * inner * frac
     clip = f"{uid}k{idx}"
-    ny = cy - 3
+    ny = cy - 3 if k.get('val') else cy + name_size * 0.35
     vy = cy + val_size + 1
     s = []
     s.append(f'<clipPath id="{clip}"><circle cx="{cx:.1f}" cy="{cy:.1f}" r="{inner:.1f}"/></clipPath>')
@@ -44,8 +44,12 @@ def _katori(cx, cy, r, k, uid, idx, show_text=True, name_size=12, val_size=15):
         m_cls = ['k-m0', 'k-m1', 'k-m2'][min(state, 2)]
         h = cy + inner - top
         mask = ''   # no masking: the value sits on an opaque tag and the name has a halo, so the surface line never reads as dashes
-        s.append(f'<g clip-path="url(#{clip})"><rect class="{f_cls}" x="{cx-inner:.1f}" y="{top:.1f}" width="{2*inner:.1f}" height="{h+1:.1f}"/>'
-                 f'<line class="{m_cls}" x1="{cx-inner:.1f}" x2="{cx+inner:.1f}" y1="{top:.1f}" y2="{top:.1f}"{mask}/></g>')
+        rf = k.get('riseFrom')
+        g0, g1 = ('', '')
+        if rf is not None:   # the fill rises from an earlier level (story boards animate .k-rise)
+            g0, g1 = (f'<g class="k-rise" style="--dy:{(frac-float(rf))*2*inner:.1f}px">', '</g>')
+        s.append(f'<g clip-path="url(#{clip})">{g0}<rect class="{f_cls}" x="{cx-inner:.1f}" y="{top:.1f}" width="{2*inner:.1f}" height="{h+1+(frac-float(rf or frac))*2*inner:.1f}"/>'
+                 f'<line class="{m_cls}" x1="{cx-inner:.1f}" x2="{cx+inner:.1f}" y1="{top:.1f}" y2="{top:.1f}"{mask}/>{g1}</g>')
     g = k.get('ghost')
     if g:
         gk = k.get('ghostKind', 'less')
@@ -56,10 +60,11 @@ def _katori(cx, cy, r, k, uid, idx, show_text=True, name_size=12, val_size=15):
         on_fill = state != 3 and frac > 0 and top <= ny - name_size * 0.35
         ncls = 'k-name' + (' on' if on_fill else '') + (' dec' if k.get('deciding') else '')
         s.append(f'<text class="{ncls}" x="{cx:.1f}" y="{ny:.1f}" text-anchor="middle" style="font-size:{name_size}px">{k["name"]}</text>')
-        tw = _tw(k['val'], val_size, 0.95) + 12
-        th = val_size + 7
-        s.append(f'<rect class="k-tag" x="{cx-tw/2:.1f}" y="{vy-val_size*0.80-3.5:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{th/2:.1f}"/>')
-        s.append(f'<text class="k-val" x="{cx:.1f}" y="{vy:.1f}" text-anchor="middle" style="font-size:{val_size}px">{k["val"]}</text>')
+        if k.get('val'):
+            tw = _tw(k['val'], val_size, 0.95) + 12
+            th = val_size + 7
+            s.append(f'<rect class="k-tag" x="{cx-tw/2:.1f}" y="{vy-val_size*0.80-3.5:.1f}" width="{tw:.1f}" height="{th:.1f}" rx="{th/2:.1f}"/>')
+            s.append(f'<text class="k-val" x="{cx:.1f}" y="{vy:.1f}" text-anchor="middle" style="font-size:{val_size}px">{k["val"]}</text>')
     return ''.join(s)
 
 def _hatch_defs(uid):

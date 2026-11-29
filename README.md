@@ -10,6 +10,7 @@ This repository holds the product design (stage 1 of the master prompt): the spe
 | `design/Colors.xcassets` | Xcode colour assets for the `DesignSystem` package: 28 colours, each with light, dark and Increase Contrast variants |
 | `design/tokens.json` | The same tokens plus spacing, radii, type and motion, in W3C design-token format |
 | `design/boards/sheets/` | Contact sheets of every board, light and dark: the quickest way to see the whole design |
+| `design/boards/STORY-REHEARSAL.md` | The Story boards: the core loop as an 11-second scene on the canvas's Story page, how it was filmed, and what was not checked |
 | `design/boards/project/` | The 83 built boards (`.dc.html`), the shared stylesheet `veena.css` and the canvas index |
 | `design/boards/src/` | Board sources (`<board>.body.html`) |
 | `design/boards/tools/` | The generators and build scripts (plate, verdict glyphs, ghost portion, Rhythm row, app icon and logo from the kit, stylesheet, renderer) |

@@ -1,0 +1,113 @@
+<!--{"title": "Story: check before you eat", "w": 1440, "h": 900, "style": "\n.story-stage{position:absolute;inset:0;background:var(--ground)}\n.lg-d{display:none}.scr.dark .lg-l{display:none}.scr.dark .lg-d{display:inline}\n.device{position:absolute;width:414px;height:868px;padding:12px;border-radius:60px;background:#101112;box-shadow:0 0 0 1px rgba(23,25,26,.10),0 30px 60px -10px rgba(23,25,26,.28)}\n.device>.scr{border-radius:48px}\n.fb{display:block;height:9px;border-radius:5px;background:var(--rule)}\n.pfig{position:absolute;left:0;right:0;text-align:center;pointer-events:none}\n.pfig .fig{font-size:46px}\n.pfig .u{display:block;font:500 15px/20px var(--text);color:var(--ink2);margin-top:4px}\n.pfig .c{display:block;font:400 13px/18px var(--text);color:var(--ink2)}\n.rl{display:inline-block;height:1em;overflow:hidden;vertical-align:top;line-height:1}\n.rl>span{display:block;transform:translateY(-50%);animation:stRoll 11000ms linear both}\n.rl>span>b{display:block;height:1em;font-weight:inherit}\n@keyframes stRoll{0%,64.55%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,0,0,1)}69.55%,100%{transform:translateY(-50%)}}\n.newrow{max-height:76px;overflow:hidden;animation:stRow 11000ms linear both}\n@keyframes stRow{0%,61.36%{max-height:0;opacity:0;animation-timing-function:cubic-bezier(.2,0,0,1)}63.64%{opacity:.2}65.91%,100%{max-height:76px;opacity:1}}\n.story .k-rise{animation:stRise 11000ms linear both}\n@keyframes stRise{0%,63.64%{transform:translateY(var(--dy));animation-timing-function:cubic-bezier(.2,0,0,1)}71.82%,100%{transform:none}}\n.acc a{animation:stPress 11000ms linear both}\n@keyframes stPress{0%,9.55%{transform:none}10.45%{transform:scale(.96)}11.82%,100%{transform:none}}\n.cap{position:absolute;left:8px;right:8px;top:120px;bottom:8px;z-index:60;background:#161717;clip-path:inset(576px 12px 84px 12px round 28px);opacity:0;overflow:hidden;animation:stCap 11000ms linear both}\n@keyframes stCap{0%{clip-path:inset(576px 12px 84px 12px round 28px);opacity:0}11.73%{clip-path:inset(576px 12px 84px 12px round 28px);opacity:0}11.82%{clip-path:inset(576px 12px 84px 12px round 28px);opacity:1;animation-timing-function:cubic-bezier(.2,0,0,1)}16.36%{clip-path:inset(0 0 0 0 round 36px);opacity:1}26.82%{clip-path:inset(0 0 0 0 round 36px);opacity:1}29.55%,100%{clip-path:inset(0 0 0 0 round 36px);opacity:0}}\n.cap-in{position:absolute;inset:0;animation:stCapIn 11000ms linear both}\n@keyframes stCapIn{0%,12.73%{opacity:0}15.45%,100%{opacity:1}}\n.cap .vf{position:absolute;inset:0}\n.cap .ring{position:absolute;left:50%;top:38%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}\n.cap .shut{position:absolute;left:50%;bottom:36px;width:72px;height:72px;margin-left:-36px;border-radius:50%;box-shadow:inset 0 0 0 4px #fff}\n.cap .shut::after{content:\"\";position:absolute;inset:8px;border-radius:50%;background:#fff;animation:stShut 11000ms linear both}\n@keyframes stShut{0%,22.73%{transform:none}23.64%{transform:scale(.9)}25.00%,100%{transform:none}}\n.flash{position:absolute;left:8px;right:8px;top:120px;bottom:8px;border-radius:36px;background:#fff;z-index:61;opacity:0;pointer-events:none;animation:stFlash 11000ms linear both}\n@keyframes stFlash{0%,24.55%{opacity:0}25.09%{opacity:.45}27.27%,100%{opacity:0}}\n.vs{position:absolute;left:8px;right:8px;bottom:8px;height:600px;border-radius:36px;background:var(--surface);z-index:62;box-shadow:0 -10px 30px rgba(23,25,26,.10);transform:translateY(106%);animation:stSheet 11000ms linear both;padding:10px 20px 0}\n@keyframes stSheet{0%,27.27%{transform:translateY(106%);animation-timing-function:cubic-bezier(.2,0,0,1)}31.36%{transform:none}57.73%{transform:none;animation-timing-function:cubic-bezier(.4,0,1,1)}60.91%,100%{transform:translateY(106%)}}\n.vs .grabber{margin:0 auto 14px}\n.vs .vgh *{animation:none!important;stroke-dashoffset:0!important}\n.vs-b{position:absolute;left:20px;right:20px;bottom:24px;display:flex;flex-direction:column;gap:10px}\n.up{animation:stUp 11000ms linear both}\n@keyframes stUp{0%,28.64%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.2,0,0,1)}31.82%,100%{opacity:1;transform:none}}\n.up.d1{animation-delay:100ms}.up.d2{animation-delay:200ms}.up.d3{animation-delay:300ms}.up.d4{animation-delay:400ms}\n.story .toast{animation:stToast 11000ms linear both}\n@keyframes stToast{0%,65.45%{opacity:0;transform:translateX(-50%) translateY(-20px);animation-timing-function:cubic-bezier(.2,0,0,1)}68.64%,100%{opacity:1;transform:translateX(-50%)}}\n.finger{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:rgba(150,156,153,.42);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85),0 2px 10px rgba(0,0,0,.25);z-index:90;opacity:0;pointer-events:none;animation:stFinger 11000ms linear both}\n@keyframes stFinger{0.00%{transform:translate(173px,702px) scale(1);opacity:0}5.45%{transform:translate(173px,702px) scale(1);opacity:1}9.55%{transform:translate(173px,702px) scale(1);opacity:1}10.45%{transform:translate(173px,702px) scale(0.82);opacity:1}11.82%{transform:translate(173px,702px) scale(1);opacity:1}13.64%{transform:translate(173px,702px) scale(1);opacity:0}17.27%{transform:translate(173px,742px) scale(1);opacity:0}19.09%{transform:translate(173px,742px) scale(1);opacity:1}23.18%{transform:translate(173px,742px) scale(0.82);opacity:1}24.55%{transform:translate(173px,742px) scale(1);opacity:1}26.36%{transform:translate(173px,742px) scale(1);opacity:0}48.18%{transform:translate(173px,702px) scale(1);opacity:0}50.45%{transform:translate(173px,702px) scale(1);opacity:1}54.55%{transform:translate(173px,702px) scale(0.82);opacity:1}55.91%{transform:translate(173px,702px) scale(1);opacity:1}57.73%{transform:translate(173px,702px) scale(1);opacity:0}100.00%{transform:translate(173px,702px) scale(1);opacity:0}}\n.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px}\n.step{display:flex;gap:16px;align-items:flex-start;color:var(--ink3)}\n.step .n{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 16px/1 var(--disp);font-variant-numeric:tabular-nums;background:var(--surface2);color:var(--ink3)}\n.step .h{font:600 22px/28px var(--disp);font-stretch:90%;color:inherit}\n.step .s{font:400 16px/23px var(--text);color:inherit;margin-top:4px;max-width:440px}\n.step.on{color:var(--ink)}.step.on .n{background:var(--pen);color:var(--onPen)}.step.on .s{color:var(--ink2)}\n.st1{animation:stOn1 11000ms linear both}.st1 .n{animation:stOn1n 11000ms linear both}\n.st2{animation:stOn2 11000ms linear both}.st2 .n{animation:stOn2n 11000ms linear both}\n@keyframes stOn1{0%,26.36%{color:var(--ink)}29.09%,100%{color:var(--ink3)}}\n@keyframes stOn1n{0%,26.36%{background:var(--pen);color:var(--onPen)}29.09%,100%{background:var(--surface2);color:var(--ink3)}}\n@keyframes stOn2{0%,26.36%{color:var(--ink3)}29.09%,57.27%{color:var(--ink)}60.00%,100%{color:var(--ink3)}}\n@keyframes stOn2n{0%,26.36%{background:var(--surface2);color:var(--ink3)}29.09%,57.27%{background:var(--pen);color:var(--onPen)}60.00%,100%{background:var(--surface2);color:var(--ink3)}}\n.st3{animation:stOn3 11000ms linear both}.st3 .n{animation:stOn3n 11000ms linear both}\n@keyframes stOn3{0%,57.27%{color:var(--ink3)}60.00%,100%{color:var(--ink)}}\n@keyframes stOn3n{0%,57.27%{background:var(--surface2);color:var(--ink3)}60.00%,100%{background:var(--pen);color:var(--onPen)}}\n.cap1,.cap2,.cap3{position:absolute;left:0;right:0;top:0;text-align:center;font:600 20px/26px var(--disp);font-stretch:90%;color:var(--ink)}\n.cap1{opacity:0;animation:stC1 11000ms linear both}.cap2{opacity:0;animation:stC2 11000ms linear both}.cap3{animation:stC3 11000ms linear both}\n@keyframes stC1{0%,26.36%{opacity:1}29.09%,100%{opacity:0}}\n@keyframes stC2{0%,26.36%{opacity:0}29.09%,57.27%{opacity:1}60.00%,100%{opacity:0}}\n@keyframes stC3{0%,57.27%{opacity:0}60.00%,100%{opacity:1}}\n@media (prefers-reduced-motion:reduce){.story *{animation:none!important}}\n"}-->
+<main class="scr {{theme}} story" style="width:1440px;height:900px">
+<div class="story-stage"></div>
+<section style="position:absolute;left:120px;top:150px;width:560px" aria-label="The core loop">
+  <span class="lg-l"><!--gen:logo {"art":"horizontal","variant":"colour","h":34}--></span><span class="lg-d"><!--gen:logo {"art":"horizontal","variant":"colour-dark","h":34}--></span>
+  <h1 style="margin-top:40px;font:600 46px/52px var(--disp);font-stretch:90%;letter-spacing:-.6px;color:var(--ink)">One answer for every meal, checked against all your conditions.</h1>
+  <ol class="steps" style="margin-top:44px"><li class="step st1"><span class="n">1</span><div><p class="h">Check my lunch</p><p class="s">Point the camera at the plate before eating.</p></div></li><li class="step st2"><span class="n">2</span><div><p class="h">Have less, decided by kidney health</p><p class="s">One answer for every condition at once, with a swap that works for all of them.</p></div></li><li class="step st3 on"><span class="n">3</span><div><p class="h">Log the swap</p><p class="s">The plate shows what is left of the day.</p></div></li></ol>
+  <p class="fn c-ink2" style="margin-top:44px">Kamla is a sample person. Values are illustrative.</p>
+</section>
+<div class="device" style="left:860px;top:96px"><div class="scr {{theme}}" role="img" aria-label="VeenaAI. Kamla checks her lunch, rajma chawal. The answer is Have less, decided by kidney health. She logs the swap, and the plate shows 1,120 milligrams of potassium left of 2,000 today.">
+<!--sb-->
+<div class="content" aria-hidden="true">
+  <div class="hs between ltwrap" style="padding-top:10px;align-items:flex-start">
+    <div><h1 class="lt">Today</h1><p class="dateline" style="margin-top:2px">Thursday, 26 November</p></div>
+    <span class="gbtn" style="margin-top:-2px"><span class="num6" style="font-size:17px;color:var(--ink)">K</span></span>
+  </div>
+  <section class="card" style="margin-top:14px;padding:10px 8px 10px;position:relative">
+    <div class="hs center"><!--gen:plate {"size":330,"id":"st","hour":13.2,"nameSize":12,"label":"Today's plate after lunch. 1,120 milligrams of potassium left of 2,000 today.","katoris":[{"name":"Carbs","val":"","frac":0.67,"riseFrom":0.41,"state":0},{"name":"Sodium","val":"","frac":0.68,"riseFrom":0.43,"state":0},{"name":"Fluid","val":"","frac":0.6,"riseFrom":0.47,"state":0},{"name":"Protein","val":"","frac":0.62,"riseFrom":0.4,"state":0},{"name":"Potassium","val":"","frac":0.44,"riseFrom":0.28,"state":0,"deciding":true}]}--></div>
+    <div class="pfig" style="top:120px" aria-hidden="true"><span class="fig">1,<span class="rl"><span><b>4</b><b>1</b></span></span><span class="rl"><span><b>4</b><b>2</b></span></span>0</span><span class="u">mg potassium</span><span class="c">left of 2,000 today</span></div>
+  </section>
+  <h2 class="sh">Logged today</h2>
+  <div class="grp">
+    <div class="newrow"><div class="r"><span class="dish-t"><!--gen:dish {"kind":"rajma"}--></span>
+      <span class="t"><span class="bd">Lunch, 1:14 PM</span><span class="s">Rajma chawal, with the swap</span></span>
+      <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span></div></div>
+    <div class="r"><span class="dish-t"><!--gen:dish {"kind":"chana"}--></span><span class="t"><span class="fb" style="width:150px"></span><span class="fb" style="width:110px;margin-top:9px;opacity:.7"></span></span><i class="vg vg-go s16"></i></div>
+    <div class="r"><span class="dish-t"><!--gen:dish {"kind":"idli"}--></span><span class="t"><span class="fb" style="width:130px"></span><span class="fb" style="width:150px;margin-top:9px;opacity:.7"></span></span><i class="vg vg-go s16"></i></div>
+  </div>
+</div>
+<div class="fade-bottom"></div>
+<!--acc:Check my lunch-->
+<!--tabs:today-->
+<div class="cap" aria-hidden="true"><div class="cap-in"><svg class="vf" viewBox="0 0 390 844" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Live camera view: a steel thali with a katori of rajma, rice and a small salad">
+  <defs>
+    <filter id="cmSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="cmSoft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="cmGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+    <clipPath id="cmBed"><circle cx="200" cy="404" r="134"/></clipPath>
+    <clipPath id="cmRajma"><circle cx="146" cy="350" r="44"/></clipPath>
+  </defs>
+  <!-- table -->
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="#3b3530"/>
+  <rect x="0" y="0" width="128" height="844" fill="#3e3833"/>
+  <rect x="262" y="0" width="128" height="844" fill="#38322d"/>
+  <path d="M128 0V844M262 0V844" stroke="#2c2723" stroke-width="1.5"/>
+  <path d="M40 0C44 220 36 480 46 844M190 0C186 300 196 560 188 844M318 0C322 260 314 600 322 844" stroke="#342e2a" stroke-width="1" fill="none"/>
+  <!-- thali shadow, rim, bed -->
+  <circle cx="208" cy="414" r="152" fill="#000" opacity=".42" filter="url(#cmSoft)"/>
+  <circle cx="200" cy="404" r="150" fill="#8c918e"/>
+  <path d="M86 336A136 136 0 0 1 214 268" fill="none" stroke="#c4c8c5" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <path d="M318 470A136 136 0 0 1 250 532" fill="none" stroke="#6f7471" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <circle cx="200" cy="404" r="134" fill="#a2a7a4" stroke="#7a7f7c" stroke-width="1.5"/>
+  <g clip-path="url(#cmBed)">
+    <path d="M40 330L250 240L290 262L70 380Z" fill="#fff" opacity=".07"/>
+    <circle cx="200" cy="404" r="60" fill="none" stroke="#959a97" stroke-width="1"/>
+  </g>
+  <!-- rice mound -->
+  <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#000" opacity=".28" filter="url(#cmSoft2)" transform="translate(4 6)"/>
+  <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#d6cfbf"/>
+  <path d="M300 404C304 428 292 452 268 460C246 466 226 460 214 444C238 450 268 446 284 426C292 416 296 410 300 404Z" fill="#bfb7a5"/>
+  <path d="M220 384C222 366 240 356 258 358C246 364 232 374 228 392Z" fill="#ddd7c9"/>
+  <g stroke="#ebe6da" stroke-width="2" stroke-linecap="round"><path d="M236 382l5-2M252 372l5 1M268 384l4 3M246 400l5-1M262 410l4 2M282 398l3 4M232 416l5 1M250 428l4-3M270 432l5 0M288 420l2 4M240 446l5 1M276 448l4-2"/></g>
+  <g stroke="#c4bcaa" stroke-width="1.6" stroke-linecap="round"><path d="M244 390l4 2M260 396l4-2M276 404l3 3M228 400l4 2M256 440l4 1M292 410l2 4"/></g>
+  <!-- salad -->
+  <g>
+    <circle cx="126" cy="470" r="14" fill="#6c7a52"/><circle cx="126" cy="470" r="11.5" fill="#b3bc97"/><circle cx="126" cy="470" r="6" fill="#cdd3b4"/>
+    <circle cx="148" cy="486" r="14" fill="#6c7a52"/><circle cx="148" cy="486" r="11.5" fill="#b3bc97"/><circle cx="148" cy="486" r="6" fill="#cdd3b4"/>
+    <circle cx="170" cy="464" r="13" fill="#97433a"/><path d="M170 456l5 8-5 8-5-8z" fill="#b8665a" opacity=".9"/><circle cx="170" cy="464" r="3" fill="#cf8c7f"/>
+    <circle cx="132" cy="498" r="11" fill="none" stroke="#d2c8c4" stroke-width="3"/>
+    <circle cx="174" cy="492" r="12" fill="#97433a"/><circle cx="174" cy="492" r="3" fill="#cf8c7f"/>
+    <path d="M188 506C198 504 208 498 218 488" fill="none" stroke="#56703a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- spoon -->
+  <g>
+    <path d="M276 498L326 466" stroke="#000" stroke-width="7" stroke-linecap="round" opacity=".25" filter="url(#cmSoft2)" transform="translate(3 4)"/>
+    <ellipse cx="262" cy="506" rx="15" ry="10" transform="rotate(-33 262 506)" fill="#b8bdba"/>
+    <ellipse cx="260" cy="507" rx="9" ry="5.5" transform="rotate(-33 260 507)" fill="#9da29f"/>
+    <path d="M276 498L326 466" stroke="#b8bdba" stroke-width="5" stroke-linecap="round"/>
+    <path d="M286 490L322 467" stroke="#dfe2e0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <!-- rajma katori -->
+  <circle cx="151" cy="356" r="55" fill="#000" opacity=".4" filter="url(#cmSoft2)"/>
+  <circle cx="146" cy="350" r="54" fill="#a6aba8" stroke="#7d827f" stroke-width="1.2"/>
+  <path d="M104 330A46 46 0 0 1 150 300" fill="none" stroke="#d4d7d5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <circle cx="146" cy="350" r="46.5" fill="#6a6f6c"/>
+  <circle cx="146" cy="350" r="44" fill="#55251a"/>
+  <g clip-path="url(#cmRajma)">
+    <circle cx="140" cy="342" r="40" fill="#5f2a1e"/>
+    <g fill="#6d3022"><ellipse cx="128" cy="330" rx="7" ry="4.2" transform="rotate(-20 128 330)"/><ellipse cx="146" cy="324" rx="7" ry="4.2" transform="rotate(15 146 324)"/><ellipse cx="164" cy="334" rx="7" ry="4.2" transform="rotate(40 164 334)"/><ellipse cx="120" cy="350" rx="7" ry="4.2" transform="rotate(70 120 350)"/><ellipse cx="138" cy="346" rx="7" ry="4.2" transform="rotate(-35 138 346)"/><ellipse cx="156" cy="352" rx="7" ry="4.2" transform="rotate(10 156 352)"/><ellipse cx="172" cy="356" rx="7" ry="4.2" transform="rotate(-60 172 356)"/><ellipse cx="130" cy="366" rx="7" ry="4.2" transform="rotate(25 130 366)"/><ellipse cx="148" cy="370" rx="7" ry="4.2" transform="rotate(-10 148 370)"/><ellipse cx="164" cy="374" rx="7" ry="4.2" transform="rotate(50 164 374)"/><ellipse cx="140" cy="386" rx="7" ry="4.2" transform="rotate(-50 140 386)"/></g>
+    <g fill="#46190f"><ellipse cx="137" cy="334" rx="6.5" ry="4" transform="rotate(60 137 334)"/><ellipse cx="156" cy="340" rx="6.5" ry="4" transform="rotate(-25 156 340)"/><ellipse cx="126" cy="358" rx="6.5" ry="4" transform="rotate(-5 126 358)"/><ellipse cx="146" cy="358" rx="6.5" ry="4" transform="rotate(80 146 358)"/><ellipse cx="160" cy="364" rx="6.5" ry="4" transform="rotate(20 160 364)"/><ellipse cx="154" cy="384" rx="6.5" ry="4" transform="rotate(-30 154 384)"/></g>
+    <g fill="#9a5642" opacity=".8"><ellipse cx="127" cy="328" rx="2.4" ry="1.2" transform="rotate(-20 127 328)"/><ellipse cx="145" cy="322" rx="2.4" ry="1.2"/><ellipse cx="137" cy="344" rx="2.4" ry="1.2" transform="rotate(-35 137 344)"/><ellipse cx="155" cy="350" rx="2.4" ry="1.2"/><ellipse cx="129" cy="364" rx="2.4" ry="1.2" transform="rotate(25 129 364)"/><ellipse cx="147" cy="368" rx="2.4" ry="1.2"/></g>
+  </g>
+  <!-- grain and dim: the live frame sits a step back so the guide reads -->
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#cmGrain)"/>
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="#000" opacity=".26"/>
+</svg><span class="ring"></span><span class="shut"></span></div></div>
+<div class="flash"></div>
+<div class="vs" aria-hidden="true">
+  <div class="grabber"></div>
+  <span class="fb up" style="width:110px"></span>
+  <p class="t2 up" style="margin-top:8px">Rajma chawal</p>
+  <span class="fb up" style="width:180px;margin-top:10px;opacity:.7"></span>
+  <div class="hs g16 up d1" style="margin-top:20px"><!--gen:glyph {"kind":"less","size":56}--><div><p class="lt c-less">Have less</p><p class="hl" style="margin-top:2px">Decided by kidney health</p></div></div>
+  <div class="up d2" style="margin-top:22px"><!--gen:ghost {"id":"sg","size":50,"gap":12,"items":[{"name":"Carbs","frac":0.41,"add":0.29,"kind":"ask","label":"+52 g"},{"name":"Sodium","frac":0.43,"add":0.27,"kind":"ask","label":"+410 mg"},{"name":"Fluid","frac":0.47,"add":0.13,"kind":"ask","label":"+0.2 L"},{"name":"Protein","frac":0.4,"add":0.31,"kind":"ask","label":"+14 g"},{"name":"Potassium","frac":0.28,"add":0.28,"kind":"less","label":"+560 mg"}]}--></div>
+  <div class="well up d3" style="margin-top:14px;padding:12px 14px"><p class="fn c-ink2">Try instead</p><p class="hd" style="margin-top:2px">½ katori rajma, soaked and boiled twice, with 1 katori rice</p>
+    <p class="hs g4" style="margin-top:6px"><i class="vg vg-go s16"></i><span class="fn"><span class="vw vw-go">Go ahead</span> for every condition</span></p></div>
+  <div class="vs-b up d4"><span class="btn xl">Log the swap</span><span class="btn2">Log as it is</span></div>
+</div>
+<div class="toast" aria-hidden="true">Lunch logged<span class="btnp">Undo</span></div>
+<span class="finger" aria-hidden="true"></span>
+<!--home-->
+</div></div>
+</main>
