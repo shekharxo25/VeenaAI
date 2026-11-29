@@ -109,12 +109,12 @@ The test results are in `concepts.md` and `sheets/round1-tests.png`:
 
 ## Rebuilding
 
-Put AnekLatin.ttf and AnekDevanagari.ttf (from Google Fonts) in one folder and point `VEENA_FONTS` at it. The tools need Python with `uharfbuzz`, `fontTools` and Pillow, plus Node with Playwright and Chromium. From `design/logo/tools/`, run the following.
+The Anek fonts are in `design/fonts/` (SIL Open Font License; licences alongside), and the tools find them there by default. Set `VEENA_FONTS` only to use another copy. The tools need Python with `uharfbuzz`, `fontTools` and Pillow, plus Node with Playwright and Chromium. From `design/logo/tools/`, run the following.
 
 The SVG masters:
 
 ```bash
-VEENA_FONTS=/path/to/fonts python3 kit.py
+python3 kit.py
 ```
 
 The app icon, Icon Composer and web sources:
@@ -132,7 +132,7 @@ python3 pngs.py
 The usage guide HTML:
 
 ```bash
-VEENA_FONTS=/path/to/fonts python3 guide.py
+python3 guide.py
 ```
 
 The guide's PDF and PNG:
@@ -144,7 +144,7 @@ node guide.js ../kit/guide/usage-guide.html
 The presentation board:
 
 ```bash
-VEENA_FONTS=/path/to/fonts python3 board.py
+python3 board.py
 ```
 
 The round-1 concept sources are kept in `tools/concepts.py`, `testsheet.py` and `conceptsheet.py`.

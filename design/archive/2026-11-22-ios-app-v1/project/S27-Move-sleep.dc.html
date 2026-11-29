@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Move and sleep</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px -10px rgba(11,59,64,.28)}
+.r{animation:r .5s cubic-bezier(.23,1,.32,1) both}@keyframes r{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.draw{stroke-dasharray:400;stroke-dashoffset:400;animation:dw 1.4s .3s cubic-bezier(.23,1,.32,1) forwards}@keyframes dw{to{stroke-dashoffset:0}}
+.bar{transform-origin:bottom;animation:bg .8s cubic-bezier(.34,1.3,.64,1) both}@keyframes bg{from{transform:scaleY(0)}}
+.ring{transition:stroke-dashoffset 10s linear}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .25s ease}.p:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.r,.bar{animation:none!important}.draw{animation:none;stroke-dashoffset:0}.ring{transition:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C;display:flex;flex-direction:column;padding:58px 16px 30px;gap:12px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="S12-Today.dc.html" class="g p" aria-label="Back to Today" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1A1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.5px">Move and sleep</h1>
+  </div>
+  <section class="r" aria-label="After-lunch walk" style="background:#FFFFFF;border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(11,59,64,.06)">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:700">The after-lunch walk works</h2><span style="font-size:12.5px;color:#5C6F73">Glucose sensor, 14 days</span></div>
+    <svg width="100%" viewBox="0 0 320 96" role="img" aria-label="Sugar after lunch peaks near 162 without a walk and near 138 with a 10-minute walk">
+      <line x1="0" y1="90" x2="320" y2="90" stroke="#E1E8E7"/>
+      <path class="draw" d="M4 70 C60 66 90 14 140 12 C190 10 230 44 316 60" fill="none" stroke="#B9C6C4" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="draw" d="M4 70 C60 66 96 38 140 36 C190 34 230 56 316 64" fill="none" stroke="#0F5E63" stroke-width="3" stroke-linecap="round" style="animation-delay:.6s"/>
+      <text x="150" y="9" font-size="11" fill="#5C6F73" font-family="Inter,sans-serif">No walk · 162</text>
+      <text x="150" y="52" font-size="11" fill="#0F5E63" font-weight="600" font-family="Inter,sans-serif">10-min walk · 138</text>
+    </svg>
+    <button type="button" class="p" aria-pressed="{{walkPressed}}" onClick="{{walk}}" style="{{walkBtn}}">
+      <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="{{ringTrack}}" stroke-width="3.5"/><circle class="ring" cx="18" cy="18" r="15" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="{{ringOff}}" transform="rotate(-90 18 18)"/></svg>
+      {{walkLabel}}</button>
+  </section>
+  <section class="r" aria-label="Steps this week" style="background:#FFFFFF;border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(11,59,64,.06);animation-delay:.06s">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:700">Steps</h2><span style="font-size:13px;color:#4B5F64">Goal 6,000 · trend from watch</span></div>
+    <div role="img" aria-label="Steps Monday to Sunday: 5200, 6400, 4100, 6800, 5900, 7200, 4210 so far" style="position:relative;height:90px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end">
+      <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:66px;border-top:1.5px dashed #9AB8B5"></span>
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="7">
+        <span class="bar" style="height:{{s.h}};border-radius:6px;background:{{s.c}};animation-delay:{{s.d}}"></span>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;font-size:11.5px;color:#5C6F73;text-align:center"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+  </section>
+  <section class="r" aria-label="Sleep" style="background:#14262A;color:#FFFFFF;border-radius:24px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;animation-delay:.12s">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:700">Sleep</h2><span style="font-size:13px;color:rgba(255,255,255,.75)">Trend from ring</span></div>
+    <div style="display:flex;align-items:baseline;gap:6px"><b style="font-size:30px;font-weight:700;letter-spacing:-.5px">5 h 40 m</b><span style="font-size:14px;color:rgba(255,255,255,.8)">last night</span></div>
+    <div aria-hidden="true" style="display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px"><span style="flex:3;background:#5FC3BE"></span><span style="flex:1;background:#2C5C61"></span><span style="flex:4;background:#5FC3BE"></span><span style="flex:1;background:#F5B95A"></span><span style="flex:2;background:#5FC3BE"></span></div>
+    <p style="margin:0;font-size:14.5px;line-height:1.4;color:rgba(255,255,255,.9)">You woke at 3:10. Tea after 4 pm may be the reason. Try lights out by 10:30 tonight.</p>
+  </section>
+  <section class="r" aria-label="Blood pressure exercise" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:24px;padding:12px 14px;box-shadow:0 1px 2px rgba(11,59,64,.06);animation-delay:.18s">
+    <span style="width:44px;height:44px;border-radius:14px;background:#FDEFD6;display:grid;place-items:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8F540A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18M5 9h7v6h-3v6"/><circle cx="14" cy="5" r="2"/></svg></span>
+    <span style="flex:1;display:flex;flex-direction:column;gap:1px"><b style="font-size:15.5px;font-weight:600">Wall sit, 4 × 1 minute</b><span style="font-size:13px;color:#4B5F64">Strongest BP effect in studies. Ask your doctor first.</span></span>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { walking: false }; }
+  renderVals() {
+    const S = [5200, 6400, 4100, 6800, 5900, 7200, 4210];
+    const steps = S.map((v, i) => ({ h: Math.round(v / 7200 * 88) + 'px', c: i === 6 ? '#9AB8B5' : (v >= 6000 ? '#0F5E63' : '#5FA9A5'), d: (i * 60 + 200) + 'ms' }));
+    const w = this.state.walking;
+    return {
+      steps, walkPressed: w ? 'true' : 'false', walk: () => this.setState({ walking: !w }),
+      walkLabel: w ? 'Walking · tap to stop' : 'Start a 10-minute walk',
+      ringOff: w ? '0' : '94.2', ringTrack: 'rgba(255,255,255,.3)',
+      walkBtn: 'height:52px;border-radius:26px;border:0;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:16px;font-weight:600;color:#FFFFFF;cursor:pointer;background:' + (w ? '#14563A' : '#0F5E63')
+    };
+  }
+}
+</script>
+</body>
+</html>

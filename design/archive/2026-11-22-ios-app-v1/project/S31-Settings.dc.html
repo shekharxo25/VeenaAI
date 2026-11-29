@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px -10px rgba(11,59,64,.28)}
+.r{animation:r .45s cubic-bezier(.23,1,.32,1) both}@keyframes r{from{opacity:0;transform:translateY(8px)}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.97)}
+.row{transition:background-color .15s ease}.row:active{background:#EEF3F2}
+.prev{transition:font-size .35s cubic-bezier(.23,1,.32,1)}
+input[type=range]{accent-color:#0F5E63}
+@media (prefers-reduced-motion:reduce){.r{animation:none!important}.prev{transition:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C;display:flex;flex-direction:column;padding:58px 16px 24px;gap:8px">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <a href="S12-Today.dc.html" class="g p" aria-label="Back to Today" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1A1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  </div>
+  <h1 class="r" style="margin:0 4px;font-size:32px;font-weight:700;letter-spacing:-.5px">Settings</h1>
+  <a href="S11-Plans.dc.html" class="r p" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:20px;padding:12px 14px;text-decoration:none;color:#0B1A1C;animation-delay:.03s">
+    <span style="width:46px;height:46px;border-radius:23px;background:#FDEFD6;display:grid;place-items:center;font-size:20px;font-weight:700;color:#8F540A">S</span>
+    <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:17px">Shanta Iyer</b><span style="font-size:13.5px;color:#4B5F64">Family plan · renews 22 Nov 2027</span></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9AAAAD" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <h2 style="margin:6px 4px 0;font-size:13px;font-weight:600;color:#5C6F73">HEALTH</h2>
+  <div class="r" style="background:#FFFFFF;border-radius:20px;overflow:hidden;animation-delay:.06s">
+    <a href="S05-Conditions.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;text-decoration:none;color:#0B1A1C;border-bottom:.5px solid #E1E8E7"><span style="width:30px;height:30px;border-radius:8px;background:#E5484D;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span style="flex:1;font-size:16px">Conditions</span><span style="font-size:15px;color:#5C6F73">5</span></a>
+    <a href="S28-Medicines.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;text-decoration:none;color:#0B1A1C;border-bottom:.5px solid #E1E8E7"><span style="width:30px;height:30px;border-radius:8px;background:#0F5E63;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="3.25" transform="rotate(-35 12 12)"/></svg></span><span style="flex:1;font-size:16px">Medicines</span><span style="font-size:15px;color:#5C6F73">3</span></a>
+    <a href="S09-Devices.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;text-decoration:none;color:#0B1A1C"><span style="width:30px;height:30px;border-radius:8px;background:#2F3B40;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 3h8l1 4v10l-1 4H8l-1-4V7z"/></svg></span><span style="flex:1;font-size:16px">Devices</span><span style="font-size:15px;color:#5C6F73">3 connected</span></a>
+  </div>
+  <h2 style="margin:6px 4px 0;font-size:13px;font-weight:600;color:#5C6F73">VEENA</h2>
+  <div class="r" style="background:#FFFFFF;border-radius:20px;overflow:hidden;animation-delay:.09s">
+    <a href="S03-Language.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;text-decoration:none;color:#0B1A1C;border-bottom:.5px solid #E1E8E7"><span style="flex:1;font-size:16px">Language</span><span style="font-size:15px;color:#5C6F73;font-family:'Noto Sans Devanagari',sans-serif">हिन्दी</span><span style="font-size:15px;color:#5C6F73">and English</span></a>
+    <div style="padding:10px 14px 12px;border-bottom:.5px solid #E1E8E7;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><label for="ts" style="font-size:16px">Text size</label><span class="prev" style="font-size:{{prevSize}};font-weight:600">Skip today</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="font-size:13px">A</span><input id="ts" type="range" min="0" max="3" step="1" value="{{size}}" onChange="{{setSize}}" aria-valuetext="{{sizeName}}" style="flex:1"><span aria-hidden="true" style="font-size:22px;font-weight:600">A</span></div>
+    </div>
+    <a href="S10-Nudges.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;text-decoration:none;color:#0B1A1C"><span style="flex:1;font-size:16px">Nudges</span><span style="font-size:15px;color:#5C6F73">Balanced, 3 a day</span></a>
+  </div>
+  <h2 style="margin:6px 4px 0;font-size:13px;font-weight:600;color:#5C6F73">FAMILY AND PRIVACY</h2>
+  <div class="r" style="background:#FFFFFF;border-radius:20px;overflow:hidden;animation-delay:.12s">
+    <a href="S29-Family.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:0 14px;height:48px;text-decoration:none;color:#0B1A1C;border-bottom:.5px solid #E1E8E7"><span style="flex:1;font-size:16px">Shared with</span><span style="font-size:15px;color:#5C6F73">Arjun</span></a>
+    <button type="button" class="row" style="width:100%;display:flex;align-items:center;padding:0 14px;height:48px;border:0;background:transparent;font:inherit;font-size:16px;color:#8A2616;cursor:pointer">Delete my account and data</button>
+  </div>
+  <p style="margin:4px 8px 0;font-size:12.5px;line-height:1.4;color:#5C6F73;text-align:center">Your health data is stored in India. VeenaAI supports everyday choices; it does not diagnose and never replaces your doctor.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { size: 2 }; }
+  renderVals() {
+    const S = [['15px', 'Small'], ['17px', 'Default'], ['20px', 'Large'], ['24px', 'Extra large']];
+    const s = this.state.size;
+    return { size: s, prevSize: S[s][0], sizeName: S[s][1], setSize: (e) => this.setState({ size: Number(e.target.value) }) };
+  }
+}
+</script>
+</body>
+</html>

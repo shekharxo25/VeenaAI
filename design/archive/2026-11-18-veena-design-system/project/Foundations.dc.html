@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Veena foundations</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&amp;family=Baloo+Bhai+2:wght@600&amp;family=Baloo+Thambi+2:wght@600&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;family=Noto+Sans+Gujarati:wght@400&amp;family=Noto+Sans+Tamil:wght@400&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E6B5C}a:hover{color:#14493F}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1760px; box-sizing: border-box; background: #F5F7F3; color: #17201D; font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #1E6B5C">Foundations</div>
+    <h1 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; margin: 0">Colour, type, space and icons</h1>
+    <div style="font-size: 18px; color: #46534E; max-width: 900px">Built for a 60-year-old reading at arm's length on a mid-range Android phone in a bright kitchen. Every token below has a light and a dark value.</div>
+  </div>
+
+  <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 28px">Colour</div>
+      <div style="font-size: 14px; color: #46534E">Tulsi green carries the brand. Haldi yellow is warmth, used sparingly. Verdict colours are reserved for verdicts.</div>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Brand</div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{brand}}" as="c" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <div style="height: 64px; border-radius: 12px; background: {{c.hex}}; border: 1px solid {{c.edge}}"></div>
+              <div style="font-size: 13px; font-weight: 600">{{c.token}}</div>
+              <div style="font-size: 12px; color: #46534E; font-variant-numeric: tabular-nums">{{c.hex}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Neutrals</div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{neutrals}}" as="c" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <div style="height: 64px; border-radius: 12px; background: {{c.hex}}; border: 1px solid {{c.edge}}"></div>
+              <div style="font-size: 13px; font-weight: 600">{{c.token}}</div>
+              <div style="font-size: 12px; color: #46534E; font-variant-numeric: tabular-nums">{{c.hex}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Verdicts (text on tint passes 7:1)</div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <sc-for list="{{verdicts}}" as="v" hint-placeholder-count="3">
+            <div style="border-radius: 14px; background: {{v.bg}}; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: center; gap: 8px">
+                <div style="width: 22px; height: 22px; border-radius: {{v.radius}}; background: {{v.icon}}"></div>
+                <div style="font-weight: 700; font-size: 17px; color: {{v.fg}}">{{v.name}}</div>
+              </div>
+              <div style="font-size: 12px; line-height: 1.5; color: {{v.fg}}; white-space: pre-line; font-variant-numeric: tabular-nums">{{v.codes}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Dark theme (night use, dialysis chairs)</div>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; background: #0F1614; border-radius: 14px; padding: 14px">
+          <sc-for list="{{dark}}" as="c" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <div style="height: 44px; border-radius: 10px; background: {{c.hex}}; border: 1px solid #2A3632"></div>
+              <div style="font-size: 12px; font-weight: 600; color: #EAF1EE">{{c.token}}</div>
+              <div style="font-size: 11px; color: #A9B7B2; font-variant-numeric: tabular-nums">{{c.hex}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) 460px; gap: 24px">
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 28px">Type scale (mobile)</div>
+        <div style="font-size: 14px; color: #46534E">Baloo 2 for headings · Noto Sans for reading · nothing below 13 px</div>
+      </div>
+      <sc-for list="{{scale}}" as="t" hint-placeholder-count="7">
+        <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: baseline; border-top: 1px solid #E8EDE9; padding-top: 12px">
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div style="font-size: 14px; font-weight: 600">{{t.role}}</div>
+            <div style="font-size: 12px; color: #46534E; font-variant-numeric: tabular-nums">{{t.spec}}</div>
+          </div>
+          <div style="font-family: {{t.family}}; font-size: {{t.size}}; line-height: {{t.lh}}; font-weight: {{t.weight}}; letter-spacing: {{t.track}}; text-transform: {{t.case}}">{{t.sample}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 28px">Four scripts, one voice</div>
+      <div style="font-size: 14px; line-height: 1.5; color: #46534E">The Baloo family has a sibling per Indian script, so headings keep the same rounded warmth when a user switches language.</div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E8EDE9; padding-top: 12px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.25">Is this dal safe for me?</div>
+        <div style="font-size: 12px; color: #46534E">English · Baloo 2</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E8EDE9; padding-top: 12px">
+        <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.3">क्या यह दाल मेरे लिए ठीक है?</div>
+        <div style="font-size: 12px; color: #46534E">Hindi · Baloo 2 Devanagari</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E8EDE9; padding-top: 12px">
+        <div style="font-family: 'Baloo Bhai 2', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.3">શું આ દાળ મારા માટે સલામત છે?</div>
+        <div style="font-size: 12px; color: #46534E">Gujarati · Baloo Bhai 2</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #E8EDE9; padding-top: 12px">
+        <div style="font-family: 'Baloo Thambi 2', sans-serif; font-weight: 600; font-size: 24px; line-height: 1.35">இந்த பருப்பு எனக்கு பாதுகாப்பானதா?</div>
+        <div style="font-size: 12px; color: #46534E">Tamil · Baloo Thambi 2</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 24px">Space and shape</div>
+      <div style="display: flex; align-items: flex-end; gap: 10px">
+        <sc-for list="{{space}}" as="s" hint-placeholder-count="8">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <div style="width: {{s.px}}; height: {{s.px}}; background: #BFDCD2; border-radius: 3px"></div>
+            <div style="font-size: 12px; color: #46534E; font-variant-numeric: tabular-nums">{{s.n}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size: 14px; line-height: 1.5; color: #2E3A36">4 px base. Screen gutter 20. Card padding 16 to 20. Gap between cards 12.</div>
+      <div style="display: flex; gap: 12px; align-items: center">
+        <div style="width: 56px; height: 56px; border: 2px solid #1E6B5C; border-radius: 8px"></div>
+        <div style="width: 56px; height: 56px; border: 2px solid #1E6B5C; border-radius: 16px"></div>
+        <div style="width: 56px; height: 56px; border: 2px solid #1E6B5C; border-radius: 24px"></div>
+        <div style="width: 84px; height: 40px; border: 2px solid #1E6B5C; border-radius: 999px"></div>
+      </div>
+      <div style="font-size: 14px; line-height: 1.5; color: #2E3A36">Radius 8 chips · 16 cards · 24 sheets · pill for buttons and verdicts. Touch targets at least 48 × 48.</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 24px">Icons</div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; color: #1E6B5C">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><span style="font-size: 12px; color: #46534E">Scan meal</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg><span style="font-size: 12px; color: #46534E">Label</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 6 0V3M9 3v18M17 3c-2 2-2 6 0 8v10"></path></svg><span style="font-size: 12px; color: #46534E">Menu</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 13l2 2 4-4"></path></svg><span style="font-size: 12px; color: #46534E">Lab report</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"></path></svg><span style="font-size: 12px; color: #46534E">Fluids</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="7" rx="3.5" transform="rotate(-35 12 12.5)"></rect><path d="M10 7.5l4 6"></path></svg><span style="font-size: 12px; color: #46534E">Medicine</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"></path><path d="M4 20l8-8"></path></svg><span style="font-size: 12px; color: #46534E">Recipe</span></div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M6 15l4-4 3 3 5-6"></path></svg><span style="font-size: 12px; color: #46534E">Trend</span></div>
+      </div>
+      <div style="font-size: 14px; line-height: 1.5; color: #2E3A36">24 px grid, 2 px rounded stroke, drawn at 28 to 32 px in the app. Always paired with a word.</div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 24px">Nutrient badges</div>
+      <div style="font-size: 14px; line-height: 1.5; color: #2E3A36">Each tracked nutrient keeps one symbol and one hue everywhere: meters, labels, recipe cards and lab tiles.</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{nutrients}}" as="n" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div style="min-width: 40px; height: 40px; padding: 0 6px; box-sizing: border-box; border-radius: 10px; background: {{n.bg}}; color: {{n.fg}}; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">{{n.sym}}</div>
+            <div style="font-size: 14px; font-weight: 500">{{n.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (token, hex, edge) => ({ token, hex, edge: edge || hex });
+    return {
+      brand: [
+        sw('tulsi-900', '#14493F'), sw('tulsi-700', '#1E6B5C'), sw('tulsi-400', '#5FA593'),
+        sw('tulsi-100', '#E2EFEA'), sw('haldi-500', '#E9A23B'), sw('haldi-100', '#FCEFD8')
+      ],
+      neutrals: [
+        sw('ink', '#17201D'), sw('ink-2', '#46534E'), sw('ink-3', '#7C8984'),
+        sw('line', '#DCE3DE'), sw('ground', '#F5F7F3', '#DCE3DE'), sw('surface', '#FFFFFF', '#DCE3DE')
+      ],
+      verdicts: [
+        { name: 'Safe', fg: '#1F5F36', bg: '#E3F2E7', icon: '#2F7D4A', radius: '50%', codes: 'text #1F5F36\ntint #E3F2E7\nicon #2F7D4A' },
+        { name: 'Limit', fg: '#7A4F00', bg: '#FFF1D6', icon: '#B57A10', radius: '50% 0 0 50%', codes: 'text #7A4F00\ntint #FFF1D6\nicon #B57A10' },
+        { name: 'Parhez', fg: '#8C1D17', bg: '#FBE5E3', icon: '#B3261E', radius: '6px', codes: 'text #8C1D17\ntint #FBE5E3\nicon #B3261E' }
+      ],
+      dark: [
+        sw('ground', '#0F1614'), sw('surface', '#17211E'), sw('ink', '#EAF1EE'),
+        sw('tulsi', '#5FBFA7'), sw('haldi', '#F2B85C'), sw('parhez', '#F28B82')
+      ],
+      scale: [
+        { role: 'Display', spec: 'Baloo 2 · 34 / 40 · 700', family: "'Baloo 2', sans-serif", size: '34px', lh: '40px', weight: 700, track: '-0.3px', case: 'none', sample: 'Good morning, Kamla ji' },
+        { role: 'Title', spec: 'Baloo 2 · 26 / 32 · 600', family: "'Baloo 2', sans-serif", size: '26px', lh: '32px', weight: 600, track: '0', case: 'none', sample: 'Aloo sabzi is one to skip today' },
+        { role: 'Heading', spec: 'Baloo 2 · 21 / 28 · 600', family: "'Baloo 2', sans-serif", size: '21px', lh: '28px', weight: 600, track: '0', case: 'none', sample: 'Potassium left for today' },
+        { role: 'Body large', spec: 'Noto Sans · 18 / 28 · 400 (default)', family: "'Noto Sans', sans-serif", size: '18px', lh: '28px', weight: 400, track: '0', case: 'none', sample: 'Swap it for lauki sabzi, which is low in potassium.' },
+        { role: 'Body', spec: 'Noto Sans · 16 / 24 · 400', family: "'Noto Sans', sans-serif", size: '16px', lh: '24px', weight: 400, track: '0', case: 'none', sample: 'Based on your report from Thyrocare, 12 Nov 2026.' },
+        { role: 'Label', spec: 'Noto Sans · 14 / 20 · 600 · caps +0.6', family: "'Noto Sans', sans-serif", size: '14px', lh: '20px', weight: 600, track: '0.6px', case: 'uppercase', sample: 'Today · 1,240 of 2,000 mg' },
+        { role: 'Caption', spec: 'Noto Sans · 13 / 18 · 400 (minimum)', family: "'Noto Sans', sans-serif", size: '13px', lh: '18px', weight: 400, track: '0', case: 'none', sample: 'Values from IFCT 2017. Limits set by Dr. Rao.' }
+      ],
+      space: [4, 8, 12, 16, 20, 24, 32, 48].map((n) => ({ n, px: n + 'px' })),
+      nutrients: [
+        { sym: 'K', label: 'Potassium', bg: '#E8E4F6', fg: '#4A3A8C' },
+        { sym: 'P', label: 'Phosphorus', bg: '#E0EEF6', fg: '#1D5876' },
+        { sym: 'Na', label: 'Sodium', bg: '#ECEFEE', fg: '#3C4844' },
+        { sym: 'H₂O', label: 'Fluids', bg: '#DDEEFB', fg: '#18548A' },
+        { sym: 'C', label: 'Carbs and sugar', bg: '#F8E4EC', fg: '#8A2A52' },
+        { sym: 'Pr', label: 'Protein', bg: '#F3E8DE', fg: '#6E4421' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

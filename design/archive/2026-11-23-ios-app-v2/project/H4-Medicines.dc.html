@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lg{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.95)}
+.row:active{background:#E5E5EA;transition:none}
+.take{transition:width .45s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1),background-color .25s ease,color .25s ease}
+.lbl{transition:opacity .15s ease}
+.chk{stroke-dasharray:20;transition:stroke-dashoffset .35s cubic-bezier(.23,1,.32,1) .1s}
+.prog{transition:stroke-dashoffset .7s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1)}
+@media (prefers-reduced-motion:reduce){.take,.chk,.prog{transition:none}.tap:active{transform:none;opacity:.75}}
+@media (prefers-reduced-transparency:reduce){.lg{background:#F9F9FB;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div style="position:absolute;inset:0;overflow-y:auto;padding:104px 16px 40px;box-sizing:border-box">
+    <h1 style="margin:0 4px;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.2px">Medicines</h1>
+    <div style="margin-top:12px;background:#FFFFFF;border-radius:26px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+      <svg width="58" height="58" viewBox="0 0 58 58" role="img" aria-label="{{progAria}}"><circle cx="29" cy="29" r="24" fill="none" stroke="#EDEDF0" stroke-width="7"/><circle class="prog" cx="29" cy="29" r="24" fill="none" stroke="#5B6BC0" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="{{progOff}}" transform="rotate(-90 29 29)"/></svg>
+      <div style="display:flex;flex-direction:column"><b style="font-size:20px;font-variant-numeric:tabular-nums">{{taken}} of {{total}} today</b><span style="font-size:14px;color:#5E6266">{{next}}</span></div>
+    </div>
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <div>
+        <h2 style="margin:20px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">{{g.title}}</h2>
+        <div style="background:#FFFFFF;border-radius:26px;overflow:hidden">
+          <sc-for list="{{g.items}}" as="m" hint-placeholder-count="2">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:{{m.rule}}">
+              <span aria-hidden="true" style="width:36px;height:36px;border-radius:18px;background:{{m.tint}};display:grid;place-items:center;flex:none"><span style="width:18px;height:9px;border-radius:5px;background:{{m.pill}};transform:rotate(-30deg)"></span></span>
+              <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">{{m.name}}</span><span style="font-size:13px;color:#5E6266">{{m.how}}</span></span>
+              <button type="button" class="take tap" onClick="{{m.toggle}}" aria-pressed="{{m.on}}" aria-label="{{m.aria}}" style="height:34px;border-radius:17px;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:600;display:grid;place-items:center;width:{{m.w}};background:{{m.bg}};color:{{m.fg}}">
+                <span style="grid-area:1/1;opacity:{{m.lblOp}}" class="lbl">Take</span>
+                <svg style="grid-area:1/1" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path class="chk" d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dashoffset="{{m.off}}"/></svg>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+    <h2 style="margin:20px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Good to know</h2>
+    <div style="background:#FFFFFF;border-radius:26px;overflow:hidden">
+      <div style="display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:.5px solid rgba(60,60,67,.18)"><span style="width:30px;height:30px;border-radius:8px;background:#C98A14;display:grid;place-items:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7v6M12 16.5h.01"/></svg></span><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px">Metformin: 6 tablets left</span><span style="font-size:13px;color:#5E6266">Runs out Saturday</span></span><button type="button" class="tap" style="height:32px;padding:0 12px;border-radius:16px;border:0;background:#E3F1EF;color:#0F5E63;font:inherit;font-size:14px;font-weight:600;cursor:pointer">Remind Arjun</button></div>
+      <div style="display:flex;gap:12px;align-items:center;padding:12px 16px"><span style="width:30px;height:30px;border-radius:8px;background:#5B6BC0;display:grid;place-items:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 15.5h.01"/></svg></span><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px">Telmisartan raises potassium</span><span style="font-size:13px;color:#5E6266">Veena checks every food against it</span></span></div>
+    </div>
+    <p style="margin:10px 16px 0;font-size:13px;line-height:18px;color:#5E6266">Doses come from her prescription of 3 Nov. Only Dr Rao can change them.</p>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:104px;pointer-events:none;background:linear-gradient(#F2F2F7 55%,rgba(242,242,247,0))"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="H1-Health.dc.html" class="lg tap" aria-label="Back to Health" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a href="O4-Document-camera.dc.html" class="lg tap" aria-label="Scan a new prescription" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 10h8M8 14h5"/></svg></a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: { a: true, b: true, c: false, d: false } }; }
+  renderVals() {
+    const on = this.state.on;
+    const G = [
+      ['Morning, with breakfast', [['a', 'Metformin 500 mg', '1 tablet · after food', '#E3F1EF', '#2F8C8C'], ['b', 'Telmisartan 40 mg', '1 tablet', '#F9E7EC', '#C0506E']]],
+      ['Night, after dinner', [['c', 'Metformin 500 mg', '1 tablet · after food', '#E3F1EF', '#2F8C8C'], ['d', 'Febuxostat 40 mg', '1 tablet · for gout', '#EEF0FA', '#5B6BC0']]]
+    ];
+    const total = 4, taken = Object.keys(on).filter(k => on[k]).length;
+    const groups = G.map(g => ({ title: g[0], items: g[1].map((m, i) => {
+      const o = !!on[m[0]];
+      return { name: m[1], how: m[2], tint: m[3], pill: m[4], on: o ? 'true' : 'false', aria: (o ? 'Taken: ' : 'Mark taken: ') + m[1],
+        w: o ? '34px' : '74px', bg: o ? '#1F7A4D' : '#E9E9EE', fg: '#111416', lblOp: o ? '0' : '1', off: o ? '0' : '20',
+        rule: i < g[1].length - 1 ? '.5px solid rgba(60,60,67,.18)' : '0',
+        toggle: () => { const n = Object.assign({}, on); n[m[0]] = !o; this.setState({ on: n }); } };
+    }) }));
+    return {
+      groups, taken: String(taken), total: String(total),
+      progOff: String(150.8 * (1 - taken / total)), progAria: taken + ' of ' + total + ' doses taken today',
+      next: taken === total ? 'All done for today' : 'Next: after dinner, about 8:30'
+    };
+  }
+}
+</script>
+</body>
+</html>

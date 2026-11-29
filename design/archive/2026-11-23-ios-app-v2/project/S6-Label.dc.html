@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Label check</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lgd{background:rgba(40,40,44,.42);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.scan{animation:sc 1.1s cubic-bezier(.77,0,.175,1) .2s both}@keyframes sc{from{transform:translateY(-10px);opacity:1}to{transform:translateY(250px);opacity:0}}
+.hl{border-radius:5px;padding:1px 3px;margin:0 -3px;transition:background-color .3s ease,box-shadow .3s ease;cursor:pointer;border:0;font:inherit;color:inherit;text-align:left}
+.lift{animation:lf .55s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1) 1.1s both}
+@keyframes lf{from{transform:scale(.6);opacity:0}}
+.pop{transform-origin:24px 0;animation:pp .35s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) both}
+@keyframes pp{from{opacity:0;transform:scale(.92)}}
+.sheet{animation:up .55s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) .9s both}
+@keyframes up{from{transform:translateY(105%)}}
+.seg{transition:transform .32s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1)}
+@media (prefers-reduced-motion:reduce){.scan{animation:none;opacity:0}.lift,.pop,.sheet{animation:fd .2s ease both}.seg{transition:none}.tap:active{transform:none;opacity:.75}}
+@keyframes fd{from{opacity:0}}
+@media (prefers-reduced-transparency:reduce){.lgd{background:#2C2C2E;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#1A1712;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 30%,#3A3128,#14110D)"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="S1-Camera.dc.html" class="lgd tap" aria-label="Back to camera" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="lgd" style="height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:14px;font-weight:600;color:#FFFFFF">Label · Roasted makhana, 80 g</span>
+    <span style="width:44px"></span>
+  </div>
+  <div style="position:absolute;left:28px;right:28px;top:116px;height:268px;border-radius:14px;background:#F6F1E4;box-shadow:0 24px 50px -20px rgba(0,0,0,.8);padding:16px 18px;box-sizing:border-box;transform:rotate(-1.2deg);overflow:hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px;letter-spacing:1.2px;color:#2B2A26">INGREDIENTS</b><span class="lift" style="height:22px;padding:0 8px;border-radius:11px;background:#2E7D4F;color:#FFFFFF;font-size:11px;font-weight:700;display:flex;align-items:center;letter-spacing:.4px">LOW SODIUM</span></div>
+    <p style="margin:10px 0 0;font-size:14px;line-height:22px;color:#2B2A26">Fox nuts (makhana) 88%, rice bran oil, seasoning (<button type="button" class="hl" onClick="{{showK}}" aria-expanded="{{kExp}}" style="background:{{kBg}};box-shadow:{{kSh}}">potassium chloride</button>, dried onion, black pepper, <button type="button" class="hl" onClick="{{showT}}" aria-expanded="{{tExp}}" style="background:{{tBg}};box-shadow:{{tSh}}">tomato powder</button>, citric acid), rock salt.</p>
+    <div style="margin-top:12px;border-top:1px solid #2B2A26;padding-top:8px;display:grid;grid-template-columns:1fr auto;row-gap:3px;font-size:12.5px;color:#2B2A26"><span>Per 30 g serving</span><span></span><span>Sodium</span><span>45 mg</span><span>Potassium</span><span>not declared</span><span>Protein</span><span>3.1 g</span></div>
+    <span class="scan" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(rgba(245,185,90,0),rgba(245,185,90,.45));border-bottom:2px solid #F5B95A"></span>
+  </div>
+  <sc-if value="{{pop}}" hint-placeholder-val="{{true}}">
+    <div class="lgd pop" role="note" style="position:absolute;left:{{popX}};top:{{popY}};width:250px;border-radius:18px;padding:11px 13px;font-size:14px;line-height:19px;color:#FFFFFF"><b>{{popT}}</b><br>{{popB}}</div>
+  </sc-if>
+  <section class="sheet" aria-labelledby="t" style="position:absolute;left:6px;right:6px;bottom:6px;border-radius:34px;background:#FFFFFF;padding:10px 20px 16px">
+    <span aria-hidden="true" style="display:block;margin:0 auto;width:38px;height:5px;border-radius:3px;background:#C4C4C9"></span>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+      <span style="height:32px;padding:0 12px 0 6px;border-radius:16px;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;background:#F9E1DA;color:#8A2616"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#8A2616"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>Skip</span>
+      <span style="font-size:13px;color:#5E6266">Even though it says low sodium</span>
+    </div>
+    <h1 id="t" style="margin:10px 0 0;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.3px">The salt swap is potassium</h1>
+    <p style="margin:8px 0 0;font-size:16px;line-height:22px">Potassium chloride replaces salt here. With her potassium at 5.8 and telmisartan, salt substitutes are the one thing her kidney doctor asks to avoid.</p>
+    <div role="tablist" aria-label="Show" style="margin-top:14px;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E9E9EE;border-radius:12px;padding:2px">
+      <span aria-hidden="true" class="seg" style="{{ind}}"></span>
+      <sc-for list="{{tabs}}" as="b" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{b.sel}}" onClick="{{b.pick}}" style="position:relative;height:36px;border:0;background:transparent;font:inherit;font-size:14px;font-weight:600;color:#111416;cursor:pointer">{{b.label}}</button></sc-for>
+    </div>
+    <div style="margin-top:10px;min-height:96px">
+      <sc-for list="{{items}}" as="i" hint-placeholder-count="2">
+        <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:{{i.rule}}"><span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">{{i.a}}</span><span style="font-size:13px;color:#5E6266">{{i.b}}</span></span><span style="font-size:13px;color:#5E6266">{{i.c}}</span></div>
+      </sc-for>
+    </div>
+    <a href="M1-Meal-plan.dc.html" class="tap" style="margin-top:8px;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#FFFFFF;background:#0F5E63;text-decoration:none">Add a swap to the shopping list</a>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pop: 'k', tab: 0 }; }
+  renderVals() {
+    const p = this.state.pop, t = this.state.tab;
+    const on = '#F5D9A8', ring = '0 0 0 2px #E1A33C';
+    const I = t === 0
+      ? [['Plain roasted makhana', 'Same crunch, no seasoning', 'Go'], ['Roasted chana, unsalted', 'Small handful, 20 g', 'Go'], ['Puffed rice with lemon', 'Light and low potassium', 'Go']]
+      : [['Potassium chloride', 'Salt substitute', 'Avoid'], ['Rock salt', 'Small amount', 'Fine'], ['Tomato powder', 'Some potassium', 'Watch']];
+    return {
+      kBg: p === 'k' ? on : 'rgba(225,163,60,.28)', kSh: p === 'k' ? ring : 'none', kExp: p === 'k' ? 'true' : 'false',
+      tBg: p === 't' ? on : 'rgba(225,163,60,.18)', tSh: p === 't' ? ring : 'none', tExp: p === 't' ? 'true' : 'false',
+      showK: () => this.setState({ pop: p === 'k' ? '' : 'k' }), showT: () => this.setState({ pop: p === 't' ? '' : 't' }),
+      pop: !!p, popX: p === 't' ? '110px' : '40px', popY: p === 't' ? '236px' : '214px',
+      popT: p === 't' ? 'Tomato powder' : 'Potassium chloride',
+      popB: p === 't' ? 'A little potassium. Fine alone; it adds up with the seasoning.' : 'A salt substitute. Each gram has about 520 mg of potassium.',
+      ind: 'position:absolute;top:2px;left:2px;width:calc((100% - 4px) / 2);height:36px;border-radius:10px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.12);transform:translateX(' + (t * 100) + '%)',
+      tabs: ['Better snacks', 'What Veena found'].map((l, i) => ({ label: l, sel: t === i ? 'true' : 'false', pick: () => this.setState({ tab: i }) })),
+      items: I.map((x, i) => ({ a: x[0], b: x[1], c: x[2], rule: i < I.length - 1 ? '.5px solid rgba(60,60,67,.18)' : '0' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

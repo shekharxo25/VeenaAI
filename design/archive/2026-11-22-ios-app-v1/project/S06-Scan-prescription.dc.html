@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan a prescription</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FDEFD6}
+.gd{background:rgba(28,36,38,.38);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:.5px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 30px -10px rgba(0,0,0,.5)}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.94)}
+.sweep{animation:sw 2.4s cubic-bezier(.77,0,.175,1) infinite alternate}
+@keyframes sw{from{transform:translateY(0)}to{transform:translateY(372px)}}
+.snap{animation:sn .7s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes sn{from{opacity:0;transform:scale(1.25)}}
+.spin{animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tick{animation:tk 2.4s ease-in-out infinite}@keyframes tk{0%,100%{opacity:.55}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sweep,.snap,.spin,.tick{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:radial-gradient(90% 60% at 40% 45%,#5A4636 0%,#2E241C 60%,#15110D 100%);font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#FFFFFF">
+  <div aria-hidden="true" style="position:absolute;left:58px;top:176px;width:276px;height:388px;transform:rotate(-3deg);background:#F4F1EA;border-radius:4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7);padding:22px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;color:#2D3B40">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start"><div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;font-weight:700;font-family:Georgia,serif">Dr A. Rao, MD, DM</span><span style="font-size:8px;color:#6B7B80">Nephrology · City Kidney Clinic</span></div><span style="font-size:8px;color:#6B7B80">03.11.2026</span></div>
+    <div style="height:1px;background:#C9C3B6"></div>
+    <span style="font-size:20px;font-family:Georgia,serif;font-style:italic">℞</span>
+    <span style="font-size:11px;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;color:#1F3B73">1. Tab Metformin 500 mg — 1-0-1 after food</span>
+    <span style="font-size:11px;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;color:#1F3B73">2. Tab Telmisartan 40 mg — 1-0-0</span>
+    <span style="font-size:11px;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;color:#1F3B73">3. Tab Atorvastatin 10 mg — 0-0-1</span>
+    <span style="font-size:11px;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;color:#1F3B73;margin-top:6px">Dx: T2DM, HTN, CKD 3a, dyslipidaemia, gout</span>
+    <span style="font-size:11px;font-family:'Segoe Script','Bradley Hand','Comic Sans MS',cursive;color:#1F3B73">Low K⁺ diet. Review with RFT in 4 wks.</span>
+    <div style="flex:1"></div>
+    <div style="align-self:flex-end;width:80px;height:20px;border-bottom:1px solid #8A8476"></div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:46px;top:166px;width:300px;height:410px;transform:rotate(-3deg)">
+    <div class="snap" style="position:absolute;inset:0;border-radius:6px;background:rgba(95,195,190,.12);border:1.5px solid rgba(95,195,190,.75)"></div>
+    <div class="sweep" style="position:absolute;left:4px;right:4px;top:12px;height:26px;background:linear-gradient(180deg,rgba(95,195,190,0),rgba(95,195,190,.5) 70%,rgba(255,255,255,.95) 100%);border-radius:2px;filter:blur(.4px)"></div>
+  </div>
+  <a href="S05-Conditions.dc.html" class="gd p" aria-label="Close" style="position:absolute;left:16px;top:58px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+  <div class="gd" role="tablist" aria-label="Document type" style="position:absolute;left:50%;top:58px;transform:translateX(-50%);height:44px;border-radius:22px;padding:4px;display:flex;box-sizing:border-box">
+    <button type="button" role="tab" aria-selected="true" style="height:36px;padding:0 16px;border-radius:18px;border:0;background:rgba(255,255,255,.9);color:#0B1A1C;font:inherit;font-size:14px;font-weight:600">Prescription</button>
+    <button type="button" role="tab" aria-selected="false" style="height:36px;padding:0 16px;border-radius:18px;border:0;background:transparent;color:#FFFFFF;font:inherit;font-size:14px;font-weight:600">Lab report</button>
+  </div>
+  <button type="button" class="gd p" aria-label="Torch" style="position:absolute;right:16px;top:58px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;cursor:pointer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></button>
+  <div class="gd" role="status" style="position:absolute;left:50%;top:600px;transform:translateX(-50%);height:40px;padding:0 16px;border-radius:20px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;white-space:nowrap">
+    <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,.3)" stroke-width="3"/><path d="M21 12a9 9 0 0 0-9-9" stroke="#5FC3BE" stroke-width="3" stroke-linecap="round"/></svg>
+    <span>Reading · <span class="tick">3 medicines found</span></span></div>
+  <p style="position:absolute;left:0;right:0;top:650px;margin:0;text-align:center;font-size:14px;color:rgba(255,255,255,.85)">Hold steady. Printed and handwritten notes both work.</p>
+  <div style="position:absolute;left:0;right:0;bottom:46px;display:flex;align-items:center;justify-content:space-between;padding:0 38px">
+    <button type="button" class="gd p" aria-label="Choose from photos" style="width:52px;height:52px;border-radius:16px;display:grid;place-items:center;cursor:pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-7 7"/></svg></button>
+    <a href="S07-Prescription-read.dc.html" class="p" aria-label="Capture" style="width:78px;height:78px;border-radius:39px;display:grid;place-items:center;border:4px solid rgba(255,255,255,.95);box-sizing:border-box">
+      <span style="width:62px;height:62px;border-radius:31px;background:#FFFFFF;display:block"></span></a>
+    <button type="button" class="gd p" aria-label="Upload a PDF" style="width:52px;height:52px;border-radius:16px;display:grid;place-items:center;cursor:pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M12.5 11v6M10 14.5l2.5 2.5 2.5-2.5"/></svg></button>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Veena components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E6B5C}a:hover{color:#14493F}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1560px; box-sizing: border-box; background: #F5F7F3; color: #17201D; font-family: 'Noto Sans', 'Noto Sans Devanagari', system-ui, sans-serif; padding: 64px 80px; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: #1E6B5C">Components</div>
+    <h1 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.05; margin: 0">The parts every screen is built from</h1>
+    <div style="font-size: 18px; color: #46534E">Shown at 1x phone size. Numbers are sample values for a CKD stage 4 patient with type 2 diabetes.</div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+
+    <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Buttons · 56 px tall · pill</div>
+        <button type="button" style="height: 56px; border: 0; border-radius: 999px; background: #1E6B5C; color: #FFFFFF; font-family: 'Noto Sans', sans-serif; font-size: 18px; font-weight: 600">Log with the swap</button>
+        <button type="button" style="height: 56px; border: 2px solid #1E6B5C; border-radius: 999px; background: #FFFFFF; color: #1E6B5C; font-family: 'Noto Sans', sans-serif; font-size: 18px; font-weight: 600">Log as it is</button>
+        <button type="button" style="height: 48px; border: 0; background: transparent; color: #1E6B5C; font-family: 'Noto Sans', sans-serif; font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Why this verdict?</button>
+        <button type="button" disabled style="height: 56px; border: 0; border-radius: 999px; background: #E3E8E5; color: #7C8984; font-family: 'Noto Sans', sans-serif; font-size: 18px; font-weight: 600">Reading your report…</button>
+        <div style="display: flex; align-items: center; gap: 18px; padding-top: 6px">
+          <button type="button" aria-label="Take photo" style="width: 80px; height: 80px; border-radius: 50%; border: 5px solid #E9A23B; background: #FFFFFF; box-shadow: inset 0 0 0 5px #1E6B5C; padding: 0"></button>
+          <div style="font-size: 14px; line-height: 1.5; color: #46534E">Shutter. Haldi ring, tulsi core. The one place haldi is used at full strength.</div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Scan mode switch</div>
+        <div role="tablist" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #EEF2EF; border-radius: 999px; padding: 4px; gap: 4px">
+          <button type="button" role="tab" aria-selected="true" style="height: 44px; border: 0; border-radius: 999px; background: #FFFFFF; color: #17201D; font-weight: 600; font-size: 16px; box-shadow: 0 1px 3px rgba(23, 32, 29, 0.12)">Meal</button>
+          <button type="button" role="tab" aria-selected="false" style="height: 44px; border: 0; border-radius: 999px; background: transparent; color: #46534E; font-weight: 600; font-size: 16px">Label</button>
+          <button type="button" role="tab" aria-selected="false" style="height: 44px; border: 0; border-radius: 999px; background: transparent; color: #46534E; font-weight: 600; font-size: 16px">Menu</button>
+        </div>
+        <div style="font-size: 14px; line-height: 1.5; color: #46534E">Meal reads a plate. Label reads a packet's nutrition panel and ingredients. Menu reads a restaurant or delivery-app screenshot.</div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Caregiver switch</div>
+        <button type="button" style="display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px 0 8px; border: 1px solid #DCE3DE; border-radius: 999px; background: #FFFFFF; font-family: 'Noto Sans', sans-serif; text-align: left">
+          <span style="width: 40px; height: 40px; border-radius: 50%; background: #FCEFD8; color: #7A4F00; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px">KI</span>
+          <span style="display: flex; flex-direction: column; flex: 1"><span style="font-size: 12px; color: #46534E">Caring for</span><span style="font-size: 16px; font-weight: 600; color: #17201D">Amma · Kamla Iyer</span></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#46534E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div style="font-size: 14px; line-height: 1.5; color: #46534E">One family account, several patients. The person who cooks sees every profile's limits at once.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Food row with verdict</div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8EDE9">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #F3E8DE; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="9" ry="6" fill="#E9C27A"></ellipse><circle cx="9" cy="13" r="2" fill="#C99A4B"></circle><circle cx="14" cy="14" r="2.2" fill="#C99A4B"></circle></svg></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 17px; font-weight: 600">Aloo sabzi</div><div style="font-size: 14px; color: #46534E">1 katori · about 150 g</div></div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 8px; border-radius: 999px; background: #FBE5E3; color: #8C1D17; font-weight: 700; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z" fill="#B3261E"></path><path d="M7 12h10" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path></svg>Parhez</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8EDE9">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #FCEFD8; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 7 0 0 1-18 0z" fill="#E9A23B"></path><path d="M3 11h18" stroke="#C9821F" stroke-width="1.5"></path></svg></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 17px; font-weight: 600">Toor dal</div><div style="font-size: 14px; color: #46534E">Half katori is fine</div></div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 8px; border-radius: 999px; background: #FFF1D6; color: #7A4F00; font-weight: 700; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#B57A10" stroke-width="2.4"></circle><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="#B57A10"></path></svg>Limit</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E8EDE9">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: #E2EFEA; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="14" rx="9" ry="6" fill="#FBFBF8" stroke="#BFD0C9"></ellipse><circle cx="9" cy="12.5" r="0.9" fill="#7C8984"></circle><circle cx="13" cy="14.5" r="0.9" fill="#7C8984"></circle><circle cx="15.5" cy="12" r="0.9" fill="#7C8984"></circle></svg></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 17px; font-weight: 600">Jeera rice</div><div style="font-size: 14px; color: #46534E">1 katori · about 120 g</div></div>
+          <span style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px 0 8px; border-radius: 999px; background: #E3F2E7; color: #1F5F36; font-weight: 700; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2F7D4A"></circle><path d="M7.5 12.5l3 3 6-6.5" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Safe</span>
+        </div>
+        <div style="font-size: 14px; line-height: 1.5; color: #46534E">Portions in household measures first (katori, roti, glass), grams second.</div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Nutrient meter</div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="min-width: 32px; height: 32px; border-radius: 8px; background: #E8E4F6; color: #4A3A8C; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">K</span>
+            <span style="font-size: 16px; font-weight: 600; flex: 1">Potassium</span>
+            <span style="font-size: 15px; font-variant-numeric: tabular-nums; color: #46534E"><b style="color: #17201D">1,780</b> of 2,000 mg</span>
+          </div>
+          <div style="position: relative; height: 14px; border-radius: 999px; background: #EEF2EF; overflow: hidden">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 62%; background: #4A3A8C; border-radius: 999px 0 0 999px"></div>
+            <div style="position: absolute; left: 62%; top: 0; bottom: 0; width: 27%; background: repeating-linear-gradient(135deg, #B3261E 0 4px, #E5A39E 4px 8px)"></div>
+          </div>
+          <div style="font-size: 14px; color: #46534E">Eaten so far 1,240 · this meal adds 540 · 220 left</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="min-width: 32px; height: 32px; border-radius: 8px; background: #DDEEFB; color: #18548A; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">H₂O</span>
+            <span style="font-size: 16px; font-weight: 600; flex: 1">Fluids</span>
+            <span style="font-size: 15px; font-variant-numeric: tabular-nums; color: #46534E"><b style="color: #17201D">650</b> of 1,000 ml</span>
+          </div>
+          <div style="position: relative; height: 14px; border-radius: 999px; background: #EEF2EF; overflow: hidden">
+            <div style="position: absolute; left: 0; top: 0; bottom: 0; width: 65%; background: #18548A; border-radius: 999px 0 0 999px"></div>
+          </div>
+          <div style="font-size: 14px; color: #46534E">Dal and tea count as fluids too</div>
+        </div>
+        <div style="font-size: 14px; line-height: 1.5; color: #46534E">Solid fill is eaten. Hatched red is what this meal would add. Limits come from the prescription or the care team.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Veena message</div>
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFF1D6; overflow: hidden; flex: none; display: flex; align-items: flex-start; justify-content: center"><dc-import name="Veena" mood="caution" size="{{av}}" hint-size="76px,82px"></dc-import></div>
+          <div style="flex: 1; min-width: 0; background: #F5F7F3; border-radius: 4px 18px 18px 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+            <div style="font-size: 16px; line-height: 1.5">Potatoes are high in potassium, Kamla ji. Lauki sabzi is a kind swap tonight, or soak and double-boil the aloo first.</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1E6B5C; background: #FFFFFF; color: #1E6B5C; font-weight: 600; font-size: 14px">Show lauki recipe</button>
+              <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #DCE3DE; background: #FFFFFF; color: #17201D; font-weight: 600; font-size: 14px">How to leach</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Lab value tile</div>
+        <div style="border: 1px solid #E8EDE9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+            <div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 28px; height: 28px; border-radius: 8px; background: #E8E4F6; color: #4A3A8C; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">K</span><span style="font-size: 16px; font-weight: 600">Serum potassium</span></div>
+            <span style="font-size: 13px; font-weight: 700; color: #8C1D17; background: #FBE5E3; padding: 4px 10px; border-radius: 999px">High · 3 reports</span>
+          </div>
+          <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+            <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums">5.6</span><span style="font-size: 15px; color: #46534E">mmol/L</span></div>
+            <svg width="132" height="48" viewBox="0 0 132 48" aria-hidden="true"><rect x="0" y="22" width="132" height="18" fill="#E3F2E7"></rect><polyline points="6,30 46,20 86,14 126,10" fill="none" stroke="#4A3A8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="126" cy="10" r="4.5" fill="#B3261E"></circle></svg>
+          </div>
+          <div style="font-size: 13px; color: #46534E">Normal 3.5 to 5.0 · green band · last 4 reports, Aug to Nov 2026</div>
+        </div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Upload tile</div>
+        <button type="button" style="display: flex; align-items: center; gap: 14px; padding: 18px; border: 2px dashed #9CC3B6; border-radius: 16px; background: #F3F9F6; font-family: 'Noto Sans', sans-serif; text-align: left">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E6B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M12 17v-6M9 14l3-3 3 3"></path></svg>
+          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 600; color: #17201D">Add a report or prescription</span><span style="font-size: 14px; color: #46534E">Photo, PDF, or fetch from ABHA</span></span>
+        </button>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: #46534E">Critical alert (Veena steps aside)</div>
+        <div role="alert" style="background: #B3261E; color: #FFFFFF; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 18px; font-weight: 700; line-height: 1.35">Potassium 6.4 mmol/L in today's report is critically high.</div>
+          <div style="font-size: 15px; line-height: 1.5">Call your doctor now. If you feel weakness, chest pain or an irregular heartbeat, call 108.</div>
+          <div style="display: flex; gap: 10px">
+            <button type="button" style="flex: 1; height: 48px; border: 0; border-radius: 999px; background: #FFFFFF; color: #8C1D17; font-weight: 700; font-size: 16px">Call Dr. Rao</button>
+            <button type="button" style="flex: 1; height: 48px; border: 2px solid #FFFFFF; border-radius: 999px; background: transparent; color: #FFFFFF; font-weight: 700; font-size: 16px">Call 108</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { av: 76 };
+  }
+}
+</script>
+</body>
+</html>

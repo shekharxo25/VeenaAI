@@ -118,8 +118,8 @@ def phone(screen_html, scale, bg='#000'):
 
 # ---------------------------------------------------------------- CSS
 CSS = """
-@font-face{font-family:AnekL;src:url('file://FONTS/AnekLatin.ttf') format('truetype');font-weight:100 800;font-stretch:75% 125%}
-@font-face{font-family:AnekD;src:url('file://FONTS/AnekDevanagari.ttf') format('truetype');font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:AnekL;src:url('FONTS/AnekLatin.ttf') format('truetype');font-weight:100 800;font-stretch:75% 125%}
+@font-face{font-family:AnekD;src:url('FONTS/AnekDevanagari.ttf') format('truetype');font-weight:100 800;font-stretch:75% 125%}
 :root{--ink:#17191A;--ink2:#555C59;--ink3:#666D6A;--rule:#DCE0DD;--ground:#ECEEEB;--s2:#F4F5F3;--pen:#2539A6;--deep:#18246F;--pd:#86A8FF}
 *{box-sizing:border-box}
 body{margin:0;background:#9AA19D;font-family:AnekL,'Anek Latin',AnekD,'Anek Devanagari',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -598,7 +598,7 @@ def main():
     jobs += [(os.path.join(svgdir, 'veenaai-symbol-white.svg'), 32)] + [(os.path.join(svgdir, 'veenaai-symbol-small-white.svg'), n) for n in (16, 24)]
     jobs += [(os.path.join(websrc, 'tile-small.svg'), n) for n in (16, 32)] + [(os.path.join(websrc, 'tile-main.svg'), 48)]
     px = render_pngs(jobs)
-    css = CSS.replace('FONTS', FONTS)
+    css = CSS.replace('FONTS', os.path.relpath(FONTS, OUT))   # relative, so the committed board.html works from any checkout
     html = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>VeenaAI brand identity</title>'
             '<meta name="viewport" content="width=1920">'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'

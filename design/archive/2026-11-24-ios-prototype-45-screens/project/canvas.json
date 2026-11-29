@@ -1,0 +1,504 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-24T15:30:00Z"
+ },
+ "title": "VeenaAI iOS prototype, 45 screens",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "order": [
+  "Main.dc.html",
+  "02-sample.dc.html",
+  "03-who.dc.html",
+  "04-conditions.dc.html",
+  "05-documents.dc.html",
+  "06-confirm.dc.html",
+  "07-food-habits.dc.html",
+  "08-ready.dc.html",
+  "09-today.dc.html",
+  "10-diary.dc.html",
+  "11-check.dc.html",
+  "12-camera.dc.html",
+  "13-portion.dc.html",
+  "14-verdict.dc.html",
+  "15-breakdown.dc.html",
+  "16-research.dc.html",
+  "17-swaps.dc.html",
+  "18-logged.dc.html",
+  "19-voice.dc.html",
+  "20-barcode.dc.html",
+  "21-menu.dc.html",
+  "22-recipe.dc.html",
+  "23-ask.dc.html",
+  "24-week-plan.dc.html",
+  "25-groceries.dc.html",
+  "26-fasting.dc.html",
+  "27-fluids.dc.html",
+  "28-health.dc.html",
+  "29-readings.dc.html",
+  "30-lab-trend.dc.html",
+  "31-conflict.dc.html",
+  "32-medicines.dc.html",
+  "33-medicine.dc.html",
+  "34-dose-reminder.dc.html",
+  "35-feel.dc.html",
+  "36-sources.dc.html",
+  "37-insights.dc.html",
+  "38-ask-veena.dc.html",
+  "39-doctor-report.dc.html",
+  "40-family.dc.html",
+  "41-sharing.dc.html",
+  "42-plans.dc.html",
+  "43-settings.dc.html",
+  "44-medical-id.dc.html",
+  "45-urgent.dc.html"
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "01 Welcome",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "02-sample.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "02 Sample check",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "03-who.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "03 Who is this for",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "04-conditions.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "04 Conditions",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "05-documents.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "05 Add documents",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "06-confirm.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "06 Confirm what we read",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "07-food-habits.dc.html": {
+   "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "07 Food habits",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "08-ready.dc.html": {
+   "x": 3290,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "08 Plan ready",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "09-today.dc.html": {
+   "x": 0,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "09 Today",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "10-diary.dc.html": {
+   "x": 470,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "10 Food diary",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "11-check.dc.html": {
+   "x": 940,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "11 Check or log food",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "12-camera.dc.html": {
+   "x": 1410,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "12 Camera",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "13-portion.dc.html": {
+   "x": 1880,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "13 Confirm portion",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "14-verdict.dc.html": {
+   "x": 2350,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "14 Verdict",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "15-breakdown.dc.html": {
+   "x": 2820,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "15 Every condition",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "16-research.dc.html": {
+   "x": 3290,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "16 The research behind this answer",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "17-swaps.dc.html": {
+   "x": 3760,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "17 Safer swaps",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "18-logged.dc.html": {
+   "x": 4230,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "18 Logged",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "19-voice.dc.html": {
+   "x": 4700,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "19 Say what you ate",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "20-barcode.dc.html": {
+   "x": 5170,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "20 Barcode result",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "21-menu.dc.html": {
+   "x": 5640,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "21 Restaurant menu",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "22-recipe.dc.html": {
+   "x": 6110,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "22 Home recipe",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "23-ask.dc.html": {
+   "x": 6580,
+   "y": 1564,
+   "w": 390,
+   "h": 844,
+   "title": "23 Ask about a choice",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "24-week-plan.dc.html": {
+   "x": 0,
+   "y": 2828,
+   "w": 390,
+   "h": 844,
+   "title": "24 Week plan",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "25-groceries.dc.html": {
+   "x": 470,
+   "y": 2828,
+   "w": 390,
+   "h": 844,
+   "title": "25 Grocery list",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "26-fasting.dc.html": {
+   "x": 940,
+   "y": 2828,
+   "w": 390,
+   "h": 844,
+   "title": "26 Fasting days",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "27-fluids.dc.html": {
+   "x": 1410,
+   "y": 2828,
+   "w": 390,
+   "h": 844,
+   "title": "27 Fluids for Papa",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "28-health.dc.html": {
+   "x": 0,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "28 Health",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "29-readings.dc.html": {
+   "x": 470,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "29 Readings",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "30-lab-trend.dc.html": {
+   "x": 940,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "30 Lab trend",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "31-conflict.dc.html": {
+   "x": 1410,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "31 Targets that disagree",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "32-medicines.dc.html": {
+   "x": 1880,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "32 Medicines",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "33-medicine.dc.html": {
+   "x": 2350,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "33 Telmisartan",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "34-dose-reminder.dc.html": {
+   "x": 2820,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "34 Dose reminder",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "35-feel.dc.html": {
+   "x": 3290,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "35 How do you feel",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "36-sources.dc.html": {
+   "x": 3760,
+   "y": 4092,
+   "w": 390,
+   "h": 844,
+   "title": "36 Reports and connections",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "37-insights.dc.html": {
+   "x": 0,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "37 This week",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "38-ask-veena.dc.html": {
+   "x": 470,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "38 Ask Veena",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "39-doctor-report.dc.html": {
+   "x": 940,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "39 Doctor report",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "40-family.dc.html": {
+   "x": 1410,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "40 Family",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "41-sharing.dc.html": {
+   "x": 1880,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "41 Sharing",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "42-plans.dc.html": {
+   "x": 2350,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "42 Plans",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "43-settings.dc.html": {
+   "x": 2820,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "43 Settings",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "44-medical-id.dc.html": {
+   "x": 3290,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "44 Medical ID",
+   "is_interactive": true,
+   "radius": 44
+  },
+  "45-urgent.dc.html": {
+   "x": 3760,
+   "y": 5356,
+   "w": 390,
+   "h": 844,
+   "title": "45 Urgent help",
+   "is_interactive": true,
+   "radius": 44
+  }
+ },
+ "notes": {
+  "onboard": {
+   "x": 0,
+   "y": 40,
+   "text": "Onboarding and first value",
+   "kind": "title1",
+   "maxW": 3680
+  },
+  "check": {
+   "x": 0,
+   "y": 1304,
+   "text": "Today, the diary and checking food",
+   "kind": "title1",
+   "maxW": 6970
+  },
+  "plan": {
+   "x": 0,
+   "y": 2568,
+   "text": "Planning: week plan, groceries, fasting days and fluids",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "health": {
+   "x": 0,
+   "y": 3832,
+   "text": "Health: readings, labs, medicines, symptoms and connected sources",
+   "kind": "title1",
+   "maxW": 4150
+  },
+  "more": {
+   "x": 0,
+   "y": 5096,
+   "text": "Insights, Veena, the doctor, family, plans, settings and safety",
+   "kind": "title1",
+   "maxW": 4150
+  }
+ },
+ "designSystems": []
+}

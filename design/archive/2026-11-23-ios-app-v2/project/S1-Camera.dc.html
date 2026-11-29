@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan a meal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+.lgd{background:rgba(40,40,44,.4);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.93)}
+.tag{animation:tag .52s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) both}
+@keyframes tag{from{opacity:0;transform:scale(.9);filter:blur(6px)}}
+.box{animation:box .4s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1) both}
+@keyframes box{from{opacity:0;transform:scale(1.15)}}
+.strip{transition:transform .52s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1)}
+.focus{animation:fc .6s ease-out both}@keyframes fc{from{filter:blur(10px)}}
+@media (prefers-reduced-motion:reduce){.tag,.box{animation:fd .2s ease both}.focus{animation:none}.strip{transition:none}.tap:active{transform:none;opacity:.7}}
+@keyframes fd{from{opacity:0}}
+@media (prefers-reduced-transparency:reduce){.lgd{background:#2C2C2E;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#000000;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#FFFFFF">
+  <div class="focus" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;bottom:180px;background:repeating-linear-gradient(94deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px),radial-gradient(110% 80% at 50% 45%,#7A5638 0%,#4A3220 55%,#1E140D 100%);overflow:hidden">
+    <div style="position:absolute;left:25px;top:170px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F2F3F4 0%,#C9CDD1 52%,#9DA3A8 70%,#D9DDE0 72%,#8E959A 100%);box-shadow:0 30px 60px -18px rgba(0,0,0,.75)">
+      <div style="position:absolute;left:40px;top:40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#E4E7EA,#9AA1A6)"><div style="position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8E3A22 0 6%,transparent 7%),radial-gradient(circle at 62% 40%,#7A2E1A 0 7%,transparent 8%),radial-gradient(circle at 45% 65%,#8E3A22 0 6%,transparent 7%),radial-gradient(circle at 70% 70%,#7A2E1A 0 6%,transparent 7%),radial-gradient(circle,#A8472A 0%,#7D3219 100%)"></div></div>
+      <div style="position:absolute;left:150px;top:150px;width:150px;height:120px;border-radius:48% 52% 45% 55%;background:radial-gradient(circle at 40% 35%,#FFFFFF 0%,#F3EFE4 55%,#DCD5C2 100%)"></div>
+      <div style="position:absolute;left:190px;top:46px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#F2F7E5 0 30%,#B9D58A 31% 70%,#4F7A2B 71%)"></div>
+      <div style="position:absolute;left:236px;top:84px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#F2F7E5 0 30%,#B9D58A 31% 70%,#4F7A2B 71%)"></div>
+    </div>
+    <div class="box" style="position:absolute;left:58px;top:203px;width:144px;height:144px;border-radius:32px;border:2px solid rgba(255,255,255,.92);animation-delay:.55s"></div>
+    <div class="box" style="position:absolute;left:168px;top:312px;width:166px;height:136px;border-radius:32px;border:2px dashed rgba(245,185,90,.95);animation-delay:.7s"></div>
+    <div class="box" style="position:absolute;left:208px;top:206px;width:120px;height:92px;border-radius:26px;border:2px solid rgba(255,255,255,.92);animation-delay:.85s"></div>
+    <span class="lgd tag" style="position:absolute;left:50px;top:160px;height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:14px;font-weight:600;animation-delay:.6s">Rajma · 1 katori</span>
+    <span class="lgd tag" style="position:absolute;left:150px;top:460px;height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;animation-delay:.75s"><span style="width:8px;height:8px;border-radius:4px;background:#F5B95A"></span>Rice · how much?</span>
+    <span class="lgd tag" style="position:absolute;left:226px;top:164px;height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:14px;font-weight:600;animation-delay:.9s">Cucumber</span>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="T1-Today.dc.html" class="lgd tap" aria-label="Close" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="lgd" style="height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;font-size:15px;font-weight:600">Checking for Amma</span>
+    <button type="button" class="lgd tap" aria-label="Torch off" style="width:44px;height:44px;border-radius:22px;border:0;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></button>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:180px;background:#000000">
+    <div role="tablist" aria-label="What to scan" style="height:40px;overflow:hidden;position:relative">
+      <div class="strip" style="position:absolute;top:0;left:50%;display:flex;gap:0;transform:{{stripT}}">
+        <sc-for list="{{modes}}" as="m" hint-placeholder-count="4">
+          <button type="button" role="tab" aria-selected="{{m.sel}}" onClick="{{m.pick}}" style="width:84px;height:40px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;letter-spacing:.8px;color:{{m.color}};cursor:pointer;transition:color .2s ease">{{m.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 36px 0">
+      <a href="M2-Diary.dc.html" class="tap" aria-label="Today's diary" style="width:50px;height:50px;border-radius:12px;background:radial-gradient(circle at 36% 42%,#B9A38C 0 20%,#9E8670 21% 28%,transparent 29%),radial-gradient(circle at 66% 62%,#C6492E 0 14%,transparent 15%),#F3E7D3;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)"></a>
+      <a href="S2-Verdict-sheet.dc.html" class="tap" aria-label="Check this meal" style="width:78px;height:78px;border-radius:39px;border:4px solid #FFFFFF;box-sizing:border-box;display:grid;place-items:center"><span style="width:64px;height:64px;border-radius:32px;background:#FFFFFF;display:block"></span></a>
+      <a href="V2-Voice.dc.html" class="lgd tap" aria-label="Describe it by voice" style="width:50px;height:50px;border-radius:25px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></a>
+    </div>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 0 }; }
+  renderVals() {
+    const M = ['MEAL', 'LABEL', 'MENU', 'REPORT'];
+    const m = this.state.mode;
+    return {
+      modes: M.map((l, i) => ({ label: l, sel: m === i ? 'true' : 'false', color: m === i ? '#F5B95A' : '#FFFFFF', pick: () => this.setState({ mode: i }) })),
+      stripT: 'translateX(' + (-(m * 84 + 42)) + 'px)'
+    };
+  }
+}
+</script>
+</body>
+</html>

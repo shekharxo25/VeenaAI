@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One quick question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.sheet{animation:sh .58s cubic-bezier(.32,.72,0,1) both}@keyframes sh{from{transform:translateY(100%)}}
+.r{animation:r .55s cubic-bezier(.23,1,.32,1) both}@keyframes r{from{opacity:0;transform:translateY(10px)}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,border-color .2s ease}.p:active{transform:scale(.95)}
+.br{animation:br 4.2s ease-in-out infinite}@keyframes br{50%{transform:translateY(-3px)}}
+.lvl{transition:height .45s cubic-bezier(.34,1.3,.64,1)}
+@media (prefers-reduced-motion:reduce){.sheet,.r,.br{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:radial-gradient(110% 80% at 50% 30%,#7A5638 0%,#4A3220 55%,#1E140D 100%);font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C">
+  <div aria-hidden="true" style="position:absolute;left:25px;top:90px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#F2F3F4 0%,#C9CDD1 52%,#9DA3A8 70%,#8E959A 100%);filter:blur(10px);opacity:.85">
+    <div style="position:absolute;left:150px;top:150px;width:150px;height:120px;border-radius:48%;background:#F3EFE4"></div>
+    <div style="position:absolute;left:50px;top:50px;width:110px;height:110px;border-radius:50%;background:#8E3A22"></div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(8,14,15,.25)"></div>
+  <section class="sheet" aria-label="Question about your meal" style="position:absolute;left:8px;right:8px;bottom:8px;border-radius:40px;padding:12px 18px 22px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;background:rgba(250,252,251,.82);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #FFFFFF,0 -10px 40px rgba(0,0,0,.3)">
+    <span aria-hidden="true" style="align-self:center;width:38px;height:5px;border-radius:3px;background:#C7D2D0"></span>
+    <div class="r" style="display:flex;align-items:center;gap:12px">
+      <span style="width:52px;height:52px;border-radius:26px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img class="br" src="/_blob/b2bb4dccc0f33443eaea170476bd9451" alt="" style="width:60px;height:66px;margin-top:6px"></span>
+      <div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:13px;font-weight:600;color:#5C6F73">ONE QUICK QUESTION</span><h1 style="margin:0;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:-.3px">How much rice is on the plate?</h1></div>
+    </div>
+    <div role="radiogroup" aria-label="Rice portion" class="r" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation-delay:.08s">
+      <sc-for list="{{rice}}" as="o" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{o.checked}}" class="p" onClick="{{o.pick}}" style="{{o.style}}">
+          <span aria-hidden="true" style="position:relative;width:54px;height:30px;border-radius:0 0 27px 27px;background:#C9CDD1;overflow:hidden;display:block"><span class="lvl" style="position:absolute;left:0;right:0;bottom:0;height:{{o.level}};background:#F6F2E6;border-top:1px solid #E5DECB"></span></span>
+          <span style="font-size:15px;font-weight:600">{{o.label}}</span><span style="font-size:12.5px;color:#5C6F73">{{o.sub}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <h2 class="r" style="margin:4px 0 0;font-size:17px;font-weight:600;animation-delay:.14s">Ghee or oil on top?</h2>
+    <div role="radiogroup" aria-label="Ghee or oil" class="r" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;animation-delay:.18s">
+      <sc-for list="{{ghee}}" as="o" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{o.checked}}" class="p" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button>
+      </sc-for>
+    </div>
+    <p class="r" style="margin:2px 0 0;font-size:14px;line-height:1.4;color:#4B5F64;animation-delay:.22s">Photos can't see hidden oil or how full a bowl is. One answer makes the check far more accurate.</p>
+    <a href="S16-Have-less.dc.html" class="p" style="margin-top:4px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#FFFFFF;text-decoration:none;background:#0F5E63;box-shadow:0 12px 24px -12px rgba(15,94,99,.8)">Check my plate</a>
+    <a href="S16-Have-less.dc.html" style="height:40px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none">Skip, estimate for me</a>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { rice: 1, ghee: 1 }; }
+  renderVals() {
+    const R = [['Half katori', 'about 75 g', '40%'], ['1 katori', 'about 150 g', '70%'], ['2 katoris', 'about 300 g', '100%']];
+    const rice = R.map((r, i) => {
+      const on = this.state.rice === i;
+      return { label: r[0], sub: r[1], level: r[2], checked: on ? 'true' : 'false', pick: () => this.setState({ rice: i }),
+        style: 'border-radius:20px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:#0B1A1C;cursor:pointer;' + (on ? 'background:#FFFFFF;border:2px solid #0F5E63;box-shadow:0 10px 20px -14px rgba(15,94,99,.9)' : 'background:rgba(255,255,255,.6);border:2px solid transparent') };
+    });
+    const ghee = ['None', 'A little', 'Yes, a lot'].map((g, i) => {
+      const on = this.state.ghee === i;
+      return { label: g, checked: on ? 'true' : 'false', pick: () => this.setState({ ghee: i }),
+        style: 'height:44px;border-radius:22px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;' + (on ? 'background:#0F5E63;color:#FFFFFF;border:1px solid #0F5E63' : 'background:rgba(255,255,255,.7);color:#0B1A1C;border:1px solid #D3DEDD') };
+    });
+    return { rice, ghee };
+  }
+}
+</script>
+</body>
+</html>

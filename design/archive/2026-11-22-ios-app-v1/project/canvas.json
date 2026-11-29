@@ -1,0 +1,372 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "01 Launch",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "S02-Welcome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "02 Meet Veena",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "S03-Language.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "03 Language",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "S04-Who.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "04 Who we care for",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "S05-Conditions.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "05 Conditions",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "S06-Scan-prescription.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "06 Scan prescription",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "S07-Prescription-read.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "07 Prescription read",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "S08-Lab-report.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "08 Lab report",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "S09-Devices.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "09 Devices",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "S10-Nudges.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "10 Nudges",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "S11-Plans.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "11 Plans",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "S12-Today.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "12 Today",
+      "w": 390,
+      "x": 1410,
+      "y": 1264
+    },
+    "S13-Scan-food.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "13 Scan a meal",
+      "w": 390,
+      "x": 1880,
+      "y": 1264
+    },
+    "S14-Clarify.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "14 Quick question",
+      "w": 390,
+      "x": 2350,
+      "y": 1264
+    },
+    "S15-Skip-today.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "15 Verdict: Skip today",
+      "w": 390,
+      "x": 2820,
+      "y": 1264
+    },
+    "S16-Have-less.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "16 Verdict: Have less",
+      "w": 390,
+      "x": 3290,
+      "y": 1264
+    },
+    "S17-Go-ahead.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "17 Verdict: Go ahead",
+      "w": 390,
+      "x": 0,
+      "y": 2528
+    },
+    "S18-Label-scan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "18 Label scan",
+      "w": 390,
+      "x": 470,
+      "y": 2528
+    },
+    "S19-Menu.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "19 Menu scan",
+      "w": 390,
+      "x": 940,
+      "y": 2528
+    },
+    "S20-Diary.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "20 Food diary",
+      "w": 390,
+      "x": 1410,
+      "y": 2528
+    },
+    "S21-Plan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "21 Weekly plan",
+      "w": 390,
+      "x": 1880,
+      "y": 2528
+    },
+    "S22-Recipe.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "22 Recipe",
+      "w": 390,
+      "x": 2350,
+      "y": 2528
+    },
+    "S23-Ask-Veena.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "23 Ask Veena",
+      "w": 390,
+      "x": 2820,
+      "y": 2528
+    },
+    "S24-Voice.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "24 Voice",
+      "w": 390,
+      "x": 3290,
+      "y": 2528
+    },
+    "S25-Reports.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "25 Health picture",
+      "w": 390,
+      "x": 0,
+      "y": 3792
+    },
+    "S26-Potassium.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "26 Marker detail",
+      "w": 390,
+      "x": 470,
+      "y": 3792
+    },
+    "S27-Move-sleep.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "27 Move and sleep",
+      "w": 390,
+      "x": 940,
+      "y": 3792
+    },
+    "S28-Medicines.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "28 Medicines",
+      "w": 390,
+      "x": 1410,
+      "y": 3792
+    },
+    "S29-Family.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "29 Family",
+      "w": 390,
+      "x": 1880,
+      "y": 3792
+    },
+    "S30-Alert.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "30 Urgent alert",
+      "w": 390,
+      "x": 2350,
+      "y": 3792
+    },
+    "S31-Settings.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "31 Settings",
+      "w": 390,
+      "x": 2820,
+      "y": 3792
+    },
+    "S32-Lock-screen.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 48,
+      "title": "32 Lock Screen",
+      "w": 390,
+      "x": 3290,
+      "y": 3792
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-22T09:45:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "row1": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Welcome and setup",
+      "w": 240,
+      "x": 0,
+      "y": -250
+    },
+    "row2": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Setup, Today and scanning",
+      "w": 240,
+      "x": 0,
+      "y": 1015
+    },
+    "row3": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Verdicts, food and Veena",
+      "w": 240,
+      "x": 0,
+      "y": 2279
+    },
+    "row4": {
+      "kind": "title1",
+      "maxW": 3680,
+      "text": "Health, family and care",
+      "w": 240,
+      "x": 0,
+      "y": 3543
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "S02-Welcome.dc.html",
+    "S03-Language.dc.html",
+    "S04-Who.dc.html",
+    "S05-Conditions.dc.html",
+    "S06-Scan-prescription.dc.html",
+    "S07-Prescription-read.dc.html",
+    "S08-Lab-report.dc.html",
+    "S09-Devices.dc.html",
+    "S10-Nudges.dc.html",
+    "S11-Plans.dc.html",
+    "S12-Today.dc.html",
+    "S13-Scan-food.dc.html",
+    "S14-Clarify.dc.html",
+    "S15-Skip-today.dc.html",
+    "S16-Have-less.dc.html",
+    "S17-Go-ahead.dc.html",
+    "S18-Label-scan.dc.html",
+    "S19-Menu.dc.html",
+    "S20-Diary.dc.html",
+    "S21-Plan.dc.html",
+    "S22-Recipe.dc.html",
+    "S23-Ask-Veena.dc.html",
+    "S24-Voice.dc.html",
+    "S25-Reports.dc.html",
+    "S26-Potassium.dc.html",
+    "S27-Move-sleep.dc.html",
+    "S28-Medicines.dc.html",
+    "S29-Family.dc.html",
+    "S30-Alert.dc.html",
+    "S31-Settings.dc.html",
+    "S32-Lock-screen.dc.html"
+  ],
+  "pages": [],
+  "title": "VeenaAI iOS App"
+}

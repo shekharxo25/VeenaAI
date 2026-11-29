@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lab trends screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E6B5C}a:hover{color:#14493F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F7F3; color: #17201D; font-family: 'Noto Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; padding: 52px 20px 0; display: flex; flex-direction: column; gap: 12px; min-height: 0">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.15">Reports</div>
+      <button type="button" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid #1E6B5C; background: #FFFFFF; color: #1E6B5C; font-weight: 600; font-size: 14px">+ Add report</button>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E6B5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 13l2 2 4-4"></path></svg>
+      <div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">Kidney and sugar panel</span><span style="font-size: 13px; color: #46534E">Lab report, 12 Nov 2026 · 14 values read</span></div>
+      <span style="font-size: 12px; font-weight: 700; color: #1F5F36; background: #E3F2E7; padding: 4px 8px; border-radius: 999px">Checked by you</span>
+    </div>
+
+    <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 20px; padding: 10px 14px 12px 8px; display: flex; gap: 10px; align-items: center">
+      <div style="width: 60px; height: 60px; border-radius: 50%; background: #E3F2E7; overflow: hidden; flex: none; display: flex; justify-content: center; align-items: flex-start"><dc-import name="Veena" mood="celebrate" size="{{av}}" hint-size="88px,95px"></dc-import></div>
+      <div style="font-size: 15px; line-height: 1.42">HbA1c came down from 7.8 to 7.2. Well done. Potassium is still high, so I will flag high-potassium foods more firmly.</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{labs}}" as="l" hint-placeholder-count="5">
+        <div style="background: #FFFFFF; border: 1px solid #E3E9E5; border-radius: 16px; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 4px 10px; align-items: center">
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 15px; font-weight: 600">{{l.name}}</span><span style="font-size: 12px; font-weight: 700; color: {{l.fg}}; background: {{l.bg}}; padding: 2px 8px; border-radius: 999px">{{l.flag}}</span></div>
+            <div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums">{{l.value}}</span><span style="font-size: 13px; color: #46534E">{{l.unit}}</span></div>
+            <div style="font-size: 12px; color: #5E6B66">{{l.range}}</div>
+          </div>
+          <svg width="92" height="40" viewBox="0 0 92 40" aria-hidden="true"><polyline points="{{l.points}}" fill="none" stroke="{{l.line}}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="86" cy="{{l.endY}}" r="4" fill="{{l.line}}"></circle></svg>
+        </div>
+      </sc-for>
+    </div>
+
+    <button type="button" style="height: 52px; border: 0; border-radius: 999px; background: #1E6B5C; color: #FFFFFF; font-family: 'Noto Sans', sans-serif; font-size: 17px; font-weight: 600">Share summary with Dr. Rao</button>
+  </div>
+
+  <nav style="height: 84px; background: #FFFFFF; border-top: 1px solid #DCE3DE; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px; margin-top: 12px">
+    <a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #46534E; text-decoration: none; font-size: 12px; font-weight: 600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"></path></svg>Today</a>
+    <a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #46534E; text-decoration: none; font-size: 12px; font-weight: 600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16-1 10-7 16-16 16z"></path><path d="M4 20l8-8"></path></svg>Recipes</a>
+    <a href="Scan.dc.html" aria-label="Scan" style="justify-self: center; width: 60px; height: 60px; margin-top: -22px; border-radius: 50%; background: #1E6B5C; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 7px #E9A23B; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg></a>
+    <a href="Labs.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #1E6B5C; text-decoration: none; font-size: 12px; font-weight: 700"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 13l2 2 4-4"></path></svg>Reports</a>
+    <a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: #46534E; text-decoration: none; font-size: 12px; font-weight: 600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-5 5-7 8-7s7 2 8 7"></path></svg>Family</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const high = { flag: 'High', fg: '#8C1D17', bg: '#FBE5E3', line: '#B3261E' };
+    const low = { flag: 'Low', fg: '#7A4F00', bg: '#FFF1D6', line: '#B57A10' };
+    const better = { flag: 'Improving', fg: '#1F5F36', bg: '#E3F2E7', line: '#2F7D4A' };
+    const pts = (ys) => ys.map((y, i) => (6 + i * 26.67).toFixed(1) + ',' + y).join(' ');
+    return {
+      av: 88,
+      labs: [
+        Object.assign({ name: 'Potassium', value: '5.6', unit: 'mmol/L', range: 'Normal 3.5 to 5.0 · 3 reports high', points: pts([28, 20, 14, 10]), endY: 10 }, high),
+        Object.assign({ name: 'HbA1c', value: '7.2', unit: '%', range: 'Your target below 7.0', points: pts([10, 14, 20, 24]), endY: 24 }, better),
+        Object.assign({ name: 'Phosphorus', value: '5.9', unit: 'mg/dL', range: 'Normal 2.5 to 4.5', points: pts([22, 18, 16, 14]), endY: 14 }, high),
+        Object.assign({ name: 'Haemoglobin', value: '9.8', unit: 'g/dL', range: 'Normal 12 to 15.5', points: pts([18, 22, 24, 26]), endY: 26 }, low)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

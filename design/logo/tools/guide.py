@@ -1,11 +1,11 @@
 """One-page logo usage guide (A4). Writes kit/guide/usage-guide.html; guide.js prints it to PDF and PNG.
-Usage: VEENA_FONTS=<fonts dir> python3 guide.py [kitdir]"""
+Usage: python3 guide.py [kitdir]   (fonts from design/fonts, or VEENA_FONTS)"""
 import os, sys, base64, copy
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import mark
 K = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'kit'))
-FONTS = os.environ.get('VEENA_FONTS', '')
+FONTS = os.environ.get('VEENA_FONTS') or os.path.abspath(os.path.join(HERE, '..', '..', 'fonts'))
 OUT = os.path.join(K, 'guide'); os.makedirs(OUT, exist_ok=True)
 
 
@@ -63,8 +63,9 @@ mins = [
 
 ff = ''
 if FONTS:
-    ff = (f'@font-face{{font-family:AnekL;src:url("file://{FONTS}/AnekLatin.ttf")}}'
-          f'@font-face{{font-family:AnekD;src:url("file://{FONTS}/AnekDevanagari.ttf")}}')
+    rel = os.path.relpath(FONTS, OUT)   # relative, so the committed HTML works from any checkout
+    ff = (f'@font-face{{font-family:AnekL;src:url("{rel}/AnekLatin.ttf")}}'
+          f'@font-face{{font-family:AnekD;src:url("{rel}/AnekDevanagari.ttf")}}')
 
 css = ff + '''
 @page{size:A4;margin:0}

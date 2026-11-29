@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan a document</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FFFFFF}
+.lgd{background:rgba(40,40,44,.42);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.94)}
+.quad{animation:quad 1.6s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1) .5s both}
+@keyframes quad{from{opacity:0;transform:rotate(-3deg) scale(1.12)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+.ring{stroke-dasharray:107;stroke-dashoffset:107;animation:rg 1.2s linear 1.3s forwards}@keyframes rg{to{stroke-dashoffset:0}}
+.flash{animation:fl .5s ease-out 2.5s both}@keyframes fl{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+.fly{animation:fly .62s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) 2.6s both}
+@keyframes fly{from{opacity:0;transform:translate(150px,-430px) scale(4.2) rotate(-3deg)}30%{opacity:1}to{opacity:1;transform:none}}
+.st1{animation:s1 2.6s linear both}@keyframes s1{0%,92%{opacity:1}100%{opacity:0}}
+.st2{animation:s2 .3s ease 2.6s both}@keyframes s2{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.quad,.fly{animation:fd .2s ease .5s both}.ring{animation:none;stroke-dashoffset:0}.flash{animation:none;opacity:0}.st1{animation:none;opacity:0}.st2{animation:none}}
+@keyframes fd{from{opacity:0}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#000000;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#FFFFFF">
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:100px;height:560px;background:radial-gradient(90% 70% at 45% 45%,#5D4A3A 0%,#2E241C 70%,#16110D 100%);overflow:hidden">
+    <div style="position:absolute;left:62px;top:64px;width:266px;height:380px;transform:rotate(-3deg);background:#F5F2EB;border-radius:3px;box-shadow:0 24px 40px -18px rgba(0,0,0,.7);padding:22px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px;color:#2D3B40">
+      <div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:700;font-family:Georgia,serif">Dr A. Rao, MD, DM</span><span style="font-size:8px;color:#6B7B80">03.11.2026</span></div>
+      <span style="font-size:8px;color:#6B7B80;margin-top:-6px">Nephrology · City Kidney Clinic</span>
+      <div style="height:1px;background:#C9C3B6"></div>
+      <span style="font-size:20px;font-family:Georgia,serif;font-style:italic">℞</span>
+      <span style="font-size:11px;font-family:'Bradley Hand','Segoe Script',cursive;color:#1F3B73">1. Tab Metformin 500 mg 1-0-1</span>
+      <span style="font-size:11px;font-family:'Bradley Hand','Segoe Script',cursive;color:#1F3B73">2. Tab Telmisartan 40 mg 1-0-0</span>
+      <span style="font-size:11px;font-family:'Bradley Hand','Segoe Script',cursive;color:#1F3B73">3. Tab Atorvastatin 10 mg 0-0-1</span>
+      <span style="font-size:11px;font-family:'Bradley Hand','Segoe Script',cursive;color:#1F3B73;margin-top:6px">Dx: T2DM, HTN, CKD 3a, dyslipidaemia, gout</span>
+      <span style="font-size:11px;font-family:'Bradley Hand','Segoe Script',cursive;color:#1F3B73">Low K⁺ diet. RFT in 4 wks.</span>
+    </div>
+    <div class="quad" style="position:absolute;left:58px;top:60px;width:274px;height:388px;border-radius:4px;background:rgba(95,195,190,.22);border:2px solid #5FC3BE"></div>
+    <div class="flash" style="position:absolute;inset:0;background:#FFFFFF"></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px">
+    <a href="O3-Add-health.dc.html" style="height:44px;display:flex;align-items:center;font-size:17px;text-decoration:none">Cancel</a>
+    <button type="button" class="lgd tap" aria-label="Torch off" style="width:44px;height:44px;border-radius:22px;border:0;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg></button>
+  </div>
+  <div role="status" style="position:absolute;left:0;right:0;top:672px;display:grid;place-items:center">
+    <span class="lgd st1" style="grid-area:1/1;height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600">
+      <svg width="18" height="18" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4"/><circle class="ring" cx="19" cy="19" r="17" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" transform="rotate(-90 19 19)"/></svg>Hold still</span>
+    <span class="lgd st2" style="grid-area:1/1;height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600">Page 1 captured · add another or tap Done</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:40px;display:flex;align-items:center;justify-content:space-between;padding:0 28px">
+    <span class="fly" aria-label="1 page captured" style="width:48px;height:64px;border-radius:5px;background:#F5F2EB;box-shadow:0 0 0 2px #FFFFFF;display:block;position:relative"><span style="position:absolute;right:-8px;top:-8px;min-width:20px;height:20px;border-radius:10px;background:#0F5E63;font-size:12px;font-weight:700;display:grid;place-items:center">1</span></span>
+    <button type="button" class="tap" aria-label="Capture page" style="width:76px;height:76px;border-radius:38px;border:4px solid #FFFFFF;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0"><span style="width:62px;height:62px;border-radius:31px;background:#FFFFFF;display:block"></span></button>
+    <a href="O5-Review.dc.html" class="lgd tap" style="height:44px;padding:0 18px;border-radius:22px;display:flex;align-items:center;font-size:17px;font-weight:600;text-decoration:none">Done</a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

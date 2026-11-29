@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Urgent result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.row:active{background:#F3E4DF;transition:none}
+.in{animation:in .4s ease-out both}@keyframes in{from{opacity:0}}
+.cta{transition:background-color .25s ease}
+.lbl{animation:lb .3s ease both}@keyframes lb{from{opacity:0;filter:blur(3px)}}
+.box{transition:background-color .2s ease,box-shadow .2s ease}
+@media (prefers-reduced-motion:reduce){.in,.lbl{animation:none}.tap:active{transform:none;opacity:.75}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#FFF7F5;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div style="position:absolute;inset:0;overflow-y:auto;padding:104px 20px 210px;box-sizing:border-box">
+    <div class="in" style="display:flex;align-items:center;gap:8px;color:#8A2616;font-size:15px;font-weight:700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8L22 20H2z" fill="#B42318"/><rect x="11" y="9" width="2" height="6" rx="1" fill="#FFFFFF"/><circle cx="12" cy="17.3" r="1.2" fill="#FFFFFF"/></svg>Urgent lab result</div>
+    <h1 class="in" style="margin:10px 0 0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.3px">Amma's potassium is 6.3. Call Dr Rao's clinic now.</h1>
+    <p class="in" style="margin:10px 0 0;font-size:17px;line-height:24px;color:#3A3F42">Above 6.0 can affect the heart. The clinic will tell you whether she needs to come in today. Thyrocare report, 26 Nov, 9:12 am.</p>
+    <h2 style="margin:22px 4px 7px;font-size:13px;font-weight:600;color:#8A2616;text-transform:uppercase;letter-spacing:.2px">Does she have any of these right now?</h2>
+    <div style="background:#FFFFFF;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px #F1D3CB">
+      <sc-for list="{{signs}}" as="s" hint-placeholder-count="4">
+        <button type="button" role="checkbox" aria-checked="{{s.on}}" class="row" onClick="{{s.toggle}}" style="width:100%;display:flex;align-items:center;gap:12px;padding:13px 16px;border:0;border-bottom:{{s.rule}};background:transparent;font:inherit;text-align:left;cursor:pointer;color:#111416">
+          <span class="box" style="width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;background:{{s.bg}};box-shadow:{{s.ring}}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="opacity:{{s.tick}}"><path d="M3 7.4l2.6 2.6L11 4.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span style="font-size:17px">{{s.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <h2 style="margin:22px 4px 7px;font-size:13px;font-weight:600;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Until you speak to the clinic</h2>
+    <ul style="margin:0;padding:0 4px;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:22px">
+      <li style="display:flex;gap:10px"><span aria-hidden="true" style="width:6px;height:6px;border-radius:3px;background:#111416;margin-top:8px;flex:none"></span>No fruit, coconut water, salt substitutes or potato.</li>
+      <li style="display:flex;gap:10px"><span aria-hidden="true" style="width:6px;height:6px;border-radius:3px;background:#111416;margin-top:8px;flex:none"></span>Do not stop or change her medicines on your own.</li>
+      <li style="display:flex;gap:10px"><span aria-hidden="true" style="width:6px;height:6px;border-radius:3px;background:#111416;margin-top:8px;flex:none"></span>Keep her phone near her. Arjun has also been told.</li>
+    </ul>
+    <p style="margin:18px 4px 0;font-size:13px;line-height:18px;color:#5E6266">This alert came through Focus and Silent mode because her report crossed a limit Dr Rao set. VeenaAI is not an emergency service.</p>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="T1-Today.dc.html" class="tap" aria-label="Close" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <a href="H2-Marker.dc.html" style="font-size:16px;font-weight:600;text-decoration:none">See the report</a>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 16px 30px;background:linear-gradient(rgba(255,247,245,0),#FFF7F5 24%);display:flex;flex-direction:column;gap:8px">
+    <a href="{{ctaHref}}" class="cta tap" aria-label="{{ctaAria}}" style="height:58px;border-radius:29px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;font-weight:700;color:#FFFFFF;text-decoration:none;background:{{ctaBg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="lbl" data-k="{{ctaKey}}">{{cta}}</span></a>
+    <sc-if value="{{anySign}}" hint-placeholder-val="{{false}}"><a href="tel:+910000000000" class="tap" style="height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:#111416;background:#FFFFFF;text-decoration:none;box-shadow:inset 0 0 0 1px #E3E3E8">Call Dr Rao's clinic too</a></sc-if>
+    <sc-if value="{{noSign}}" hint-placeholder-val="{{true}}"><a href="T1-Today.dc.html" style="height:44px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none">I've already spoken to the doctor</a></sc-if>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { on: {} }; }
+  renderVals() {
+    const on = this.state.on;
+    const S = ['Chest pain or tightness', 'Racing or uneven heartbeat', 'Very weak legs or arms', 'Trouble breathing'];
+    const any = Object.keys(on).some(k => on[k]);
+    return {
+      signs: S.map((l, i) => ({ label: l, on: on[i] ? 'true' : 'false', bg: on[i] ? '#B42318' : '#FFFFFF', ring: on[i] ? 'none' : 'inset 0 0 0 1.5px #C4C4C9', tick: on[i] ? '1' : '0', rule: i < S.length - 1 ? '.5px solid rgba(60,60,67,.18)' : '0', toggle: () => { const n = Object.assign({}, on); n[i] = !n[i]; this.setState({ on: n }); } })),
+      anySign: any, noSign: !any,
+      cta: any ? 'Call 112 now' : 'Call Dr Rao’s clinic', ctaKey: any ? '1' : '0',
+      ctaAria: any ? 'Call 112 emergency' : 'Call Dr Rao’s clinic',
+      ctaHref: any ? 'tel:112' : 'tel:+910000000000',
+      ctaBg: any ? '#B42318' : '#0F5E63'
+    };
+  }
+}
+</script>
+</body>
+</html>

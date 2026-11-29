@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Talk to Veena</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FDEFD6}
+.gw{background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:.5px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 34px -14px rgba(0,0,0,.5)}
+.orb{animation:orb 12s ease-in-out infinite alternate}@keyframes orb{to{transform:translate(40px,60px) scale(1.2)}}
+.orb2{animation:orb2 14s ease-in-out infinite alternate}@keyframes orb2{to{transform:translate(-50px,-40px) scale(.9)}}
+.bar{transform-origin:center;animation:bar 1s ease-in-out infinite}@keyframes bar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.halo{animation:halo 2.4s cubic-bezier(.23,1,.32,1) infinite}@keyframes halo{0%{transform:scale(.92);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+.br{animation:br 3.6s ease-in-out infinite}@keyframes br{50%{transform:translateY(-4px)}}
+.word{animation:wd .5s cubic-bezier(.23,1,.32,1) both}@keyframes wd{from{opacity:0;filter:blur(6px);transform:translateY(6px)}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.93)}
+@media (prefers-reduced-motion:reduce){.orb,.orb2,.bar,.halo,.br,.word{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#0A3C41;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#FFFFFF;display:flex;flex-direction:column;align-items:center">
+  <div aria-hidden="true" class="orb" style="position:absolute;left:-80px;top:80px;width:320px;height:320px;border-radius:50%;background:#1C8A86;filter:blur(70px);opacity:.8"></div>
+  <div aria-hidden="true" class="orb2" style="position:absolute;right:-90px;bottom:120px;width:300px;height:300px;border-radius:50%;background:#C98A2E;filter:blur(80px);opacity:.45"></div>
+  <div class="gw" style="position:relative;margin-top:60px;height:36px;padding:0 14px;border-radius:18px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">
+    <span style="width:8px;height:8px;border-radius:4px;background:#6FD39C"></span><span lang="en">Listening in</span> <span style="font-family:'Noto Sans Devanagari',sans-serif">हिन्दी</span></div>
+  <div style="position:relative;margin-top:56px;width:230px;height:230px;display:grid;place-items:center">
+    <span aria-hidden="true" class="halo" style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5)"></span>
+    <span aria-hidden="true" class="halo" style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation-delay:1.2s"></span>
+    <div class="gw" style="width:210px;height:210px;border-radius:50%;display:flex;justify-content:center;align-items:flex-end;overflow:hidden">
+      <img class="br" src="/_blob/67f2d10e4f0800834fb55e296eec51b7" alt="Veena listening, hand cupped" style="width:178px;height:196px;margin-bottom:-12px">
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:relative;margin-top:34px;height:44px;display:flex;align-items:center;gap:5px">
+    <sc-for list="{{bars}}" as="b" hint-placeholder-count="13">
+      <span class="bar" style="width:5px;height:{{b.h}};border-radius:3px;background:rgba(255,255,255,.9);animation-delay:{{b.d}};animation-duration:{{b.t}}"></span>
+    </sc-for>
+  </div>
+  <p aria-live="polite" style="position:relative;margin:30px 28px 0;text-align:center;font-family:'Noto Sans Devanagari',sans-serif;font-size:27px;line-height:1.55;font-weight:600">
+    <sc-for list="{{words}}" as="w" hint-placeholder-count="7"><span class="word" style="display:inline-block;margin:0 4px;animation-delay:{{w.d}}">{{w.t}}</span></sc-for>
+  </p>
+  <p lang="en" style="position:relative;margin:8px 32px 0;text-align:center;font-size:15px;color:rgba(255,255,255,.82)">"Can I have a samosa this evening?"</p>
+  <div style="flex:1"></div>
+  <div style="position:relative;display:flex;align-items:center;gap:28px;margin-bottom:52px">
+    <a href="S23-Ask-Veena.dc.html" class="gw p" aria-label="Switch to typing" lang="en" style="width:60px;height:60px;border-radius:30px;display:grid;place-items:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg></a>
+    <a href="S12-Today.dc.html" class="p" aria-label="Stop listening" lang="en" style="width:78px;height:78px;border-radius:39px;display:grid;place-items:center;background:#FFFFFF;box-shadow:0 16px 34px -12px rgba(0,0,0,.6)">
+      <span style="width:24px;height:24px;border-radius:7px;background:#B3361F"></span></a>
+    <button type="button" class="gw p" aria-label="Mute Veena's voice" lang="en" style="width:60px;height:60px;border-radius:30px;display:grid;place-items:center;cursor:pointer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const H = [14, 24, 36, 22, 40, 30, 44, 28, 38, 20, 32, 18, 12];
+    const bars = H.map((h, i) => ({ h: h + 'px', d: (i * 70) + 'ms', t: (0.8 + (i % 4) * 0.15) + 's' }));
+    const words = 'क्या मैं आज शाम को समोसा खा सकती हूँ?'.split(' ').map((t, i) => ({ t, d: (300 + i * 220) + 'ms' }));
+    return { bars, words };
+  }
+}
+</script>
+</body>
+</html>
