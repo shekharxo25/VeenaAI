@@ -7,11 +7,12 @@ Usage:
      optional per katori: "ghost": 0.25 (extra share this meal would add), "ghostKind": "less"
   python3 -I gen.py glyph '{"kind":"less","size":64}'          hero glyph, animated once (kinds: go less skip ask)
   python3 -I gen.py ghost '{"items":[{"name":"Potassium","frac":0.62,"add":0.34,"state":1,"label":"+640 mg"}],"kind":"less","size":56,"id":"g1"}'
-  python3 -I gen.py appicon '{"size":120,"variant":"light","id":"ai1"}'   draft app icon (light|dark|tinted)
+  python3 -I gen.py appicon '{"size":120,"variant":"light"}'   app icon from the logo kit (light|dark|tinted)
+  python3 -I gen.py logo '{"art":"horizontal","variant":"white","h":24}'   logo-kit lockup (files in tools/logo/)
   python3 -I gen.py rhythm '{"days":["full","full","empty","full","full","todo","todo"],"size":30}'
      day states: full (counted), empty (missed), todo (not yet), paused, today (today not yet counted)
 """
-import json, math, sys
+import json, math, os, re, sys
 
 def _tw(text, size, k):
     # approximate rendered width for masking the meniscus behind labels
@@ -179,34 +180,28 @@ def rhythm(cfg):
     parts.append('</svg>')
     return ''.join(parts)
 
+VA_MAIN = [('M22 42H234V66H22Z', 'nonzero'), ('M174 42H199V211H174Z', 'nonzero'), ('M22.00 86.00A82 128 0 0 0 186.00 86.00Z M47.29 107.00H160.71A58 100 0 0 1 148.57 150.00H59.43A58 100 0 0 1 47.29 107.00Z', 'evenodd')]
+VA_REV = [('M22 42H234V65H22Z', 'nonzero'), ('M174.5 42H198.5V211H174.5Z', 'nonzero'), ('M22.00 86.00A82 128 0 0 0 186.00 86.00Z M46.17 106.00H161.83A59 101 0 0 1 149.64 150.00H58.36A59 101 0 0 1 46.17 106.00Z', 'evenodd')]
+VA_T = 'translate(159.43 153.43) scale(2.8015)'   # mark at 58% of a 1024 tile, nudged right 6 (design/logo/tools/export.py)
+
 def appicon(cfg):
-    """Draft app icon: a steel thali with three katoris on pen-deep blue. {"size":120,"variant":"light|dark|tinted"}"""
+    """App icon from the logo kit: va katori, white on pen deep. {"size":120,"variant":"light|dark|tinted"}"""
     size = cfg.get('size', 120)
     v = cfg.get('variant', 'light')
-    pal = {'light': ('#18246F', '#DDE1DD', '#F6F7F6', '#FFFFFF', '#C4CAC6', '#E9ECE9', '#18246F'),
-           'dark': ('#0B0F2E', '#3A3F3D', '#262A29', '#4A514E', '#5A625F', '#2E3331', '#8DA0FF'),
-           'tinted': ('#1C1C1E', '#8E8E93', '#3A3A3C', '#AEAEB2', '#636366', '#48484A', '#FFFFFF')}[v]
-    bg, rim, bed, kr, ke, kb, lv = pal
-    uid = cfg.get('id', 'ai')
-    out = [f'<svg width="{size}" height="{size}" viewBox="0 0 1024 1024" role="img" aria-label="VeenaAI app icon">',
-           f'<rect width="1024" height="1024" rx="229" fill="{bg}"/>',
-           f'<circle cx="512" cy="512" r="372" fill="{rim}"/>',
-           f'<circle cx="512" cy="512" r="352" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5"/>',
-           f'<circle cx="512" cy="512" r="330" fill="{bed}"/>']
-    for i, ang in enumerate((-90, 30, 150)):
-        a = math.radians(ang)
-        cx, cy = 512 + 200 * math.cos(a), 512 + 200 * math.sin(a)
-        out.append(f'<clipPath id="{uid}{i}"><circle cx="{cx:.0f}" cy="{cy:.0f}" r="92"/></clipPath>')
-        out.append(f'<circle cx="{cx:.0f}" cy="{cy+6:.0f}" r="114" fill="#000" fill-opacity=".10"/>')
-        out.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="112" fill="{kr}" stroke="{ke}" stroke-width="6"/>')
-        out.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="92" fill="{kb}"/>')
-        lvl = (0.55, 0.38, 0.7)[i]
-        top = cy + 92 - 184 * lvl
-        out.append(f'<rect clip-path="url(#{uid}{i})" x="{cx-92:.0f}" y="{top:.0f}" width="184" height="{cy+92-top:.0f}" fill="{lv}" fill-opacity=".22"/>')
-        out.append(f'<line clip-path="url(#{uid}{i})" x1="{cx-92:.0f}" x2="{cx+92:.0f}" y1="{top:.0f}" y2="{top:.0f}" stroke="{lv}" stroke-opacity=".7" stroke-width="8"/>')
-    out.append('</svg>')
-    return ''.join(out)
+    bg, fg, paths = {'light': ('#18246F', '#FFFFFF', VA_MAIN), 'dark': ('#16181D', '#86A8FF', VA_REV), 'tinted': ('#1C1C1E', '#FFFFFF', VA_REV)}[v]
+    body = ''.join(f'<path fill-rule="{r}" d="{d}"/>' for d, r in paths)
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 1024 1024" role="img" aria-label="VeenaAI app icon">'
+            f'<rect width="1024" height="1024" rx="229" fill="{bg}"/><g fill="{fg}" transform="{VA_T}">{body}</g></svg>')
+
+def logo(cfg):
+    """Logo-kit lockup inline. {"art":"horizontal","variant":"white","h":24}"""
+    art, var, h = cfg.get('art', 'horizontal'), cfg.get('variant', 'colour'), cfg.get('h', 24)
+    svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logo', f'veenaai-{art}-{var}.svg')).read().strip()
+    vb = [float(x) for x in re.search(r'viewBox="([^"]+)"', svg).group(1).split()]
+    w = round(h * vb[2] / vb[3], 1)
+    svg = re.sub(r' width="[^"]+" height="[^"]+"', f' width="{w}" height="{h}"', svg, count=1)
+    return re.sub(r'<title>[^<]*</title>', '', svg)
 
 if __name__ == '__main__':
-    fn = {'plate': plate, 'glyph': glyph, 'ghost': ghost, 'rhythm': rhythm, 'appicon': appicon}[sys.argv[1]]
+    fn = {'plate': plate, 'glyph': glyph, 'ghost': ghost, 'rhythm': rhythm, 'appicon': appicon, 'logo': logo}[sys.argv[1]]
     print(fn(json.loads(sys.argv[2])))

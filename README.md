@@ -12,8 +12,9 @@ This folder holds stage 1 of the master prompt: the design.
 | `design/boards/sheets/` | Contact sheets of every board, light and dark: the quickest way to see the whole design |
 | `design/boards/project/` | The 83 built boards (`.dc.html`), the shared stylesheet `veena.css` and the canvas index |
 | `design/boards/src/` | Board sources (`<board>.body.html`) |
-| `design/boards/tools/` | The generators and build scripts (plate, verdict glyphs, ghost portion, Rhythm row, app icon, stylesheet, renderer) |
+| `design/boards/tools/` | The generators and build scripts (plate, verdict glyphs, ghost portion, Rhythm row, app icon and logo from the kit, stylesheet, renderer) |
 | `design/boards/BOARD-BRIEF.md` | The brief and shared sample data the boards were built from |
+| `design/logo/` | The logo: brief, concepts, the full kit (SVG masters, PNGs, Xcode AppIcon set, Icon Composer layers, web icons, usage guide PDF, presentation board) and the scripts that build it. Start with `design/logo/README.md` |
 
 The interactive canvas (every board, press Play to click through) is at https://claude.ai/artifact/K3krDL6CwEvYGpfB3kBX3e. It is private until shared from its Share menu.
 

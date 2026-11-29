@@ -352,6 +352,35 @@ SF Symbols only, monochrome rendering, coloured with text colours (`ink`, `ink2`
 
 The design boards draw close stand-ins in SVG (1.5 pt stroke beside regular text, 2 pt beside semibold); production uses the named symbol.
 
+### 6.1 Logo and app icon
+
+The symbol is **व**, the first letter of वीणा, drawn as a katori hanging from the headline (the shirorekha) and filled to its level. The white counter is the room left. The founder chose it in November 2026 from three concepts; the reasoning and tests are in `design/logo/concepts.md`.
+
+- **Files:** `design/logo/kit/`. It contains:
+  - `svg/`: 40 masters, 8 artworks × 5 colour variants;
+  - `png/`;
+  - `app-icon/`: the Xcode `AppIcon.appiconset` with light, dark and tinted icons, plus Icon Composer layers;
+  - `web/`;
+  - `guide/usage-guide.pdf`;
+  - `board/`.
+- **Geometry:** `design/logo/tools/mark.py`, on a 256 grid. u = 24, the headline's thickness, is the spacing unit; clear space is 2u. There are three drawings:
+  - main, for 24 px and up;
+  - reversed, 1 unit thinner, for light on dark;
+  - small, a pixel-snapped cut for 16–23 px.
+- **Colour:**
+  - on light: the symbol in pen and the name in ink;
+  - on dark: the symbol in pen dark and the name in white;
+  - one-colour versions: pen, black or white;
+  - app icon: white on pen deep;
+  - verdict colours and the four verdict shapes never appear in the logo.
+- **Horizontal lockup:** the name hangs from the same line as the symbol. Its cap height runs from the headline's top to the katori's fill level.
+- **Bilingual lockups:** Anek Latin's cap height equals Anek Devanagari's headline height (0.639 em), so "VeenaAI" and "वीणा" are set at one height.
+- **In the app:** the Welcome band uses the white horizontal lockup. The app icon appears in widgets, notifications and the Live Activity. In the boards, `gen.py appicon` and `gen.py logo` draw both from the kit.
+- **Hand-off for the Swift build:**
+  1. Drop `AppIcon.appiconset` into `Assets.xcassets`.
+  2. On a Mac, build the iOS 26 Liquid Glass icon in Icon Composer from `icon-composer/background.svg` and `mark.svg`.
+  3. Check it in the clear and tinted appearances.
+
 ---
 
 ## 7. Signature components
@@ -1016,7 +1045,10 @@ Builds with zero warnings; light, dark and AX5 screenshots reviewed; Hindi strin
 4. Confirm Rhythm instead of a streak, behind a flag for half of new users (section 15).
 5. Free plan check limit: when three full checks are used, the log sheet says so before the next check, and safety checks still run. Is a partial check (safety rules only) acceptable as the free fourth check?
 6. Recipe photography: commission real top-down photographs on steel thalis, or stay typographic at launch (the boards are typographic).
-7. App icon: the boards include a draft (steel thali on pen-deep blue). A proper logo brief is a separate piece of work.
+7. Logo and app icon: chosen (व katori, section 6.1). Still open:
+   - a professional trademark search;
+   - whether the wordmark keeps "AI";
+   - matching pen and pen deep against a physical Pantone guide before anything is printed.
 8. Caregiver alerts at night: should Skip today alerts wait for the caregiver's quiet hours (current default), or break through like urgent help?
 9. Family sharing and plans: when Kamla is on Free and Priya pays for Plus, does Priya's plan cover sharing (the boards assume yes)?
 10. Allow pixlpin.com in the environment's network settings if you want its references reviewed in the next pass.
