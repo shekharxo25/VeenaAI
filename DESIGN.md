@@ -139,8 +139,8 @@ Defined in `DesignSystem/Resources/Colors.xcassets` with Any and Dark appearance
 | `skip` | #B3261E | #FF8A80 | Skip today text, glyph edge |
 | `skipFill` | #DC3B2E | #D9483D | Skip today glyph fill |
 | `ask` | #555C59 | #A7AEAA | Ask first text and glyph fill |
-| `broth` | ink at 9 % | ink at 14 % | Katori fill under 80 % of budget |
-| `brothNear` | lessFill at 30 % | lessFill at 34 % | Katori fill from 80 % to 100 % |
+| `broth` | ink at 12 % | ink at 14 % | Katori fill when not near or over |
+| `brothNear` | lessFill at 30 % | lessFill at 34 % | Katori fill in the near state (what is left won't cover the meals still ahead) |
 | `brothOver` | skipFill at 24 % | skipFill at 30 % | Katori fill above 100 % |
 
 Rules:
@@ -422,8 +422,8 @@ Each katori:
 
 | State | Fill | Meniscus | Rim | Text cue (under the plate) |
 |---|---|---|---|---|
-| Under 80 % | `broth` | `ink2` | `rule` | none |
-| 80 % to 100 % | `brothNear` | `less` | `rule` | "Potassium is near today's limit." |
+| Not near (enough left for the meals ahead) | `broth` | `ink2` | `rule` | none |
+| Near (less left than the meals ahead need) | `brothNear` | `less` | `rule` | "Potassium is near today's limit." |
 | Over 100 % | `brothOver` | `skip` | `skip` 2 pt | "Potassium is over today's limit." |
 | No budget yet | empty bowl | none | `rule` dashed | "Add a lab report to set this." |
 
@@ -747,7 +747,7 @@ Notifications are for medicines and caregivers. Everything else is opt-in and ra
 
 | Category | Default | Interruption level | Budget | Example (sample) |
 |---|---|---|---|---|
-| Medicine reminder | On after consent | Time Sensitive (the person scheduled it) | As scheduled | "Telmisartan, 9:00 PM. After dinner." Actions: Taken, Snooze 15 minutes |
+| Medicine reminder | On after consent | Time Sensitive (the person scheduled it) | As scheduled | "Amlodipine 5 mg, 9:00 PM." Actions: Taken, Snooze 15 minutes |
 | Caregiver alert | On after consent | Time Sensitive | Real events only; delivered within one minute | "Mummy logged a Skip today meal: lite salt. Tap to see why." |
 | Lab follow-up | Off | Passive | At most one a month | "Your doctor asked for a potassium test this month. Add the report when you have it." |
 | Evening summary | Off | Passive | One a day, at the time chosen | "Thursday: potassium stayed under your limit." |
@@ -894,7 +894,7 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 ### E. Health
 
-**E32. Health home** (32). Next appointment card (Dr Mehta, nephrology, 4 December, 10:30, Prepare for the visit); latest labs with mini range bands; conditions with module status; medicines (count, next dose); doctor's targets; readings; Connect Apple Health card (dismissible).
+**E32. Health home** (32). Next appointment card (Dr Mehta, nephrology, Wednesday 2 December, 10:30, Prepare for the visit); latest labs with mini range bands; conditions with module status; medicines (count, next dose); doctor's targets; readings; Connect Apple Health card (dismissible).
 
 **E33. Lab result** (33). Plain takeaway first ("Above your range. This is why your potassium budget is 2,000 mg a day."), the range band large, history chart, "What it changes in your budgets", the source report and date, Delete or correct.
 
