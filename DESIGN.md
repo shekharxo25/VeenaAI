@@ -375,7 +375,7 @@ The symbol is **व**, the first letter of वीणा, drawn as a katori hangi
   - verdict colours and the four verdict shapes never appear in the logo.
 - **Horizontal lockup:** the name hangs from the same line as the symbol. Its cap height runs from the headline's top to the katori's fill level.
 - **Bilingual lockups:** Anek Latin's cap height equals Anek Devanagari's headline height (0.639 em), so "VeenaAI" and "वीणा" are set at one height.
-- **In the app:** the Welcome band uses the white horizontal lockup. The app icon appears in widgets, notifications and the Live Activity. In the boards, `gen.py appicon` and `gen.py logo` draw both from the kit.
+- **In the app:** the Welcome band uses the white bilingual horizontal lockup at 32 pt, because it is the first screen Hindi-first users see. The app icon appears in widgets, notifications and the Live Activity. In the boards, `gen.py appicon` and `gen.py logo` draw both from the kit.
 - **Hand-off for the Swift build:**
   1. Drop `AppIcon.appiconset` into `Assets.xcassets`.
   2. On a Mac, build the iOS 26 Liquid Glass icon in Icon Composer from `icon-composer/background.svg` and `mark.svg`.
