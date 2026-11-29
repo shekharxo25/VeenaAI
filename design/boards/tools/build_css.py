@@ -175,8 +175,8 @@ CSS = r"""
 :where(.scr) a{color:var(--pen);text-decoration:none}
 :where(.scr) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .scr a:focus-visible,.scr button:focus-visible{outline:3px solid var(--pen);outline-offset:2px;border-radius:12px}
-.scr p,.scr .pretty{text-wrap:pretty}
-.scr h1,.scr h2,.scr .balance{text-wrap:balance}
+:where(.scr) :where(p,.pretty){text-wrap:pretty}
+:where(.scr) :where(h1,h2,.balance){text-wrap:balance}
 .bg-surface{background:var(--surface)!important}
 .bg-black{background:#000!important}
 
@@ -391,6 +391,56 @@ CSS = r"""
 .edcap{color:var(--pen);font:400 13px/18px var(--text);display:block}
 .q.old-q{color:var(--ink2)}
 @keyframes strike{from{transform:scaleX(0)}to{transform:none}}
+
+
+/* capture surface (DESIGN.md 9.4): one container from the Check a meal button to the logged row */
+.greyed{position:absolute;inset:0;filter:grayscale(1) brightness(.95);opacity:.88;pointer-events:none;animation:greyIn 380ms var(--easeNav) both}
+.scr.dark .greyed{filter:grayscale(1) brightness(.8);opacity:.8}
+@keyframes greyIn{from{filter:none;opacity:1}}
+.cpanel{position:absolute;left:8px;right:8px;bottom:8px;background:var(--surface);border-radius:40px;padding:20px 16px 14px;z-index:72;box-shadow:0 0 0 .5px var(--ruleStrong),0 24px 60px rgba(23,25,26,.22);animation:panelIn 420ms var(--easeNav) both}
+.scr.dark .cpanel{box-shadow:0 0 0 .5px rgba(255,255,255,.10),0 24px 60px rgba(0,0,0,.6)}
+.cpanel>*{animation:fadeIn 220ms 170ms both}
+@keyframes panelIn{from{clip-path:inset(82% 4% 0 4% round 28px);background:var(--pen)}55%{background:var(--surface)}to{clip-path:inset(0 round 40px)}}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 4px 10px;border-radius:20px;color:var(--ink)!important;text-align:center;font:500 14px/18px var(--text);transition:transform 160ms var(--ease),background-color 160ms}
+.tool:active{transform:scale(.96);background:var(--surface2)}
+.tool .tic{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.tool .tic .i{width:34px;height:34px}
+.badge{position:absolute;right:-3px;bottom:-1px;width:17px;height:17px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.6px var(--ink);display:flex;align-items:center;justify-content:center}
+.badge .i{width:11px!important;height:11px!important}
+.xcirc{width:44px;height:44px;border-radius:22px;background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--ink);flex:none}
+/* the dark device card used by camera, barcode and voice */
+.dev{--dv:#121413;--dvDisp:#1D2120;--dvInk:#F2F3F1;--dvInk2:#A7AEAA;--dvPen:#86A8FF;
+ position:absolute;left:8px;right:8px;bottom:8px;background:var(--dv);border-radius:40px;padding:10px 10px 18px;z-index:72;color:var(--dvInk);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 24px 60px rgba(0,0,0,.32);animation:devIn 460ms var(--easeNav) both}
+.scr.dark .dev{--dv:#0A0B0B;--dvDisp:#181B1A;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.10),0 24px 60px rgba(0,0,0,.7)}
+@keyframes devIn{from{clip-path:inset(45% 0 0 0 round 40px);background:#FFFFFF}40%{background:var(--dv)}to{clip-path:inset(0 round 40px)}}
+.dev>*{animation:fadeIn 240ms 200ms both}
+.disp{position:relative;background:var(--dvDisp);border-radius:30px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 3px 10px rgba(0,0,0,.45)}
+.ph{position:absolute;width:3px;margin-left:-1.5px;background:var(--dvPen);border-radius:2px}
+.ph::before,.ph::after{content:"";position:absolute;left:-3px;width:9px;height:9px;border-radius:50%;background:var(--dvPen)}
+.ph::before{top:-4px}.ph::after{bottom:-4px}
+.ph.h{height:3px;width:auto;margin:-1.5px 0 0 0}
+.ph.h::before,.ph.h::after{top:-3px;bottom:auto}.ph.h::before{left:-4px}.ph.h::after{left:auto;right:-4px}
+.ahead{position:absolute;height:0;border-top:1.5px dotted rgba(242,243,241,.28)}
+.wave{position:absolute;display:flex;align-items:center;justify-content:flex-end;gap:2px;overflow:hidden}
+.wave i{display:block;width:2px;border-radius:1px;background:var(--dvInk);opacity:.85;flex:none}
+.wave i.o{opacity:.45}
+.dtimer{font:600 40px/44px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;letter-spacing:-.4px;color:var(--dvInk);text-align:center}
+.dcap{font:400 15px/21px var(--text);color:var(--dvInk2);text-align:center}
+.rbtns{display:flex;justify-content:space-around;align-items:flex-start;padding:16px 6px 0}
+.rb2{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--dvInk)!important;font:500 13px/16px var(--text);text-decoration:none!important}
+.rbtn{width:66px;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:center;color:var(--dvInk);position:relative;
+ background:linear-gradient(#2B2F2E,#1E2221);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 3px 8px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.6);transition:transform 160ms var(--ease)}
+.rb2:active .rbtn{transform:scale(.95)}
+.rbtn.big{width:78px;height:78px;border-radius:39px}
+.rbtn .rdot{position:absolute;bottom:9px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--dvPen)}
+.shutter{width:78px;height:78px;border-radius:39px;box-shadow:inset 0 0 0 4px var(--dvInk);display:flex;align-items:center;justify-content:center}
+.shutter::after{content:"";width:62px;height:62px;border-radius:31px;background:var(--dvInk)}
+.u-pen{background-image:linear-gradient(var(--dvPen),var(--dvPen));background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:2px;animation:uDraw 360ms var(--ease) both}
+@keyframes uDraw{from{background-size:0 2px}}
+.dev .k-name{fill:var(--dvInk2)}
+@media (prefers-reduced-motion:reduce){.cpanel,.dev,.greyed{animation:fadeIn 200ms both}.u-pen{animation:none}}
 
 /* misc */
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--surface2);color:var(--ink);display:flex;align-items:center;justify-content:center;font:600 15px/1 var(--disp);font-stretch:90%;flex:none;box-shadow:inset 0 0 0 1px var(--rule)}

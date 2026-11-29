@@ -1,6 +1,53 @@
-<!--{"title":"Camera","w":390,"h":844,"style":".cam{background:#000!important;color:#fff}.cam .scene{position:absolute;inset:0;display:block;transform:scale(1.025);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 0 0 .5px rgba(255,255,255,.16);color:#fff}.cam .guide{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none}.cam .guide g{transform-origin:195px 404px;animation:camGuide 420ms cubic-bezier(.23,1,.32,1) both}.cam .hint{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;color:#fff;border-radius:20px;animation:fadeIn 300ms 160ms both}.cam .hint.h1{top:188px;height:40px;padding:0 18px;font:500 16px/1 var(--text)}.cam .hint.h2{top:584px;height:32px;padding:0 14px;font:400 14px/1 var(--text);color:rgba(255,255,255,.92)}.cam .band{position:absolute;left:0;right:0;top:648px;bottom:0;background:rgba(0,0,0,.62)}.cam .modes{position:absolute;top:660px;left:0;right:0;display:flex;justify-content:center;gap:6px}.cam .modes a,.cam .modes span{height:32px;padding:0 14px;border-radius:16px;display:flex;align-items:center;font:500 15px/1 var(--text);color:rgba(255,255,255,.72)!important}.cam .modes .on{background:rgba(255,255,255,.18);color:#fff!important;font-weight:600}.cam .shutter{position:absolute;left:159px;top:716px;width:72px;height:72px;border-radius:36px;box-shadow:inset 0 0 0 4px #fff;display:flex;align-items:center;justify-content:center;transition:transform 160ms var(--ease)}.cam .shutter::after{content:'';width:58px;height:58px;border-radius:29px;background:#fff}.cam .shutter:active{transform:scale(.94)}.cam .lib{position:absolute;left:40px;top:728px;width:48px;height:48px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}.cam .flash{position:absolute;right:40px;top:728px;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}@keyframes camGuide{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.cam .guide g{animation:fadeIn 200ms both}.cam .scene{animation:none}}"}-->
-<main class="scr cam {{theme}}">
-<svg class="scene" viewBox="0 0 390 844" width="390" height="844" role="img" aria-label="Live camera view: a steel thali with a katori of rajma, rice and a small salad">
+<!--{"title":"Take a photo: camera","w":390,"h":844,"style":".guide-c{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;border:2px dashed rgba(255,255,255,.85)}.hpill{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:7px 14px;border-radius:16px;background:rgba(18,20,19,.62);color:#fff;font:500 14px/18px var(--text)}.dev .rbtns .rb2 .rbtn{width:58px;height:58px}"}-->
+<main class="scr {{theme}}">
+<div class="greyed" aria-hidden="true"><div class="content">
+  <div class="hs between ltwrap" style="padding-top:10px;align-items:flex-start">
+    <div>
+      <h1 class="lt">Today</h1>
+      <p class="dateline" style="margin-top:2px">Thursday, 26 November</p>
+    </div>
+    <a class="gbtn" href="settings.dc.html" aria-label="Kamla. Account and settings" style="margin-top:-2px"><span class="num6" style="font-size:17px;color:var(--ink)">K</span></a>
+  </div>
+
+  <section class="card" style="margin-top:14px;padding:8px 8px 4px" aria-label="Today's plate">
+    <div class="hs center"><!--gen:plate {"size":340,"id":"tp","label":"Today's plate. Carbs 74 of 180 grams. Sodium 640 of 1,500 milligrams. Fluid 0.7 of 1.5 litres. Protein 18 of 45 grams. Potassium 560 of 2,000 milligrams. 1,440 milligrams of potassium left today.","katoris":[{"name":"Carbs","val":"74 g","frac":0.41,"state":0},{"name":"Sodium","val":"640 mg","frac":0.43,"state":0},{"name":"Fluid","val":"0.7 L","frac":0.47,"state":0},{"name":"Protein","val":"18 g","frac":0.40,"state":0},{"name":"Potassium","val":"560 mg","frac":0.28,"state":0}],"fig":"1,440","unit":"mg potassium","cap":"left today"}--></div>
+    <a class="r tight" href="nutrient.dc.html" style="padding:4px 10px 6px 12px;min-height:44px">
+      <span class="t sub c-pen">Potassium limit set by Dr Mehta, 12 October</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </section>
+
+  <section class="card" style="margin-top:12px;padding:14px 16px 16px" aria-label="Room for lunch">
+    <div class="hs between" style="align-items:baseline">
+      <h2 class="t2">Room for lunch</h2>
+      <span class="sub c-ink2">around 1:15 PM</span>
+    </div>
+    <div class="well" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px;padding:10px 0">
+      <div style="padding:0 12px"><div class="num6" style="font-size:20px;line-height:24px">70 g</div><div class="fn c-ink2">carbs</div></div>
+      <div style="padding:0 12px;border-left:1px solid var(--rule)"><div class="num6" style="font-size:20px;line-height:24px">600 mg</div><div class="fn c-ink2">potassium</div></div>
+      <div style="padding:0 12px;border-left:1px solid var(--rule)"><div class="num6" style="font-size:20px;line-height:24px">700 mg</div><div class="fn c-ink2">sodium</div></div>
+    </div>
+  </section>
+
+  <h2 class="sh">Logged today</h2>
+  <div class="grp">
+    <a class="r" href="verdict-less.dc.html">
+      <span class="t"><span class="bd">Breakfast, 8:20 AM</span><span class="s">2 idli, sambar, chai</span></span>
+      <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span>
+    </a>
+    <a class="r" href="verdict-less.dc.html">
+      <span class="t"><span class="bd">Mid-morning, 11:05 AM</span><span class="s">Roasted chana, ½ katori</span></span>
+      <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span>
+    </a>
+  </div>
+</div>
+<div class="fade-bottom"></div>
+<!--tabs:today-->
+</div>
+<!--sb-->
+<section class="dev" style="top:58px" aria-label="Camera. Point at your plate.">
+  <div class="disp" style="height:calc(100% - 118px)">
+    <svg class="vf" viewBox="0 0 390 844" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Live camera view: a steel thali with a katori of rajma, rice and a small salad">
   <defs>
     <filter id="cmSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
     <filter id="cmSoft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
@@ -9,7 +56,7 @@
     <clipPath id="cmRajma"><circle cx="146" cy="350" r="44"/></clipPath>
   </defs>
   <!-- table -->
-  <rect width="390" height="844" fill="#3b3530"/>
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="#3b3530"/>
   <rect x="0" y="0" width="128" height="844" fill="#3e3833"/>
   <rect x="262" y="0" width="128" height="844" fill="#38322d"/>
   <path d="M128 0V844M262 0V844" stroke="#2c2723" stroke-width="1.5"/>
@@ -61,35 +108,20 @@
     <g fill="#9a5642" opacity=".8"><ellipse cx="127" cy="328" rx="2.4" ry="1.2" transform="rotate(-20 127 328)"/><ellipse cx="145" cy="322" rx="2.4" ry="1.2"/><ellipse cx="137" cy="344" rx="2.4" ry="1.2" transform="rotate(-35 137 344)"/><ellipse cx="155" cy="350" rx="2.4" ry="1.2"/><ellipse cx="129" cy="364" rx="2.4" ry="1.2" transform="rotate(25 129 364)"/><ellipse cx="147" cy="368" rx="2.4" ry="1.2"/></g>
   </g>
   <!-- grain and dim: the live frame sits a step back so the guide reads -->
-  <rect width="390" height="844" filter="url(#cmGrain)"/>
-  <rect width="390" height="844" fill="#000" opacity=".26"/>
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" filter="url(#cmGrain)"/>
+  <rect width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="#000" opacity=".26"/>
 </svg>
-
-<svg class="guide" viewBox="0 0 390 844" aria-hidden="true">
-  <g>
-    <circle cx="195" cy="404" r="162" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="11 8" stroke-linecap="round" opacity=".95"/>
-    <path d="M195 234v16M195 558v16M25 404h16M349 404h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-  </g>
-</svg>
-
-<p class="hint h1 glass-d">Fit the plate inside the circle</p>
-<p class="hint h2 glass-d">Keep a katori or spoon in view for size</p>
-
-<div class="hs between" style="position:absolute;top:58px;left:16px;right:16px;z-index:5">
-  <a class="gbtn glass-d" href="log-sheet.dc.html" aria-label="Close camera"><i class="i i-x s18 b"></i></a>
-</div>
-
-<div class="band" aria-hidden="true"></div>
-<nav class="modes" aria-label="Camera mode">
-  <a href="barcode.dc.html">Packet</a>
-  <span class="on" aria-current="true">Plate</span>
-  <a href="menu.dc.html">Menu</a>
-</nav>
-<button class="lib" aria-label="Choose from photo library">
-  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#4a423b"/><circle cx="25" cy="26" r="17" fill="#8f9491"/><circle cx="25" cy="26" r="13.5" fill="#a5aaa7"/><circle cx="19" cy="21" r="6.5" fill="#7a6a2e"/><circle cx="19" cy="21" r="5" fill="#b08a2f"/><ellipse cx="30" cy="31" rx="7" ry="5" fill="#cbb98c"/><rect width="48" height="48" fill="#000" opacity=".12"/></svg>
-</button>
-<a class="shutter" href="portion.dc.html" aria-label="Take photo"></a>
-<button class="flash glass-d" aria-label="Flash, off"><i class="i i-flash s20"></i></button>
-<!--sb:light-->
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.18)"></div>
+    <div class="guide-c" aria-hidden="true"></div>
+    <p class="hpill" style="top:18px">Fit the plate inside the circle</p>
+    <p class="hpill" style="bottom:18px">Keep a katori or spoon in view for size</p>
+    <a class="gbtn" href="log-sheet.dc.html" aria-label="Close" style="position:absolute;left:14px;top:14px;background:rgba(18,20,19,.55);color:#fff;box-shadow:none"><i class="i i-x s18 b"></i></a>
+  </div>
+  <div class="rbtns" style="align-items:center;padding-top:14px">
+    <button class="rb2"><span class="rbtn"><i class="i i-bolt s24"></i></span>Flash</button>
+    <a class="rb2" href="portion.dc.html" aria-label="Take photo"><span class="shutter"></span></a>
+    <a class="rb2" href="photos.dc.html"><span class="rbtn"><i class="i i-photo s24"></i></span>Photos</a>
+  </div>
+</section>
 <!--home:light-->
 </main>

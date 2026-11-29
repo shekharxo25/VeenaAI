@@ -294,7 +294,7 @@ Nested radius is always outer minus padding.
 ### 5.4 Structure
 
 - `TabView` with four tabs: **Today** (`circle.circle`), **Kitchen** (`frying.pan`), **Health** (`heart.text.square`), **Family** (`person.2`). Labels always visible.
-- **Check a meal** is persistent on the four tab roots: on iOS 26 and later it is the tab bar's bottom accessory (`tabViewBottomAccessory`), a full-width pen button with the label and `viewfinder` symbol; it collapses into the bar on scroll (`tabBarMinimizeBehavior(.onScrollDown)`) and still reads "Check". On iOS 17 to 25 it is a 56-point labelled button floating above the standard tab bar via `safeAreaInset(edge: .bottom)`.
+- **Check a meal** is persistent on the four tab roots, and tapping it opens the capture surface in place (section 9.4), not a sheet: on iOS 26 and later it is the tab bar's bottom accessory (`tabViewBottomAccessory`), a full-width pen button with the label and `viewfinder` symbol; it collapses into the bar on scroll (`tabBarMinimizeBehavior(.onScrollDown)`) and still reads "Check". On iOS 17 to 25 it is a 56-point labelled button floating above the standard tab bar via `safeAreaInset(edge: .bottom)`.
 - **Its label follows the day.** Around a usual meal time it names that meal ("Check my lunch", "Check dinner"); otherwise "Check a meal". In caregiver mode it names the person ("Check Mummy's lunch"). Because the accessory is the screen's one primary action, cards on tab roots never carry their own pen button (the next-meal card shows the room left for that meal instead).
 - **Detail screens hide the tab bar** (`.toolbar(.hidden, for: .tabBar)`) and show their own bottom action bar: the verdict, the recipe card, cooking mode, lab review. One primary action per screen, always.
 - Each tab owns a `NavigationStack` with large titles. Titles name the context ("Today", "Thursday", "Rajma masala"), never a greeting.
@@ -568,31 +568,43 @@ The heart of the product. Once per check, never looped.
 
 Skip today and Ask first use the same timing with no glyph scale and no stagger: serious things arrive plainly.
 
-### 9.4 Logging: hatch to fill
+### 9.4 The capture surface: one container from button to row
 
-When the person taps Log it:
-1. The ghost hatch in each mini katori fades out while the solid fill rises to the new level (`VNMotion.fill`, no bounce).
-2. The verdict sheet dismisses toward the Check a meal accessory (its source).
-3. On Today, the plate's katoris animate from old to new level on the same spring; the centre number counts by interpolation, tabular digits so nothing shifts.
-4. The toast "Lunch logged. Undo" appears at the top.
+Every way of logging food (camera, barcode, photos from the library, voice) uses one continuous surface, taken from the founder's reference film (Scanning and Camera Transition). Nothing jumps to a new screen: the button the person pressed grows into the tool, the tool becomes the confirmation, and the confirmed meal shrinks into its row. People always see where they came from and where the food went.
 
-From a logged meal row back to its verdict: `navigationTransition(.zoom(sourceID:in:))` on iOS 18 and later, a `matchedGeometryEffect` on the glyph for iOS 17.
+**Phases** (one `CaptureSurface` container, one `phase` value; every change animates on `VNMotion.nav`, about 0.4 s, critically damped):
 
-### 9.5 Voice: speech into a meal (the Wispr-style capsule)
+| Phase | What the surface is | What happens around it |
+|---|---|---|
+| 0. Closed | The Check a meal accessory, a pen capsule above the tab bar | Normal screen |
+| 1. Menu | The capsule grows upward from its own position into a white panel, inset 8 pt, corner radius concentric with the display (about 40 pt). Inside: "Check my lunch", the usual dishes as chips, six tools in a 3 × 2 grid (large line symbols with a small plus badge, each with its label: Take a photo, Scan a packet, From your photos, Say it, Restaurant menu, Search dishes), the free-check line and a close button in the bottom-right corner | The screen behind fades to grey (saturation to 0, brightness down 6 %) and stops taking touches; tapping it closes the panel. The tab bar slides down under the panel |
+| 2a. Voice | The panel's fill cross-fades to near-black and it grows to fit a recorder: an inset display holding the live transcript (recognised foods underlined in pen as they are heard), a pen playhead needle with dots at both ends, the waveform growing to its left, a dotted line ahead of it, the timer in tabular figures and "Listening in Hindi". Under the display, three raised round buttons with labels: Done, Pause (a pen dot under it while recording), Delete | Recording starts on tap, not on hold: easier for older hands. No looping animation except the real waveform |
+| 2b. Camera | The panel turns dark and grows to almost the full screen; its display becomes the live viewfinder with the circular plate guide and the size hint. Buttons: Flash, the shutter (a large ring), Photos | The camera session starts when the morph lands, so the morph never stutters; until then the display shows the last frame or a neutral dark |
+| 2c. Barcode | Dark, medium height. The display shows the viewfinder with the playhead turned horizontal as the scan line. When a code is read the line settles on it and the product name appears in the display. Buttons: Torch, Pause, Type the number | If no barcode is found in 8 seconds, the display offers "Read the label instead" |
+| 2d. Photos | Stays white and grows to fit an inline photo picker (`PhotosPicker` with the inline style, no permission needed), recent photos first | |
+| 3. Confirm | On Done, the shutter or a scan, the surface cross-fades back to `surface` and grows into the large confirm sheet (dish and portion, the voice item list, or the label values) | The captured photo or transcript stays in place at the top of the sheet: it does not fly anywhere |
+| 4. Verdict | The confirm sheet becomes the verdict sheet (section 9.3) | |
+| 5. Logged | On Log, the verdict sheet shrinks to the height of a row and slides down into its new place in "Logged today"; the plate's katoris rise to their new levels on `VNMotion.fill`, the centre number counts, and the "Lunch logged, Undo" toast appears | The tab bar and the accessory return. Closing at any earlier phase reverses the same path back into the accessory |
 
-Inspired by Wispr Flow's recorder pill: a small floating bar that shows live audio level and turns speech into finished text almost instantly.
+**Why the capture tools are dark.** A dark surface lowers glare around a live camera, makes the waveform and scan line easy to see, and marks "the app is listening or looking" without a red light. It stays dark in light mode, the way the system camera does.
 
-1. **Hold:** the person presses and holds "Hold to speak" in the log sheet. The button morphs (`matchedGeometryEffect`) into a floating capsule 64 tall at the bottom of the screen; the sheet behind dims.
-2. **Listen:** inside the capsule, 24 rounded bars 2.5 pt wide, `ink`, their heights driven by the real microphone level (sampled at 30 Hz, each bar its own spring so the row ripples instead of jumping). Left: a stop square. Right: the language in use ("हिन्दी").
-3. **Words appear:** the live transcript fills the space above the capsule in `title2`, word by word, in `ink`. Each time a dish or portion is recognised, a pen underline draws under it left to right (180 ms).
-4. **Release:** the capsule contracts into a small confirmation, the transcript settles, and the recognised items slide out from their underlines into a list of rows with portions (40 ms apart). Nothing is logged until the person taps Check this meal.
-5. Errors stay in the capsule: "Didn't catch that. Hold and try again."
+**SwiftUI.** One overlay above the `TabView` owns the surface; its shape is a single `RoundedRectangle(cornerRadius:style: .continuous)` whose fill, height and corner radius are driven by `phase`, with the accessory linked by `matchedGeometryEffect(id: "capture", in:)` so the capsule and the panel are one object. Content swaps inside the container with `.transition(.blurReplace)` (iOS 17). The screen behind gets `.saturation(0)` and `.brightness(-0.06)` animated on the same spring, plus `.allowsHitTesting(false)`. The waveform is a `Canvas` fed by `AVAudioRecorder` metering at 30 Hz; the transcript comes from `SFSpeechRecognizer` (on device where the language supports it).
 
-Reduce Motion: no morph, no ripple; the capsule shows "Listening" and a numeric level; items appear in place.
+**Feedback.** Menu opens: `.impact(weight: .light)`. Recording starts and stops: system dictation sounds plus `.impact(weight: .light)`. Shutter and successful scan: `.success`. No haptic when the surface closes.
 
-### 9.6 Photo: camera to candidates
+**Accessibility.** VoiceOver focus moves into the surface on each phase change and announces it ("Recording. Double-tap Done when you have finished."). The escape gesture closes the surface, the same as the close button. Every tool and every recorder button has a visible label; nothing is icon-only. At accessibility text sizes the tool grid becomes a list and the recorder buttons stack their labels under them.
 
-1. Shutter: the frame freezes (no flash animation), the photo shrinks into a 56-point thumbnail at the top of the confirm sheet along the path to its destination.
+**Reduce Motion.** No growth or shrinking: each phase cross-fades in place in 0.2 s, the grey dim still applies, and the logged meal fades into its row instead of travelling.
+
+### 9.5 Voice details
+
+- Live transcript in `title2` (white on the dark display), word by word; a recognised dish or portion gets a pen underline that draws left to right in 180 ms.
+- On Done, the recognised items appear as rows with portion pickers in the confirm sheet. Nothing is logged until the person checks the meal.
+- Errors stay inside the display: "Didn't catch that. Tap Pause, then try again."
+
+### 9.6 Photo details
+
+1. Shutter: the frame freezes (no flash animation) and stays at the top of the confirm sheet as a 56-point thumbnail.
 2. On-device recognition shows skeleton candidate rows if it takes longer than 300 ms.
 3. Candidates appear with confidence words ("Likely", "Maybe"), never percentages.
 
@@ -614,7 +626,9 @@ System push and sheet animations, untouched. Sheets dismiss toward their source.
 | Meal logged | `.success` (light) | none |
 | Medicine marked taken | `.selection` | none |
 | Chip, segmented, stepper | `.selection` | none |
-| Voice capsule starts and stops | `.impact(weight: .light)` | system dictation start and stop sounds |
+| Capture menu opens | `.impact(weight: .light)` | none |
+| Recording starts and stops | `.impact(weight: .light)` | system dictation start and stop sounds |
+| Shutter fires, barcode read | `.success` | the system shutter sound where the region requires it |
 | Cooking timer done | `.success` | a short chime, plays even in silent mode only if the person allowed timer alerts |
 | Urgent help | none (do not alarm) | none |
 
@@ -855,17 +869,17 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 ### C. Log and check (the core loop)
 
-**C15. Log sheet** (15). Medium-detent sheet from Check a meal. Title "Check a meal" with the person's name for caregivers. "Your usual" chips (one tap re-checks a usual dish at its usual portion). A large Take a photo button-row, then rows: Say it, Scan a packet, Restaurant menu, From my recipes, Ask a question, Search dishes. Free plan footer: "2 full checks left today. Safety checks always run." (never shown during or after a check). A11y: rows with clear labels; usual chips read dish and portion.
+**C15. Capture menu** (15). Phase 1 of the capture surface (section 9.4), opened from Check a meal: the accessory grows into a white panel over a greyed screen. Title "Check my lunch" (or "Check Mummy's lunch"). "Your usual" chips (one tap re-checks a usual dish at its usual portion). Six labelled tools in a 3 × 2 grid: Take a photo, Scan a packet, From your photos, Say it, Restaurant menu, Search dishes. Free plan line: "1 full check left today. Safety checks always run." Close button bottom right; tapping the grey screen also closes. A11y: focus moves to the title; each tool is a button with its label; at accessibility sizes the grid becomes a list.
 
-**C16. Photo capture** (16). Full-screen camera: a circular plate guide ("Fit the plate inside the circle"), a hint "Keep a katori or spoon in view for size", shutter (72), photo library button (PhotosPicker), flash, close. On capture: skeleton candidates over 300 ms. Error: "Too dark to see the food. Turn on a light or use flash."
+**C16. Photo capture** (16). Phase 2b: the panel turns into a dark, almost full-screen device card. Its display is the live viewfinder with a circular plate guide ("Fit the plate inside the circle") and the hint "Keep a katori or spoon in view for size". Buttons under the display: Flash, the 72-point shutter, Photos. On capture: the frame freezes and the surface becomes the confirm sheet; skeleton candidates over 300 ms. Error: "Too dark to see the food. Turn on a light or use Flash."
 
 **C17. Confirm dish and portion** (17). Photo thumbnail; "What is this?" with up to three candidates labelled Likely / Maybe, each with its Hindi name; per item a portion control in household measures; the photo's estimate shown as a range ("From the photo: 1 to 1½ katori"); when the verdict would differ between the low and high ends, one clarifying question ("Is this closer to one katori or one and a half?"). Primary: Check this meal (56).
 
-**C18. Barcode and label** (18). Live barcode scan; if the barcode is unknown, read the label with OCR. Shows the product, serving size and per-serving nutrients, each confirmed by the person ("Potassium isn't on this label. We'll use a typical value: 210 mg, marked as estimated."). Primary: Check this.
+**C18. Barcode and label** (18). Phase 2c: a dark device card with the viewfinder and a horizontal pen scan line; when the code is read the line settles on it and the product name appears. Buttons: Torch, Pause, Type the number. If the barcode is unknown, the display offers "Read the label instead" (label OCR). The result is the confirm sheet: product, serving size and per-serving nutrients, each confirmed by the person ("Potassium isn't on this label. We'll use a typical value: 210 mg, marked as estimated."). Primary: Check this.
 
 **C19. Menu scan** (19). Photograph a restaurant menu. Results: "Best for you here" with the top three Go ahead choices first, then every recognised dish with its verdict glyph and word, grouped by verdict. Footnote: "Restaurant dishes vary. Checked at a typical portion." Offline: menu reading needs the connection; the screen says so and offers Search dishes instead.
 
-**C20. Voice log** (20). The Wispr-style capsule (section 9.5): live transcript in title2 with pen underlines on recognised foods, the 24-bar level, "Release to finish". Then a confirm list with portions and Check this meal. Error: "Didn't catch that. Hold and try again."
+**C20. Voice log** (20). Phase 2a: the dark recorder card (section 9.4): live transcript with pen underlines on recognised foods, the pen playhead and waveform, the timer, "Listening in Hindi", and Done, Pause, Delete. Tap to start, Done to finish. Then the confirm sheet lists the items with portions and Check this meal. Error inside the display: "Didn't catch that. Tap Pause, then try again."
 
 **C21. Search** (21). Search field with Hindi and English names and spelling variants ("rajma", "राजमा", "rajmah"). Rows show the dish, its other name, and a 16-point verdict glyph for a typical portion. Results within 50 ms. Empty query: recent and usual dishes. No results: "No dish called 'rajmha'. Did you mean rajma?" plus "Add it as a new dish".
 

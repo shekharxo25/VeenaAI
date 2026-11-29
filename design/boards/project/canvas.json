@@ -2,7 +2,7 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-11-29T00:30:50Z"
+  "at": "2026-11-29T09:55:47Z"
  },
  "title": "VeenaAI iOS design v2",
  "launch": {
@@ -89,8 +89,17 @@
    "title": "Motion",
    "page": "system"
   },
-  "sys-flow.dc.html": {
+  "sys-capture.dc.html": {
    "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "Capture: one surface from button to row",
+   "page": "system",
+   "is_interactive": true
+  },
+  "sys-flow.dc.html": {
+   "x": 3040,
    "y": 1320,
    "w": 1440,
    "h": 900,
@@ -98,7 +107,7 @@
    "page": "system"
   },
   "sys-permissions.dc.html": {
-   "x": 3040,
+   "x": 4560,
    "y": 1320,
    "w": 1440,
    "h": 900,
@@ -106,7 +115,7 @@
    "page": "system"
   },
   "sys-rhythm.dc.html": {
-   "x": 4560,
+   "x": 6080,
    "y": 1320,
    "w": 1440,
    "h": 900,
@@ -338,7 +347,7 @@
    "y": 300,
    "w": 390,
    "h": 844,
-   "title": "Log sheet",
+   "title": "Check my lunch: capture menu",
    "page": "check",
    "radius": 44,
    "is_interactive": true
@@ -348,13 +357,23 @@
    "y": 300,
    "w": 390,
    "h": 844,
-   "title": "Camera",
+   "title": "Take a photo: camera",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "photos.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "From your photos: inline picker",
    "page": "check",
    "radius": 44,
    "is_interactive": true
   },
   "portion.dc.html": {
-   "x": 940,
+   "x": 1410,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -364,17 +383,17 @@
    "is_interactive": true
   },
   "voice.dc.html": {
-   "x": 1410,
+   "x": 1880,
    "y": 300,
    "w": 390,
    "h": 844,
-   "title": "Voice log",
+   "title": "Say it: recording",
    "page": "check",
    "radius": 44,
    "is_interactive": true
   },
   "voice-confirm.dc.html": {
-   "x": 1880,
+   "x": 2350,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -383,8 +402,18 @@
    "radius": 44,
    "is_interactive": true
   },
+  "barcode-scan.dc.html": {
+   "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Scan a packet: barcode",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
   "barcode.dc.html": {
-   "x": 2350,
+   "x": 3290,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -394,7 +423,7 @@
    "is_interactive": true
   },
   "menu.dc.html": {
-   "x": 2820,
+   "x": 3760,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -404,7 +433,7 @@
    "is_interactive": true
   },
   "search.dc.html": {
-   "x": 3290,
+   "x": 4230,
    "y": 300,
    "w": 390,
    "h": 844,
@@ -817,6 +846,7 @@
   "sys-type.dc.html",
   "sys-components.dc.html",
   "sys-motion.dc.html",
+  "sys-capture.dc.html",
   "sys-flow.dc.html",
   "sys-permissions.dc.html",
   "sys-rhythm.dc.html",
@@ -844,9 +874,11 @@
   "offline.dc.html",
   "log-sheet.dc.html",
   "camera.dc.html",
+  "photos.dc.html",
   "portion.dc.html",
   "voice.dc.html",
   "voice-confirm.dc.html",
+  "barcode-scan.dc.html",
   "barcode.dc.html",
   "menu.dc.html",
   "search.dc.html",
@@ -897,7 +929,7 @@
    "y": 0,
    "text": "VeenaAI iOS design v2: the system",
    "kind": "title1",
-   "maxW": 6000,
+   "maxW": 7520,
    "page": "system"
   },
   "firstrun-title": {
@@ -921,7 +953,7 @@
    "y": 0,
    "text": "Check a meal: photo, voice, label, menu, search, verdict",
    "kind": "title1",
-   "maxW": 3680,
+   "maxW": 4620,
    "page": "check"
   },
   "kitchen-title": {

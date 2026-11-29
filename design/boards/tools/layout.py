@@ -9,7 +9,7 @@ GAP = 80
 PAGES = [
     ('system', 'Design system', 'VeenaAI iOS design v2: the system', [
         ['Main', 'sys-colour', 'sys-type', 'sys-components'],
-        ['sys-motion', 'sys-flow', 'sys-permissions', 'sys-rhythm']]),
+        ['sys-motion', 'sys-capture', 'sys-flow', 'sys-permissions', 'sys-rhythm']]),
     ('firstrun', 'First run', 'First run: give before you ask', [
         ['welcome', 'who', 'conditions', 'first-check', 'medicines', 'camera-ask', 'labs'],
         ['labs-confirm', 'targets', 'habits', 'budgets', 'notify-ask', 'plans']]),
@@ -17,7 +17,7 @@ PAGES = [
         ['today', 'today-scrolled', 'nutrient', 'day-summary', 'week', 'rhythm'],
         ['logged', 'today-empty', 'offline']]),
     ('check', 'Check a meal', 'Check a meal: photo, voice, label, menu, search, verdict', [
-        ['log-sheet', 'camera', 'portion', 'voice', 'voice-confirm', 'barcode', 'menu', 'search'],
+        ['log-sheet', 'camera', 'photos', 'portion', 'voice', 'voice-confirm', 'barcode-scan', 'barcode', 'menu', 'search'],
         ['verdict-go', 'verdict-less', 'verdict-breakdown', 'swaps', 'verdict-skip', 'ask-first', 'urgent']]),
     ('kitchen', 'Kitchen', 'Kitchen: recipes with the kitchen\'s edits in pen', [
         ['kitchen', 'recipe', 'recipe-off', 'cooking', 'week-plan', 'shopping', 'family-meal']]),
