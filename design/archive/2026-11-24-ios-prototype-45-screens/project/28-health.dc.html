@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Anek+Devanagari:wght@400..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#ECEEEB;--paper:#FFFFFF;--ink:#17191A;--ink2:#555C59;--rule:#DCE0DD;--track:#E3E6E3;
+--blue:#2539A6;--blue-t:#E5E8F6;--go:#17804C;--go-g:#1E9A5C;--go-t:#DDF1E5;--less:#8F5300;--less-g:#E19A0C;--less-t:#FBEDCF;
+--skip:#B3261E;--skip-g:#DC3B2E;--skip-t:#FADFDB;--ask:#2539A6;--ask-t:#E5E8F6;
+--disp:'Anek Latin','Anek Devanagari',system-ui,sans-serif;--text:'Hind','Anek Devanagari',system-ui,sans-serif}
+html,body{margin:0;background:#C9CDCA;overflow-x:clip}
+*{box-sizing:border-box}
+.scr{width:390px;height:844px;overflow:hidden;position:relative;background:var(--steel);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.42;font-weight:400;-webkit-font-smoothing:antialiased}
+.scr.white{background:var(--paper)}
+.wrap{position:absolute;inset:0;padding:56px 16px 0;display:flex;flex-direction:column}
+h1,h2,h3,p{margin:0}
+.t1{font-family:var(--disp);font-stretch:87.5%;font-weight:700;font-size:34px;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+.t2{font-family:var(--disp);font-stretch:87.5%;font-weight:650;font-size:26px;line-height:1.12;letter-spacing:-.008em;text-wrap:balance}
+.t3{font-family:var(--disp);font-stretch:90%;font-weight:650;font-size:20px;line-height:1.2}
+.num{font-family:var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;font-weight:600}
+.hd{font-weight:600}
+.sub{font-size:15px;line-height:1.4;color:var(--ink2)}
+.fn{font-size:13px;line-height:1.38;color:var(--ink2)}
+.s2{color:var(--ink2)}
+.b{color:var(--blue)}
+p{text-wrap:pretty}
+.card{background:var(--paper);border-radius:20px}
+.grp{background:var(--paper);border-radius:16px;overflow:hidden}
+.gh{font-size:15px;font-weight:600;color:var(--ink2);margin:0 4px 6px}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;color:var(--ink);text-decoration:none}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--rule)}
+.row.i+.row::before,.row.i+.row.i::before{left:64px}
+.grow{flex:1;min-width:0}
+.wrap>*{flex-shrink:0}
+.tile{flex:none;width:36px;height:36px;border-radius:10px;background:var(--steel);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--blue);color:#fff;font:600 17px/1 var(--text);text-decoration:none;border:0;padding:0 22px}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--blue-t);color:var(--blue);font:600 17px/1 var(--text);text-decoration:none;border:0;padding:0 22px}
+.btn3{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--blue);font:500 17px/1 var(--text);text-decoration:none;background:none;border:0}
+.sm{height:40px;border-radius:20px;font-size:15px;padding:0 16px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--steel);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.nav{display:flex;align-items:center;justify-content:space-between;height:44px;margin:0 -8px}
+.nav .back{display:flex;align-items:center;gap:2px;min-width:44px;height:44px;color:var(--blue);text-decoration:none;font-size:17px;padding-right:8px}
+.nav .nt{position:absolute;left:96px;right:96px;text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circ{width:44px;height:44px;border-radius:22px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0}
+.seg{display:flex;background:#E0E3E0;border-radius:10px;padding:2px;gap:2px}
+.seg span{flex:1;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:15px;font-weight:500}
+.seg .on{background:var(--paper);box-shadow:0 1px 3px rgba(23,25,26,.14);font-weight:600}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#D5D9D6;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.sw.on{background:var(--go-g)}.sw.on::after{left:22px}
+.bar{height:8px;border-radius:4px;background:var(--track);position:relative;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.dv{font-family:'Anek Devanagari','Hind',sans-serif}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;gap:10px;align-items:center}
+.mat{background:rgba(252,253,252,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px rgba(23,25,26,.14),0 0 0 .5px rgba(23,25,26,.10)}
+@media (prefers-reduced-transparency:reduce){.mat{background:#fff;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<main class="scr">
+
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px"><h1 class="t1">Health</h1><a href="44-medical-id.dc.html" class="circ" aria-label="Medical ID"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.3"/><path d="M5.8 16c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg></a></div>
+  <h2 class="gh" style="margin-top:14px">Pinned</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a href="30-lab-trend.dc.html" class="card" style="padding:12px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px"><span class="s2" style="font-size:15px">Potassium</span><span><span class="num" style="font-size:28px">5.2</span> <span class="s2" style="font-size:15px">mmol/L</span></span><span style="font-size:14px;color:var(--skip)">Above range, rising</span></a><a href="30-lab-trend.dc.html" class="card" style="padding:12px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px"><span class="s2" style="font-size:15px">HbA1c</span><span><span class="num" style="font-size:28px">7.4</span> <span class="s2" style="font-size:15px">%</span></span><span style="font-size:14px;color:var(--go)">Down from 7.9</span></a><a href="29-readings.dc.html" class="card" style="padding:12px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px"><span class="s2" style="font-size:15px">Blood pressure</span><span><span class="num" style="font-size:28px">138/84</span> <span class="s2" style="font-size:15px"></span></span><span style="font-size:14px;color:var(--ink2)">This morning</span></a><a href="30-lab-trend.dc.html" class="card" style="padding:12px 14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px"><span class="s2" style="font-size:15px">eGFR</span><span><span class="num" style="font-size:28px">38</span> <span class="s2" style="font-size:15px">mL/min</span></span><span style="font-size:14px;color:var(--ink2)">Same as August</span></a></div>
+  <div class="grp" style="margin-top:12px">
+    <a class="row i" href="32-medicines.dc.html"><span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></svg></span><span class="grow">Medicines<br><span class="sub">6 from 2 doctors, 1 refill due</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA19E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="row i" href="29-readings.dc.html"><span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M7.5 15l3.5-4 3 2.5 5-6"/></svg></span><span class="grow">Readings<br><span class="sub">Sugar, blood pressure, weight</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA19E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="row i" href="35-feel.dc.html"><span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1.9 1.6 5.1 1.6 7 0M9 9.8v.4M15 9.8v.4"/></svg></span><span class="grow">How she feels<br><span class="sub">Checked in this morning</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA19E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="row i" href="36-sources.dc.html"><span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="grow">Reports and connections<br><span class="sub">18 lab values, newest 15 days old</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA19E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+  <h2 class="gh" style="margin-top:16px">Conditions</h2>
+  <div class="grp"><div class="row"><span class="grow">Type 2 diabetes<br><span class="sub">Dr Shah, 2 Sep</span></span><span style="font-size:14px;color:var(--ink2)">Full guidance</span></div><div class="row"><span class="grow">Kidney disease, stage 3b<br><span class="sub">Dr Rao, 14 Nov</span></span><span style="font-size:14px;color:var(--ink2)">Full guidance</span></div></div>
+</div><nav class="tabbar" aria-label="Main"><div class="mat" style="flex:1;height:62px;border-radius:31px;display:flex;padding:4px"><a href="09-today.dc.html" style="flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink);font-size:12px;font-weight:500;text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/></svg>Today</a><a href="10-diary.dc.html" style="flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink);font-size:12px;font-weight:500;text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5M9 8.5h5.5"/></svg>Diary</a><a href="28-health.dc.html" aria-current="page" style="flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--blue);font-size:12px;font-weight:600;text-decoration:none;background:#E4E7E4;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/></svg>Health</a><a href="40-family.dc.html" style="flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink);font-size:12px;font-weight:500;text-decoration:none;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.4 3.4 0 0 1 0 6.6"/><path d="M18.5 14.8c1.7.8 2.8 2.5 3.1 5.2"/></svg>Family</a></div><a href="11-check.dc.html" class="mat" aria-label="Check a food" style="flex:none;width:62px;height:62px;border-radius:31px;display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></svg></a></nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

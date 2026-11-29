@@ -1,0 +1,51 @@
+<!--{"title":"Your daily budgets","w":390,"h":844,"style":".onav{position:absolute;top:54px;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:20}.oprog{position:absolute;top:108px;left:16px;right:16px;height:3px;border-radius:2px;background:var(--rule);z-index:20}.oprog>i{display:block;height:100%;border-radius:2px;background:var(--ink2)}.obody{position:absolute;left:0;right:0;top:124px;bottom:0;overflow:hidden}.obar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(to bottom,transparent,var(--ground) 20px);z-index:30}.hero{display:flex;align-items:center;gap:12px;padding:0 16px}.bg .r{display:block;padding:5px 16px 6px}.bg .l1{display:flex;align-items:center;gap:8px;min-height:26px}.bg .val{font-size:18px;line-height:23px;white-space:nowrap}.bg .eb{font:500 15px/1 var(--text);color:var(--pen);height:30px;padding:0 0 0 10px;margin-right:-2px;position:relative}.bg .eb::after{content:'';position:absolute;inset:-7px -8px -7px 0}.bg .why{display:block;font:400 15px/21px var(--text);color:var(--ink2)}.bg .src{display:block;font:400 13px/18px var(--text);color:var(--ink2);margin-top:1px}.bg .r.dr::after{content:'';position:absolute;left:0;top:12px;bottom:12px;width:2px;border-radius:1px;background:var(--pen)}"}-->
+<main class="scr {{theme}}">
+<!--sb-->
+<div class="onav">
+  <a class="gbtn" href="habits.dc.html" aria-label="Back"><i class="i i-chev-l s20 b"></i></a>
+</div>
+<div class="oprog" role="progressbar" aria-label="Setting up, step 9 of 11" aria-valuemin="0" aria-valuemax="11" aria-valuenow="9"><i style="width:81.8%"></i></div>
+
+<div class="obody">
+  <div class="hero">
+    <div class="grow">
+      <h1 class="t1">Your daily budgets</h1>
+      <p class="sub c-ink2" style="margin-top:8px">You can change a budget only within your doctor's targets.</p>
+    </div>
+    <!--gen:plate {"size":176,"id":"bp","ring":0.57,"kr":0.32,"lathe":[],"nameSize":12,"valSize":12,"label":"Your plate, empty and ready: carbs, sodium, fluid, protein and potassium, all at zero.","katoris":[{"name":"Carbs","val":"","frac":0,"state":0},{"name":"Sodium","val":"","frac":0,"state":0},{"name":"Fluid","val":"","frac":0,"state":0},{"name":"Protein","val":"","frac":0,"state":0},{"name":"Potassium","val":"","frac":0,"state":0}]}-->
+  </div>
+
+  <div class="grp bg" style="margin-top:8px" role="list" aria-label="Daily budgets">
+    <div class="r dr" role="listitem">
+      <div class="l1"><span class="hl grow">Potassium</span><span class="num6 val"><span class="old" style="font-size:15px;margin-right:6px">2,400</span><span class="c-pen">2,000 mg</span></span><button class="eb" aria-label="Edit potassium budget">Edit</button></div>
+      <span class="why">Yours was 5.2 on 9 November, above range.</span>
+      <span class="src c-pen" style="color:var(--pen)">Standard 2,400 mg, changed by Dr Mehta on 12 October. Entered by Priya.</span>
+    </div>
+    <div class="r" role="listitem">
+      <div class="l1"><span class="hl grow">Carbs</span><span class="num6 val">180 g</span><button class="eb" aria-label="Edit carbs budget">Edit</button></div>
+      <span class="why">Keeps blood sugar steadier across meals.</span>
+      <span class="src">Standard for type 2 diabetes, ADA 2026</span>
+    </div>
+    <div class="r" role="listitem">
+      <div class="l1"><span class="hl grow">Sodium</span><span class="num6 val">1,500 mg</span><button class="eb" aria-label="Edit sodium budget">Edit</button></div>
+      <span class="why">About ¾ teaspoon of salt in all your food.</span>
+      <span class="src">Standard for kidney disease and blood pressure, KDIGO 2024</span>
+    </div>
+    <div class="r" role="listitem">
+      <div class="l1"><span class="hl grow">Protein</span><span class="num6 val">45 g</span><button class="eb" aria-label="Edit protein budget">Edit</button></div>
+      <span class="why">Enough for strength, easier on your kidneys.</span>
+      <span class="src">Standard for kidney disease stage 3b, KDOQI 2020</span>
+    </div>
+    <div class="r" role="listitem">
+      <div class="l1"><span class="hl grow">Fluid</span><span class="num6 val">1.5 L</span><button class="eb" aria-label="Edit fluid budget">Edit</button></div>
+      <span class="why">About 7 glasses, counting dal, tea and water.</span>
+      <span class="src">Sample default, confirm with your doctor</span>
+    </div>
+  </div>
+</div>
+
+<div class="obar">
+  <a class="btn xl" href="notify-ask.dc.html">Looks right</a>
+</div>
+<!--home-->
+</main>

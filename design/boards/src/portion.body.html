@@ -1,0 +1,62 @@
+<!--{"title":"Confirm dish and portion","w":390,"h":844,"style":".vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.pt .home{z-index:90}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;background:linear-gradient(to bottom,transparent,var(--surface) 20px);z-index:5}.thumb{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none;display:block}.live{margin:14px 16px 0;padding:12px 14px 6px;border-radius:20px;background:var(--surface2)}.live .seg{margin:0 0 10px}.live .seg>span{height:32px;font-size:14px}.dish{margin:0 16px;padding:14px 0;border-top:1px solid var(--rule)}.dish:first-of-type{border-top:0}.dh{display:flex;align-items:baseline;gap:8px}.dh .hi{color:var(--ink2);font:400 15px/21px var(--text)}.dh .vv{margin-left:auto;display:flex;align-items:center;gap:4px;font:600 13px/18px var(--text)}.flip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font:400 14px/20px var(--text);color:var(--ink2);margin-top:6px}"}-->
+<main class="scr pt {{theme}}" style="background:#000">
+<!--sb:light-->
+<div class="behind" style="background:#2a2521;top:12px" aria-hidden="true"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Check my lunch: confirm what is on your plate">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px">
+    <a class="gbtn" href="log-sheet.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <a class="gcap" href="camera.dc.html"><i class="i i-camera s20"></i>Retake</a>
+  </div>
+
+  <div class="hs g12 px16" style="margin-top:4px">
+    <svg class="thumb" viewBox="40 236 320 336" role="img" aria-label="Your photo: a steel thali with rajma, rice and salad">
+      <rect x="40" y="236" width="320" height="336" fill="#3b3530"/>
+      <circle cx="200" cy="404" r="150" fill="#8c918e"/><circle cx="200" cy="404" r="134" fill="#a2a7a4"/>
+      <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#d6cfbf"/>
+      <circle cx="126" cy="470" r="14" fill="#b3bc97"/><circle cx="148" cy="486" r="14" fill="#b3bc97"/><circle cx="170" cy="464" r="13" fill="#97433a"/><circle cx="174" cy="492" r="12" fill="#97433a"/>
+      <circle cx="146" cy="350" r="54" fill="#a6aba8"/><circle cx="146" cy="350" r="46" fill="#5a271c"/>
+      <rect x="40" y="236" width="320" height="336" fill="#000" opacity=".12"/>
+    </svg>
+    <div class="grow">
+      <p class="fn c-ink2">Lunch, 1:12 PM</p>
+      <h1 class="t2">Rajma chawal</h1>
+      <a class="sub w5" href="search.dc.html">Not right? Change dish</a>
+    </div>
+  </div>
+
+  <section class="live" aria-label="Live check while you set the amounts">
+    <div class="seg" role="radiogroup" aria-label="Show the effect on"><span class="on" role="radio" aria-checked="true">Today</span><span role="radio" aria-checked="false">This meal</span></div>
+    <div class="hs between">
+      <p class="hs g8"><i class="vg vg-less s24"></i><span class="hl"><span class="vw vw-less">Have less</span> for this plate</span></p>
+      <span class="fn c-ink2">Updates as you change amounts</span>
+    </div>
+    <div class="hs center" style="margin-top:8px"><!--gen:ghost {"id":"pl","size":44,"gap":14,"items":[{"name":"Carbs","frac":0.41,"add":0.29,"kind":"ask","label":"+52 g"},{"name":"Sodium","frac":0.43,"add":0.27,"kind":"ask","label":"+410 mg"},{"name":"Fluid","frac":0.47,"add":0.13,"kind":"ask","label":"+0.2 L"},{"name":"Protein","frac":0.40,"add":0.31,"kind":"ask","label":"+14 g"},{"name":"Potassium","frac":0.28,"add":0.28,"kind":"less","label":"+560 mg"}]}--></div>
+  </section>
+
+  <h2 class="sh" style="margin-top:16px">On your plate</h2>
+  <div class="dish">
+    <div class="dh"><span class="hl">Rajma</span><span class="hi" lang="hi">राजमा</span><span class="vv"><i class="vg vg-less s16"></i><span class="vw vw-less">Have less</span></span></div>
+    <p class="fn c-ink2" style="margin-top:2px">The photo shows 1 to 1½ katori. How much will you eat?</p>
+    <div class="units" role="radiogroup" aria-label="Measure" style="margin-top:10px"><span class="on" role="radio" aria-checked="true">katori</span><span role="radio" aria-checked="false">spoon</span><span role="radio" aria-checked="false">glass</span><span role="radio" aria-checked="false">piece</span></div>
+    <div class="stp" style="margin-top:10px" role="group" aria-label="Rajma amount"><button class="sb2b" aria-label="Half a katori less"><i class="i i-minus s24 b"></i></button><span class="sv" aria-live="polite">1<small>katori</small></span><button class="sb2b" aria-label="Half a katori more"><i class="i i-plus s24 b"></i></button></div>
+    <p class="flip">At 1½ katori it becomes <span class="hs g4"><i class="vg vg-skip s16"></i><span class="vw vw-skip">Skip today</span></span></p>
+  </div>
+  <div class="dish">
+    <div class="dh"><span class="hl">Rice</span><span class="hi" lang="hi">चावल</span><span class="vv"><i class="vg vg-go s16"></i><span class="vw vw-go">Go ahead</span></span></div>
+    <div class="stp" style="margin-top:10px" role="group" aria-label="Rice amount"><button class="sb2b" aria-label="Half a katori less"><i class="i i-minus s24 b"></i></button><span class="sv">1<small>katori</small></span><button class="sb2b" aria-label="Half a katori more"><i class="i i-plus s24 b"></i></button></div>
+  </div>
+  <div class="dish">
+    <div class="dh"><span class="hl">Salad</span><span class="hi" lang="hi">सलाद</span><span class="vv"><i class="vg vg-go s16"></i><span class="vw vw-go">Go ahead</span></span></div>
+    <p class="fn c-ink2" style="margin-top:2px">A little, from the photo</p>
+  </div>
+  <a class="r tight" href="search.dc.html" style="margin:0 16px;padding:8px 0;border-top:1px solid var(--rule)"><i class="i i-plus s20 b c-pen"></i><span class="t sub c-pen w5">Add a dish</span></a>
+  <div class="r tight" style="margin:0 16px;padding:8px 0;border-top:1px solid var(--rule)"><i class="i i-clock s20 c-ink2"></i><span class="t sub">Now, 1:12 PM</span><button class="sub w5 c-pen">I ate this earlier</button></div>
+
+  <div class="actionbar">
+    <a class="btn xl" href="verdict-less.dc.html">Check this meal</a>
+  </div>
+</section>
+<!--home-->
+</main>

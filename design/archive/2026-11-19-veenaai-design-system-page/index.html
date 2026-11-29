@@ -1,0 +1,804 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>VeenaAI Design System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@500;600;700&family=Anek+Devanagari:wght@600&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column of specimen sections, with phone frames where behaviour matters more than a swatch. */
+:root {
+  /* brand primitives */
+  --peacock-900:#0B3B40; --peacock-700:#0F5E63; --peacock-500:#2F8C8C; --peacock-200:#BFE0DC; --peacock-50:#EAF5F3;
+  --marigold-700:#8F540A; --marigold-500:#F2A93B; --marigold-100:#FDEFD6;
+  /* semantic surface + text */
+  --canvas:#F4F8F7; --surface:#FFFFFF; --raised:#FFFFFF; --sunken:#E8EFEE;
+  --ink:#132124; --ink-2:#4B5F64; --ink-3:#5C6F73; --line:#D3DEDD;
+  --primary:#0F5E63; --primary-ink:#FFFFFF; --primary-soft:#EAF5F3; --accent:#F2A93B; --accent-ink:#3A2300; --accent-soft:#FDEFD6; --accent-text:#8F540A;
+  --focus:#1A73E8;
+  /* verdicts: always paired with shape + word */
+  --go:#14563A; --go-soft:#DFF2E6; --limit:#6B3F00; --limit-soft:#FCEBC8; --skip:#8A2616; --skip-soft:#F9E1DA;
+  /* mascot */
+  --m-ink:#22313A; --m-hair:#2A2230; --m-silver:#CFC8D6; --m-skin:#B97A55; --m-skin-shade:#A5684A; --m-skin-line:#8E5638; --m-lip:#9C3F3A; --m-blush:rgba(232,120,110,.35);
+  --m-scrub:#2F8C8C; --m-cardigan:#F2A93B; --m-cardigan-shade:#C77F1E; --m-steth:#33434C; --m-glass:#E4EEF0; --m-accent:#F2A93B;
+  /* type */
+  --f-display:"Anek Latin","Anek Devanagari","Noto Sans",system-ui,sans-serif;
+  --f-body:"Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Arabic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r-sm:8px; --r-md:14px; --r-lg:22px; --r-pill:999px;
+  --shadow-1:0 1px 2px rgba(11,59,64,.06),0 2px 8px rgba(11,59,64,.06);
+  --shadow-2:0 6px 24px rgba(11,59,64,.12);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --canvas:#0D1719; --surface:#142226; --raised:#1B2C31; --sunken:#0A1214; --ink:#E6EEED; --ink-2:#A9BBBD; --ink-3:#8399A0; --line:#2A3D42;
+  --primary:#5FC3BE; --primary-ink:#06292C; --primary-soft:#123236; --accent:#F5B95A; --accent-ink:#2B1A00; --accent-soft:#33260C; --accent-text:#F5B95A; --focus:#8AB4F8;
+  --go:#6FD39C; --go-soft:#12301F; --limit:#F2B650; --limit-soft:#33260C; --skip:#F4917B; --skip-soft:#3A1A13;
+  --m-ink:#1B262D; --m-glass:#CFDDE0; color-scheme:dark;
+  --shadow-1:0 1px 2px rgba(0,0,0,.3); --shadow-2:0 8px 28px rgba(0,0,0,.45);
+} }
+:root[data-theme="dark"] {
+  --canvas:#0D1719; --surface:#142226; --raised:#1B2C31; --sunken:#0A1214; --ink:#E6EEED; --ink-2:#A9BBBD; --ink-3:#8399A0; --line:#2A3D42;
+  --primary:#5FC3BE; --primary-ink:#06292C; --primary-soft:#123236; --accent:#F5B95A; --accent-ink:#2B1A00; --accent-soft:#33260C; --accent-text:#F5B95A; --focus:#8AB4F8;
+  --go:#6FD39C; --go-soft:#12301F; --limit:#F2B650; --limit-soft:#33260C; --skip:#F4917B; --skip-soft:#3A1A13;
+  --m-ink:#1B262D; --m-glass:#CFDDE0; color-scheme:dark;
+  --shadow-1:0 1px 2px rgba(0,0,0,.3); --shadow-2:0 8px 28px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 80px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:700}
+h3{font-size:21px;line-height:1.25;font-weight:600}
+p{margin:0;max-width:66ch}
+code,.mono{font-family:var(--f-mono);font-size:.84em}
+a{color:var(--primary)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.muted{color:var(--ink-2)}
+.small{font-size:14.5px}
+section{padding-block:64px 8px;display:grid;gap:28px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.sec-head{display:grid;gap:10px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;display:grid;gap:14px;align-content:start;min-width:0}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:center;padding-block:48px 40px}
+.hero h1{font-size:clamp(40px,6.4vw,72px);line-height:.98;font-weight:700;color:var(--ink)}
+.hero h1 span{color:var(--primary)}
+.hero .lede{font-size:19px;color:var(--ink-2);max-width:54ch}
+.hero-figure{justify-self:center;position:relative;display:grid;place-items:center}
+.hero-figure .halo{position:absolute;inset:6% 4% 0;border-radius:50% 50% var(--r-lg) var(--r-lg);background:var(--primary-soft)}
+.hero-figure svg{position:relative;width:min(300px,70vw);height:auto}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.toc a{font-size:14px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:8px 14px;border-radius:var(--r-pill);min-height:40px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--primary)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero-figure{order:-1}}
+
+/* ---------- principles ---------- */
+.principle{display:grid;gap:8px}
+.principle b{font-family:var(--f-display);font-size:20px;font-weight:600}
+
+/* ---------- mascot ---------- */
+.mascot-stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+@media (max-width:760px){.mascot-stage{grid-template-columns:1fr}}
+.stage-box{background:var(--primary-soft);border-radius:var(--r-lg);display:grid;place-items:center;padding:20px;min-height:300px}
+.expr-row{display:flex;flex-wrap:wrap;gap:8px}
+.expr-row button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);padding:0 16px;min-height:44px;cursor:pointer}
+.expr-row button[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (min-width:980px){.sheet{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media (max-width:420px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sheet figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 6px 10px;display:grid;justify-items:center;gap:4px}
+.sheet figcaption{font-size:13.5px;color:var(--ink-2);text-align:center;line-height:1.3}
+.sheet figcaption b{display:block;color:var(--ink);font-weight:600}
+.sheet svg{width:100%;max-width:112px;height:auto}
+.sheet figcaption span{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:0}
+.facts dt{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.facts dd{margin:0}
+.tone{width:100%;border-collapse:collapse;font-size:15.5px}
+.tone th,.tone td{text-align:left;vertical-align:top;padding:12px 12px;border-bottom:1px solid var(--line)}
+.tone th{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.tone td:first-child{color:var(--ink-2);width:20%}
+.say{color:var(--go)} .nosay{color:var(--skip);text-decoration:line-through;text-decoration-thickness:1px}
+.scroll-x{overflow-x:auto}
+
+/* ---------- color ---------- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw i{display:block;height:72px}
+.sw div{padding:10px 12px;display:grid;gap:2px;font-size:13.5px}
+.sw b{font-weight:600}
+.sw span{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+
+/* ---------- verdict system ---------- */
+.verdict-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.vchip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:6px 14px 6px 8px;border-radius:var(--r-pill);min-height:40px;width:max-content}
+.vchip svg{flex:none}
+.v-go{background:var(--go-soft);color:var(--go)} .v-limit{background:var(--limit-soft);color:var(--limit)} .v-skip{background:var(--skip-soft);color:var(--skip)}
+.vbox{border-radius:var(--r-md);padding:16px;display:grid;gap:10px;border:1px solid var(--line);background:var(--surface)}
+.vbox p{font-size:15px;color:var(--ink-2)}
+
+/* ---------- type ---------- */
+.typescale{display:grid;gap:0}
+.ts{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.ts .mono{color:var(--ink-3);font-size:12.5px}
+@media (max-width:560px){.ts{grid-template-columns:1fr;gap:4px}}
+.scripts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.script{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:grid;gap:8px;min-width:0}
+.script .big{font-size:26px;font-weight:600;line-height:1.5}
+.script .body{font-size:18px}
+
+/* ---------- tokens ---------- */
+.tok{width:100%;border-collapse:collapse;font-size:15px}
+.tok td,.tok th{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tok th{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.bar{height:12px;background:var(--primary);border-radius:3px}
+.radius-demo{width:56px;height:40px;background:var(--primary-soft);border:2px solid var(--primary)}
+
+/* ---------- components ---------- */
+.btn{font:inherit;font-weight:600;font-size:17px;border-radius:var(--r-md);min-height:56px;padding:0 22px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.btn-primary{background:var(--primary);color:var(--primary-ink)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-secondary{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-quiet{background:var(--primary-soft);color:var(--primary);min-height:48px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.lab{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;font-variant-numeric:tabular-nums}
+.lab b{font-size:20px} .lab small{color:var(--ink-3);font-size:13px}
+.lab .flag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill)}
+.field{display:grid;gap:6px}
+.field label{font-weight:600;font-size:16px}
+.field input{font:inherit;font-size:18px;min-height:56px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:0 16px}
+.field input:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-soft)}
+.field .hint{font-size:14.5px;color:var(--ink-2)}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.switch{position:relative;width:56px;height:32px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;background:var(--line);border-radius:var(--r-pill);transition:background .2s}
+.switch span::after{content:"";position:absolute;width:26px;height:26px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:var(--shadow-1)}
+.switch input:checked+span{background:var(--primary)}
+.switch input:checked+span::after{transform:translateX(24px)}
+.switch input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.bubble{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:start}
+.bubble .msg{background:var(--primary-soft);border-radius:4px var(--r-lg) var(--r-lg) var(--r-lg);padding:12px 16px;display:grid;gap:8px}
+.bubble .evidence{font-size:14px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:8px;display:flex;gap:6px;align-items:flex-start}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--accent-soft);overflow:hidden;display:grid;place-items:center}
+.avatar svg{width:64px;height:auto;margin-top:12px}
+
+/* ---------- phones ---------- */
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;justify-items:center}
+.phone{width:min(100%,330px);border-radius:44px;background:var(--ink);padding:10px;box-shadow:var(--shadow-2)}
+.screen{border-radius:36px;background:var(--canvas);overflow:hidden;height:680px;display:grid;grid-template-rows:auto 1fr auto;position:relative}
+.status{display:flex;justify-content:space-between;padding:12px 24px 4px;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sbody{padding:8px 16px 16px;display:grid;grid-auto-rows:max-content;gap:12px;align-content:start;overflow-y:auto;min-height:0;scrollbar-width:none}
+.tabbar{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--surface);border-top:1px solid var(--line);padding:8px 6px 14px}
+.tab{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:var(--ink-3);font-weight:500}
+.tab.on{color:var(--primary)}
+.tab svg{width:24px;height:24px}
+.tab .fab{width:58px;height:58px;border-radius:50%;background:var(--primary);display:grid;place-items:center;margin-top:-30px;box-shadow:var(--shadow-2)}
+.tab .fab svg{width:28px;height:28px}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:14px;display:grid;gap:8px;box-shadow:var(--shadow-1)}
+.greet{display:grid;grid-template-columns:1fr 84px;align-items:end;background:var(--primary-soft);border-radius:var(--r-lg);padding:14px 4px 0 16px;overflow:hidden}
+.greet svg{width:96px;height:auto;margin-bottom:-6px}
+.greet p{font-size:15.5px;padding-bottom:14px}
+.greet b{font-family:var(--f-display);font-size:21px;display:block;margin-bottom:4px;font-weight:600}
+.meal{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;font-size:15px}
+.meal i{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-style:normal;font-family:var(--f-display);font-weight:700;color:var(--accent-text)}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.camera{height:150px;border-radius:var(--r-lg);position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#5d6b5c 0%,#2a302a 70%)}
+.camera .glass{position:absolute;left:50%;top:50%;width:80px;height:96px;transform:translate(-50%,-46%);border-radius:10px 10px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.08));border:2px solid rgba(255,255,255,.35)}
+.camera .glass::after{content:"";position:absolute;left:6px;right:6px;bottom:6px;height:70%;border-radius:4px 4px 12px 12px;background:linear-gradient(180deg,rgba(230,240,215,.65),rgba(200,220,180,.55))}
+.camera .nut{position:absolute;right:28px;top:40px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8BB35A,#4F7A2B)}
+.camera .frame{position:absolute;inset:18px;border-radius:16px;--c:rgba(255,255,255,.9);background:
+ linear-gradient(var(--c),var(--c)) top left/28px 3px no-repeat,linear-gradient(var(--c),var(--c)) top left/3px 28px no-repeat,
+ linear-gradient(var(--c),var(--c)) top right/28px 3px no-repeat,linear-gradient(var(--c),var(--c)) top right/3px 28px no-repeat,
+ linear-gradient(var(--c),var(--c)) bottom left/28px 3px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/3px 28px no-repeat,
+ linear-gradient(var(--c),var(--c)) bottom right/28px 3px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/3px 28px no-repeat}
+.camera .tag{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,20,22,.72);color:#fff;font-size:13px;padding:5px 12px;border-radius:var(--r-pill);white-space:nowrap}
+.vcard{border-radius:var(--r-lg);padding:14px;display:grid;gap:8px;background:var(--surface);box-shadow:var(--shadow-1);border-top:6px solid var(--skip)}
+.vcard h4{margin:0;font-family:var(--f-display);font-size:22px;font-weight:600;line-height:1.25}
+.vcard .why{font-size:15px}
+.vcard .src{font-size:13px;color:var(--ink-3)}
+.swap{background:var(--go-soft);color:var(--ink);border-radius:var(--r-md);padding:10px 12px;font-size:15px;display:flex;gap:8px;align-items:flex-start}
+.langbar{display:flex;gap:6px;flex-wrap:wrap}
+.langbar button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.langbar button[aria-pressed="true"]{background:var(--ink);color:var(--canvas);border-color:var(--ink)}
+.screen[data-script="indic"] .sbody{line-height:1.8}
+.trend{width:100%;height:auto;display:block}
+.range{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 12px;background:var(--surface)}
+.chips span.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600}
+.scaleit{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mc{display:grid;gap:0}
+.mc-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:12px}
+.mc-head b{font-family:var(--f-display);font-size:19px;font-weight:600}
+.mc-row{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;align-items:center}
+.mc-row>span:first-child{font-weight:600}
+.mc-v{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);justify-self:end}
+.mc-why{grid-column:1/-1;font-size:14px;color:var(--ink-2)}
+.mc .small{padding-top:10px;border-top:1px solid var(--line)}
+.meds{display:grid;gap:8px}
+.meds div{display:grid;gap:2px;padding:10px 14px;background:var(--canvas);border-radius:var(--r-md)}
+.meds span{font-size:14.5px;color:var(--ink-2)}
+.nudge{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;font-size:14.5px}
+.nudge i{width:36px;height:36px;border-radius:10px;background:var(--primary-soft);display:grid;place-items:center;font-style:normal;color:var(--primary)}
+.nudge i svg{width:20px;height:20px}
+.marker{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}
+.marker b{font-size:15px}
+.marker .mv{text-align:right}
+.marker small{color:var(--ink-3);font-size:12.5px}
+
+/* ---------- lists ---------- */
+.rules{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.rules li{position:relative;padding-left:24px;font-size:16px}
+.rules li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:2px;background:var(--primary);transform:rotate(45deg)}
+pre.json{background:var(--sunken);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;overflow:auto;max-height:420px;font-family:var(--f-mono);font-size:12.5px;line-height:1.55;margin:0}
+.copyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foot{padding-top:40px;color:var(--ink-3);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div style="display:grid;gap:18px">
+    <span class="eyebrow">VeenaAI · Design system v0.1 · Nov 2026</span>
+    <h1>Care that <span>explains itself.</span></h1>
+    <p class="lede">The visual language, character and rules for VeenaAI: a camera-first companion for every chronic condition that checks meals, movement and sleep against a person's own prescriptions and lab reports, in their own language.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#principles">Principles</a><a href="#veena">Meet Veena</a><a href="#color">Color</a><a href="#verdicts">Verdicts</a><a href="#type">Type &amp; scripts</a><a href="#tokens">Tokens</a><a href="#components">Components</a><a href="#screens">Screens</a><a href="#access">Accessibility</a><a href="#export">Export</a>
+    </nav>
+  </div>
+  <div class="hero-figure" aria-hidden="true"><div class="halo"></div><div id="heroVeena"></div></div>
+</header>
+
+<section id="principles">
+  <div class="sec-head"><span class="eyebrow">01 · Principles</span><h2>Six rules every screen follows</h2></div>
+  <div class="grid g3">
+    <div class="panel principle"><b>Show the why</b><p class="muted">Every verdict names the user's own evidence: "Your potassium was 5.8 on 3 Nov." Never a bare "bad food".</p></div>
+    <div class="panel principle"><b>Say it three ways</b><p class="muted">Color, shape and words carry each verdict, and voice can read it aloud. Remove any one and the meaning still lands.</p></div>
+    <div class="panel principle"><b>Calm, not alarming</b><p class="muted">Serious moments get a quieter screen: no confetti, no jokes, no streak pressure. Firm and kind, like a good nurse.</p></div>
+    <div class="panel principle"><b>Big by default</b><p class="muted">18 px body text, 48 px minimum touch targets, and every layout still works at 200% text size.</p></div>
+    <div class="panel principle"><b>Every language first-class</b><p class="muted">Indic scripts get taller line spacing, Arabic mirrors the layout, and strings are written to grow by up to 200% without truncation.</p></div>
+    <div class="panel principle"><b>Care, not sales</b><p class="muted">No upgrade prompts on clinical screens (scan results, lab insights, alerts). Paywalls live in Plans, nowhere else.</p></div>
+  </div>
+  <div class="panel principle" style="border-color:var(--primary)"><b>The whole person, one answer</b><p class="muted">Most people with a chronic condition have more than one, plus several medicines. Every verdict weighs all of them together. When two conditions pull in different directions (fruit is good for blood pressure, but potassium is risky for weak kidneys), the safer rule decides and the screen says which condition drove it.</p></div>
+</section>
+
+<section id="veena">
+  <div class="sec-head"><span class="eyebrow">02 · Character</span><h2>Meet Veena, the family's nurse</h2>
+  <p class="muted">Duolingo has an owl, Calm has a place, Finch has a bird. VeenaAI has a person: a nurse in her early fifties who has looked after many families like yours, whatever their mix of conditions. She checks the food, the walk and the sleep, explains the reason, and knows when to step back and let a doctor take over.</p></div>
+  <div class="mascot-stage">
+    <div class="stage-box"><div id="stageVeena"></div></div>
+    <div style="display:grid;gap:18px">
+      <div class="expr-row" role="group" aria-label="Veena's expressions" id="exprRow"></div>
+      <p id="exprNote" class="muted"></p>
+      <dl class="facts">
+        <dt>Role</dt><dd>Guardian and explainer. A nurse, not a doctor: she never diagnoses or changes medicine.</dd>
+        <dt>Age</dt><dd>Early fifties. Silver streak, reading glasses, practical bun. Old enough to be trusted by parents, warm enough for their children.</dd>
+        <dt>Wardrobe</dt><dd>Peacock-teal scrubs, marigold cardigan, stethoscope, leaf-heart badge. Never all-white (white signals mourning in parts of India).</dd>
+        <dt>Personality</dt><dd>Calm, observant, unhurried, gently funny on good days, never sarcastic. Protective firmness on Skip verdicts.</dd>
+        <dt>How people address her</dt><dd>Simply "Veena" by default. Titles like Sister or Nurse imply a clinical licence and raise over-trust, so test any warmer form (such as Veena Aunty) carefully before offering it.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="sheet" id="sheet"></div>
+
+  <div class="grid g2">
+    <div class="panel">
+      <h3>Where she appears</h3>
+      <ul class="rules">
+        <li>Onboarding, greetings and the daily nudge card.</li>
+        <li>While the AI is working: the "scanning" pose covers wait time, like Duolingo's pondering pose for Lily.</li>
+        <li>Go-ahead verdicts and weekly wins, small and to the side.</li>
+        <li>Voice mode: the "listening" pose while the user speaks.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Where she steps back</h3>
+      <ul class="rules">
+        <li>Skip verdicts and out-of-range lab alerts switch to <b>serious mode</b>: Veena shrinks to an avatar, the evidence and next step lead.</li>
+        <li>Urgent symptoms (chest pain, breathlessness, no urine): no character at all, only the emergency action.</li>
+        <li>She speaks for the evidence, not herself: "Your report shows…" rather than "I recommend…". Research shows first-person voices raise trust without raising checking.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel scroll-x">
+    <h3>Voice and tone</h3>
+    <table class="tone">
+      <thead><tr><th>Moment</th><th>Veena says</th><th>Veena never says</th></tr></thead>
+      <tbody>
+        <tr><td>Skip verdict</td><td class="say">"Let's skip coconut water today. One glass has about 600 mg potassium, and your last report showed 5.8."</td><td class="nosay">"Coconut water is BAD for kidney patients!"</td></tr>
+        <tr><td>Slip-up logged</td><td class="say">"Thanks for telling me. Tomorrow's lunch plan is a little lighter on salt to balance it."</td><td class="nosay">"You broke your streak."</td></tr>
+        <tr><td>Uncertain photo</td><td class="say">"I'm not sure about the portion. Was it one katori or two?"</td><td class="nosay">"Rice, 412 kcal." (false precision)</td></tr>
+        <tr><td>Beyond her role</td><td class="say">"That's a question for Dr Rao. Want me to add it to your list for Friday's visit?"</td><td class="nosay">"You can stop the tablet if your sugar is normal."</td></tr>
+        <tr><td>Busy day</td><td class="say">"Long meeting at 3? A 10-minute walk after lunch keeps your sugar steadier through it."</td><td class="nosay">"You haven't hit 10,000 steps. Get moving!"</td></tr>
+        <tr><td>Conditions conflict</td><td class="say">"Fruit is great for your blood pressure, but your kidneys need less potassium right now. Apple or guava work for both."</td><td class="nosay">"Avoid all fruit."</td></tr>
+        <tr><td>Good week</td><td class="say">"Your morning BP averaged 128/82 this week, down from 136/88. The lower-salt dinners are working."</td><td class="nosay">"You're crushing it! 🔥🔥"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>Production notes for the illustrator</h3>
+    <ul class="rules">
+      <li>The drawings on this page are concept art. Commission the final character from an illustrator, keeping the silhouette: bun, glasses, cardigan, stethoscope.</li>
+      <li>Build her in Rive as interchangeable parts (eyes, brows, mouth, prop) so one file under 1 MB holds every expression, the way Duolingo built Lily.</li>
+      <li>Add 6 to 8 subtle idle loops (blink, adjust glasses, glance at clipboard) so she never looks frozen.</li>
+      <li>Keep her stylised, never photoreal. A cartoon nurse invites warmth; a realistic one invites the over-trust a medical persona must avoid.</li>
+      <li>Cast a warm, mid-pitch voice per language. Use the user's name and the food's local name.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="color">
+  <div class="sec-head"><span class="eyebrow">03 · Color</span><h2>Peacock and marigold</h2>
+  <p class="muted">Peacock teal carries trust and the brand; marigold carries warmth and Veena's cardigan. Both read as Indian and as international. Neutrals lean slightly teal so grey never looks clinical. Verdict colors are reserved: never use green, amber or red for decoration.</p></div>
+  <div><h3 style="margin-bottom:12px">Brand</h3><div class="swatches" id="swBrand"></div></div>
+  <div><h3 style="margin-bottom:12px">Surfaces and text</h3><div class="swatches" id="swNeutral"></div></div>
+</section>
+
+<section id="verdicts">
+  <div class="sec-head"><span class="eyebrow">04 · The verdict system</span><h2>Go ahead, Have less, Skip today</h2>
+  <p class="muted">The core output of the product. Each verdict has a fixed color, a fixed shape and a fixed phrase, so it works for color-blind users, in grayscale, and when read aloud. Red is auspicious in much of India, so the Skip shape (an octagon) does the warning work, not the color alone.</p></div>
+  <div class="verdict-row" id="verdictRow"></div>
+  <div class="panel">
+    <h3>Verdict rules</h3>
+    <ul class="rules">
+      <li>Every Skip or Have-less verdict includes the nutrient, the amount, the user's own lab value and its date, plus one swap.</li>
+      <li>When photo confidence is low, ask one clarifying question (portion, oil, salt) before giving any verdict.</li>
+      <li>Show nutrient estimates as ranges with a confidence dot, never a single exact number from a photo. Independent tests found photo apps underestimate meals by about a third.</li>
+      <li>A verdict is about today and this portion. "Have less" always says how much is fine.</li>
+      <li>One verdict per food, worked out across every condition and medicine. The strictest safe rule wins, and the breakdown shows each condition's view. The breakdown opens on tap so the card stays readable at large text sizes.</li>
+    </ul>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><h3>Multi-condition breakdown</h3>
+      <div class="mc">
+        <div class="mc-head"><span class="vchip v-limit" id="mcChip"></span><b>Rajma chawal · 1 plate</b></div>
+        <div class="mc-row"><span>Type 2 diabetes</span><span class="mc-v v-limit">Half the rice</span><span class="mc-why">About 70 g carbs; your HbA1c is 7.4</span></div>
+        <div class="mc-row"><span>High blood pressure</span><span class="mc-v v-go">Fine</span><span class="mc-why">Sodium about 450 mg, home-cooked</span></div>
+        <div class="mc-row"><span>Kidneys (CKD 3)</span><span class="mc-v v-limit">Soak rajma</span><span class="mc-why">Potassium 620 mg; yours was 5.2</span></div>
+        <div class="mc-row"><span>Gout</span><span class="mc-v v-go">Fine</span><span class="mc-why">Pulses are moderate in purines</span></div>
+        <div class="mc-row"><span>Medicines</span><span class="mc-v v-go">No clash</span><span class="mc-why">Metformin, telmisartan, atorvastatin</span></div>
+        <p class="small muted">Decided by: diabetes and kidneys. Suggested plate: 1 katori soaked rajma, half katori rice, cucumber salad.</p>
+      </div>
+    </div>
+    <div class="panel"><h3>Health profile</h3>
+      <div class="chips" aria-label="Conditions"><span class="on">Type 2 diabetes</span><span class="on">High blood pressure</span><span class="on">CKD stage 3a</span><span class="on">High cholesterol</span><span class="on">Gout</span><span>+ Add</span></div>
+      <div class="meds">
+        <div><b>Metformin 500 mg</b><span>Twice daily, after meals</span></div>
+        <div><b>Telmisartan 40 mg</b><span>Morning · watch high-potassium foods</span></div>
+        <div><b>Atorvastatin 10 mg</b><span>Night</span></div>
+      </div>
+      <p class="small muted">Read from Dr Rao's prescription, 3 Nov, and confirmed by you. Conditions come from your documents or your doctor, never guessed from food logs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="type">
+  <div class="sec-head"><span class="eyebrow">05 · Type &amp; scripts</span><h2>One voice across ten scripts</h2>
+  <p class="muted"><b>Anek</b> for display: a single design family that covers Latin and nine Indic scripts, so headings feel the same in Hindi, Tamil or English. <b>Noto Sans</b> for everything you read: the widest script coverage available, and the face India's government design system (UX4G) standardises on. Both are open-source (OFL).</p></div>
+  <div class="panel">
+    <div class="scaleit"><span class="small muted">Preview text size:</span>
+      <div class="langbar" role="group" aria-label="Text size" id="sizeBar"><button aria-pressed="true" data-s="1">100%</button><button aria-pressed="false" data-s="1.3">130%</button><button aria-pressed="false" data-s="1.6">160%</button></div></div>
+    <div class="typescale" id="typeScale"></div>
+  </div>
+  <div class="scripts">
+    <div class="script"><span class="eyebrow">English · Latin · LTR</span><div class="big" style="font-family:'Anek Latin',var(--f-body)">Skip today</div><div class="body" style="line-height:1.5">One glass has about 600 mg potassium.</div><span class="mono muted">line-height 1.5</span></div>
+    <div class="script" lang="hi"><span class="eyebrow">Hindi · Devanagari · LTR</span><div class="big" style="font-family:'Anek Devanagari','Noto Sans Devanagari',sans-serif">आज छोड़ दें</div><div class="body" style="font-family:'Noto Sans Devanagari',sans-serif;line-height:1.8">एक गिलास में लगभग 600 mg पोटैशियम है।</div><span class="mono muted">line-height 1.8</span></div>
+    <div class="script" lang="ta"><span class="eyebrow">Tamil · LTR</span><div class="big" style="font-family:'Noto Sans Tamil',sans-serif">இன்று தவிர்க்கவும்</div><div class="body" style="font-family:'Noto Sans Tamil',sans-serif;line-height:1.8">ஒரு கிளாஸில் சுமார் 600 mg பொட்டாசியம் உள்ளது.</div><span class="mono muted">line-height 1.8 · longest strings</span></div>
+    <div class="script" lang="ar" dir="rtl"><span class="eyebrow" dir="ltr" style="text-align:left">Arabic · RTL</span><div class="big" style="font-family:'Noto Sans Arabic',sans-serif">تجنّبه اليوم</div><div class="body" style="font-family:'Noto Sans Arabic',sans-serif;line-height:1.75">يحتوي الكوب على نحو 600 ملغ من البوتاسيوم.</div><span class="mono muted" dir="ltr" style="text-align:left">line-height 1.75 · mirrored layout</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><h3>Script rules</h3><ul class="rules">
+      <li>Line height comes from the script, not the component: 1.5 for Latin, 1.8 for Indic, 1.75 for Arabic.</li>
+      <li>Never letter-space or uppercase Indic or Arabic text. Eyebrow labels fall back to sentence case.</li>
+      <li>Design for expansion: short labels can double or triple in length; long text grows about 30%. Buttons wrap to two lines rather than truncate.</li>
+      <li>Load fonts per locale (subset by script) to keep the app small.</li>
+    </ul></div>
+    <div class="panel"><h3>Units and numbers</h3><ul class="rules">
+      <li>Units follow the user's lab report, not their country: if the report says mg/dL, show mg/dL.</li>
+      <li>Default to Western digits; offer native digits (०१२, ٠١٢) as a setting.</li>
+      <li>Use local household measures alongside grams: katori, roti, cup, piece.</li>
+      <li>Write strings with ICU MessageFormat so plurals and gender work in every language.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="tokens">
+  <div class="sec-head"><span class="eyebrow">06 · Tokens</span><h2>Spacing, shape, motion</h2>
+  <p class="muted">Three tiers: primitives (raw values), semantic tokens (what a value means), component tokens (where it is used). Modes switch theme (light, dark), script (latin, indic, arabic), direction (ltr, rtl) and density (standard, large).</p></div>
+  <div class="grid g2">
+    <div class="panel scroll-x"><h3>Spacing (4 px base)</h3><table class="tok" id="spaceTable"></table></div>
+    <div class="panel scroll-x"><h3>Shape, elevation, motion</h3><table class="tok">
+      <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+      <tr><td class="mono">radius.sm</td><td>8 px</td><td>Chips inside cards</td></tr>
+      <tr><td class="mono">radius.md</td><td>14 px</td><td>Buttons, inputs</td></tr>
+      <tr><td class="mono">radius.lg</td><td>22 px</td><td>Cards, sheets</td></tr>
+      <tr><td class="mono">elevation.1</td><td>soft 2 px</td><td>Cards on canvas</td></tr>
+      <tr><td class="mono">elevation.2</td><td>soft 24 px</td><td>Scan button, sheets</td></tr>
+      <tr><td class="mono">motion.quick</td><td>120 ms</td><td>Press, toggle</td></tr>
+      <tr><td class="mono">motion.base</td><td>220 ms</td><td>Cards, sheets</td></tr>
+      <tr><td class="mono">motion.gentle</td><td>360 ms</td><td>Veena's expression changes</td></tr>
+      <tr><td class="mono">target.min</td><td>48 px</td><td>Every tappable thing</td></tr>
+      <tr><td class="mono">target.primary</td><td>56 px</td><td>Primary buttons, inputs</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="components">
+  <div class="sec-head"><span class="eyebrow">07 · Components</span><h2>The parts list</h2></div>
+  <div class="grid g2">
+    <div class="panel"><h3>Buttons</h3>
+      <div class="btn-row"><button class="btn btn-primary" type="button">Scan my meal</button><button class="btn btn-secondary" type="button">Upload report</button></div>
+      <div class="btn-row"><button class="btn btn-accent" type="button">Read it aloud</button><button class="btn btn-quiet" type="button">Show a swap</button></div>
+      <p class="small muted">One primary per screen. Labels are verbs the user recognises. Minimum height 56 px.</p>
+    </div>
+    <div class="panel"><h3>Lab value</h3>
+      <div class="btn-row" id="labRow"></div>
+      <p class="small muted">Value, unit, date and flag together. Arrows and words show direction; color only reinforces.</p>
+    </div>
+    <div class="panel"><h3>Veena message</h3>
+      <div class="bubble"><div class="avatar" id="avatar1"></div><div class="msg"><span>Your sugar after lunch has been high three days this week. Tomorrow's thali swaps white rice for millet roti.</span><span class="evidence"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h7l3 3v9H3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>From your glucose readings, 15–18 Nov</span></div></div>
+      <p class="small muted">Every message that changes a plan carries an evidence line.</p>
+    </div>
+    <div class="panel"><h3>Inputs and settings</h3>
+      <div class="field"><label for="f1">Daily fluid limit</label><input id="f1" value="1 litre" inputmode="decimal"><span class="hint">From your nephrologist's note dated 3 Nov. Change it only if your doctor does.</span></div>
+      <div class="toggle"><span>Large text and buttons</span><label class="switch"><input type="checkbox" id="t1" checked aria-label="Large text and buttons"><span></span></label></div>
+      <div class="toggle"><span>Read verdicts aloud</span><label class="switch"><input type="checkbox" id="t2" aria-label="Read verdicts aloud"><span></span></label></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="sec-head"><span class="eyebrow">08 · Screens</span><h2>The system at work</h2>
+  <p class="muted">Three core screens for a person managing five conditions at once. Switch the language on the scan result to see script line-heights and right-to-left mirroring.</p></div>
+  <div class="langbar" role="group" aria-label="Scan result language" id="langBar"></div>
+  <div class="phones">
+    <!-- Today -->
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>Today</span></div>
+      <div class="sbody">
+        <div class="greet"><p><b>Good morning, Shanta</b>Fasting sugar 132, BP 134/84. You slept under 6 hours, so go easy today.</p><div id="greetVeena"></div></div>
+        <div class="card" style="gap:10px"><b>Three small things today</b>
+          <div class="nudge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l3-3 3 2 3 1M11 9l-1 5"/></svg></i><span>10-minute walk after lunch. Your 2:30 call can wait.</span></div>
+          <div class="nudge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M12 9v6"/></svg></i><span>Telmisartan with breakfast · taken</span></div>
+          <div class="nudge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></i><span>Lights out by 10:30 tonight</span></div>
+        </div>
+        <div class="card" style="gap:12px"><b>Meals</b>
+          <div class="meal"><i>B</i><span>Idli, coconut-free chutney</span><span class="vchip v-go" style="font-size:13px;min-height:30px;padding:2px 10px 2px 4px"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="var(--go)"/><path d="M6 10.5l2.7 2.7L14 7.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Go</span></div>
+          <div class="meal"><i>L</i><span>Leached potato sabzi, 2 phulka</span><span class="vchip v-limit" style="font-size:13px;min-height:30px;padding:2px 10px 2px 4px"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2.5L18 16.5H2z" fill="var(--limit)" stroke="var(--limit)" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="7" width="2" height="5" rx="1" fill="#fff"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg>Less</span></div>
+          <div class="meal"><i>D</i><span class="muted">Not logged yet</span><span></span></div>
+        </div>
+      </div>
+      <div class="tabbar" id="tabbar1"></div>
+    </div></div>
+
+    <!-- Scan result -->
+    <div class="phone"><div class="screen" id="scanScreen">
+      <div class="status"><span>9:42</span><span id="scanTitle">Scan</span></div>
+      <div class="sbody" id="scanBody"></div>
+      <div class="tabbar" id="tabbar2"></div>
+    </div></div>
+
+    <!-- Lab insight -->
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:44</span><span>Reports</span></div>
+      <div class="sbody">
+        <div class="card" style="gap:0"><span class="eyebrow">Health picture · 5 conditions</span>
+          <div class="marker" style="border-top:0"><b>HbA1c</b><span class="mv"><b>7.4%</b> <span class="flag" style="color:var(--go)">↓ better</span></span><small>Diabetes · was 8.1 in Aug</small></div>
+          <div class="marker"><b>Home BP (7-day avg)</b><span class="mv"><b>134/84</b></span><small>Hypertension · goal under 130/80</small></div>
+          <div class="marker"><b>LDL cholesterol</b><span class="mv"><b>96</b> <small>mg/dL</small></span><small>On target</small></div>
+          <div class="marker"><b>Potassium</b><span class="mv"><b>5.8</b> <span class="flag" style="color:var(--skip)">↑ high</span></span><small>Kidneys · rising 3 reports in a row</small></div>
+        </div>
+        <div class="card"><b style="font-family:var(--f-display);font-size:18px;font-weight:600">Potassium, last 4 reports</b>
+          <svg class="trend" viewBox="0 0 280 110" role="img" aria-label="Potassium over four reports: 4.9 in August, 5.2 in September, 5.5 in October, 5.8 in November">
+            <rect x="30" y="34" width="244" height="46" fill="var(--go-soft)"/>
+            <g stroke="var(--line)" stroke-width="1"><line x1="30" y1="12" x2="274" y2="12"/><line x1="30" y1="34" x2="274" y2="34"/><line x1="30" y1="80" x2="274" y2="80"/></g>
+            <g fill="var(--ink-3)" font-size="10" font-family="Noto Sans,sans-serif"><text x="24" y="15" text-anchor="end">6.0</text><text x="24" y="37" text-anchor="end">5.0</text><text x="24" y="83" text-anchor="end">3.5</text>
+            <text x="44" y="100" text-anchor="middle">Aug</text><text x="114" y="100" text-anchor="middle">Sep</text><text x="184" y="100" text-anchor="middle">Oct</text><text x="254" y="100" text-anchor="middle">Nov</text></g>
+            <polyline points="44,38.4 114,25.2 184,16.0 254,6.8" fill="none" stroke="var(--skip)" stroke-width="2.5" stroke-linejoin="round"/>
+            <g fill="var(--surface)" stroke="var(--skip)" stroke-width="2"><circle cx="44" cy="38.4" r="3.5"/><circle cx="114" cy="25.2" r="3.5"/><circle cx="184" cy="16.0" r="3.5"/></g>
+            <circle cx="254" cy="6.8" r="5" fill="var(--skip)"/>
+          </svg>
+          <span class="small muted">Shaded band: normal range</span>
+        </div>
+        <div class="bubble"><div class="avatar" id="avatar2"></div><div class="msg"><span>Your sugar is improving, but potassium keeps rising, and your BP tablet can push it up. This week's plan keeps the millet rotis and swaps high-potassium vegetables. I've added it to your questions for Dr Rao.</span></div></div>
+        <div class="btn-row"><button class="btn btn-primary" type="button" style="flex:1;min-height:52px">See this week's plan</button></div>
+        <p class="small muted" style="text-align:center">Doctor visit Friday · question added</p>
+      </div>
+      <div class="tabbar" id="tabbar3"></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="sec-head"><span class="eyebrow">09 · Accessibility</span><h2>Built for 70-year-old eyes and busy 40-year-old days</h2>
+  <p class="muted">Users range from a 42-year-old professional with high BP and prediabetes to a 72-year-old with five conditions, retinopathy or tremor, helped by a child in another city. Target WCAG 2.2 AA everywhere and AAA for verdict text.</p></div>
+  <div class="grid g3">
+    <div class="panel"><h3>See</h3><ul class="rules"><li>Body 18 px default; nothing essential below 14 px.</li><li>Text contrast 4.5:1 minimum, 7:1 for verdicts and lab values.</li><li>Supports system text size up to 200% without clipping.</li><li>Dark mode tuned for evening and hospital-bed use.</li></ul></div>
+    <div class="panel"><h3>Touch</h3><ul class="rules"><li>48 px minimum targets, 56 px for primary actions, 8 px between targets.</li><li>No swipe-only or long-press-only actions; every gesture has a button.</li><li>The Scan button sits in the thumb zone on every screen.</li></ul></div>
+    <div class="panel"><h3>Understand</h3><ul class="rules"><li>Every verdict can be read aloud in the user's language.</li><li>Voice input everywhere a keyboard appears.</li><li>Write at a primary-school reading level; one idea per sentence.</li><li>Reduced-motion setting removes Veena's animations, keeps her poses.</li></ul></div>
+    <div class="panel"><h3>Family mode</h3><ul class="rules"><li>A caregiver in another city can see verdicts, labs and alerts with the patient's consent.</li><li>Large-text mode can be switched on remotely by the caregiver.</li><li>Alerts go to both phones when a lab value crosses a threshold.</li></ul></div>
+    <div class="panel"><h3>Camera</h3><ul class="rules"><li>Framing guide, live label of what is detected, and a torch button for dim kitchens.</li><li>Haptic and spoken confirmation when the photo is taken.</li><li>A private-mode badge shows when photos are processed on the device.</li></ul></div>
+    <div class="panel"><h3>Trust</h3><ul class="rules"><li>Every clinical rule shows its source (guideline, dietitian, the user's own doctor).</li><li>A "Talk to a person" action is always one tap away on alert screens.</li><li>Upgrade prompts never appear on clinical screens.</li></ul></div>
+  </div>
+</section>
+
+<section id="export">
+  <div class="sec-head"><span class="eyebrow">10 · Export</span><h2>Tokens for Figma and code</h2>
+  <p class="muted">The core tokens in the W3C Design Tokens format (2025.10), ready for Tokens Studio in Figma or Style Dictionary in code.</p></div>
+  <div class="copyrow"><button class="btn btn-primary" type="button" id="copyBtn">Copy tokens JSON</button><span id="copyMsg" class="small muted" role="status"></span></div>
+  <pre class="json" id="json" tabindex="0"></pre>
+</section>
+
+<p class="foot">VeenaAI design system v0.1 · concept stage · translations are drafts for native-speaker review · the character art is concept art for briefing an illustrator.</p>
+</div>
+
+<script>
+// Veena mascot renderer: veena(expression, size) -> SVG string.
+// One base character, eight expressions. Colors come from CSS custom properties
+// so the character follows light/dark themes.
+function veena(expr, size) {
+  expr = expr || 'hello';
+  size = size || 160;
+  var E = {
+    hello:     { eyes: 'smile', brows: 'up',      mouth: 'smile',  prop: 'wave' },
+    scanning:  { eyes: 'open',  brows: 'neutral', mouth: 'small',  prop: 'lens' },
+    good:      { eyes: 'smile', brows: 'up',      mouth: 'big',    prop: 'go' },
+    careful:   { eyes: 'open',  brows: 'tilt',    mouth: 'flat',   prop: 'limit' },
+    skip:      { eyes: 'open',  brows: 'worry',   mouth: 'kind',   prop: 'skip' },
+    celebrate: { eyes: 'smile', brows: 'up',      mouth: 'big',    prop: 'spark' },
+    listening: { eyes: 'open',  brows: 'up',      mouth: 'small',  prop: 'waves' },
+    resting:   { eyes: 'closed',brows: 'neutral', mouth: 'smile',  prop: 'moon' }
+  }[expr] || {};
+
+  var eyes = {
+    open:   '<circle cx="84" cy="97" r="3.4" fill="var(--m-ink)"/><circle cx="116" cy="97" r="3.4" fill="var(--m-ink)"/>' +
+            '<circle cx="85.2" cy="95.8" r="1" fill="#fff"/><circle cx="117.2" cy="95.8" r="1" fill="#fff"/>',
+    smile:  '<path d="M78.5 98.5 Q84 92.5 89.5 98.5" stroke="var(--m-ink)" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+            '<path d="M110.5 98.5 Q116 92.5 121.5 98.5" stroke="var(--m-ink)" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
+    closed: '<path d="M78.5 96 Q84 101 89.5 96" stroke="var(--m-ink)" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+            '<path d="M110.5 96 Q116 101 121.5 96" stroke="var(--m-ink)" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+  }[E.eyes];
+
+  var brows = {
+    up:      '<path d="M76 80 Q84 75 92 79"/><path d="M108 79 Q116 75 124 80"/>',
+    neutral: '<path d="M76 81 Q84 78 92 81"/><path d="M108 81 Q116 78 124 81"/>',
+    tilt:    '<path d="M76 79 Q84 77 92 81"/><path d="M108 81 Q116 77 124 79"/>',
+    worry:   '<path d="M76 82 Q84 80 92 77"/><path d="M108 77 Q116 80 124 82"/>'
+  }[E.brows];
+  brows = '<g stroke="var(--m-hair)" stroke-width="2.6" fill="none" stroke-linecap="round">' + brows + '</g>';
+
+  var mouth = {
+    smile: '<path d="M90 117 Q100 125 110 117" stroke="var(--m-lip)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    big:   '<path d="M88 115 Q100 131 112 115 Z" fill="var(--m-lip)"/><path d="M92 116.5 Q100 120 108 116.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+    small: '<ellipse cx="100" cy="119" rx="4" ry="3.2" fill="var(--m-lip)"/>',
+    flat:  '<path d="M92 119 Q100 121 108 118" stroke="var(--m-lip)" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    kind:  '<path d="M91 120 Q100 116 109 120" stroke="var(--m-lip)" stroke-width="3" fill="none" stroke-linecap="round"/>'
+  }[E.mouth];
+
+  var props = {
+    wave:  '<g transform="translate(166 132) rotate(-14)"><rect x="-9" y="-4" width="18" height="22" rx="9" fill="var(--m-skin)"/>' +
+           '<rect x="-9" y="-16" width="5" height="16" rx="2.5" fill="var(--m-skin)"/><rect x="-3.5" y="-19" width="5" height="18" rx="2.5" fill="var(--m-skin)"/>' +
+           '<rect x="2" y="-17" width="5" height="16" rx="2.5" fill="var(--m-skin)"/><rect x="7" y="-6" width="5" height="12" rx="2.5" fill="var(--m-skin)" transform="rotate(30 9 0)"/></g>' +
+           '<g stroke="var(--m-accent)" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M182 104 q5 6 2 14"/><path d="M188 98 q8 10 3 22"/></g>',
+    lens:  '<g transform="translate(160 150)"><circle r="15" fill="var(--m-glass)" stroke="var(--m-ink)" stroke-width="4"/>' +
+           '<path d="M10.5 10.5 L24 24" stroke="var(--m-ink)" stroke-width="6" stroke-linecap="round"/>' +
+           '<path d="M-7 -4 q4 -6 10 -6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>',
+    go:    '<g transform="translate(166 140)"><circle r="17" fill="var(--go)"/><path d="M-7 0 L-2 6 L8 -6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',
+    limit: '<g transform="translate(166 140)"><path d="M0 -18 L18 14 L-18 14 Z" fill="var(--limit)" stroke="var(--limit)" stroke-width="6" stroke-linejoin="round"/>' +
+           '<rect x="-2.2" y="-7" width="4.4" height="12" rx="2.2" fill="#fff"/><circle cy="10" r="2.6" fill="#fff"/></g>',
+    skip:  '<g transform="translate(166 140)"><path d="M-7 -17 L7 -17 L17 -7 L17 7 L7 17 L-7 17 L-17 7 L-17 -7 Z" fill="var(--skip)" stroke="var(--skip)" stroke-width="3" stroke-linejoin="round"/>' +
+           '<rect x="-9" y="-2.4" width="18" height="4.8" rx="2.4" fill="#fff"/></g>',
+    spark: '<g fill="var(--m-accent)"><path d="M166 112 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M38 118 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>' +
+           '<path d="M160 160 c0 -6 8 -8 10 -2 c2 -6 10 -4 10 2 c0 7 -10 12 -10 12 s-10 -5 -10 -12z" fill="var(--skip)"/></g>',
+    waves: '<g stroke="var(--m-accent)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M152 92 q6 8 0 16"/><path d="M160 86 q10 14 0 28"/><path d="M168 80 q14 20 0 40"/></g>',
+    moon:  '<path d="M170 64 a16 16 0 1 0 14 24 a13 13 0 1 1 -14 -24z" fill="var(--m-accent)"/>' +
+           '<g fill="var(--m-accent)"><circle cx="150" cy="56" r="2"/><circle cx="186" cy="50" r="1.6"/></g>'
+  }[E.prop] || '';
+
+  return '<svg class="veena" width="' + size + '" height="' + Math.round(size * 1.1) + '" viewBox="0 0 200 220" role="img" aria-label="Veena, ' + expr + '">' +
+    // bun + back hair
+    '<circle cx="100" cy="42" r="17" fill="var(--m-hair)"/>' +
+    '<path d="M100 32 q8 2 11 9" stroke="var(--m-silver)" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<path d="M56 104 C52 64 74 46 100 46 C126 46 148 64 144 104 Z" fill="var(--m-hair)"/>' +
+    // body: scrubs, cardigan, neck
+    '<rect x="91" y="126" width="18" height="30" rx="7" fill="var(--m-skin-shade)"/>' +
+    '<path d="M36 220 C36 172 66 151 100 151 C134 151 164 172 164 220 Z" fill="var(--m-scrub)"/>' +
+    '<path d="M87 151 L100 174 L113 151 Z" fill="var(--m-skin-shade)"/>' +
+    '<path d="M36 220 C36 174 58 156 84 151 L93 220 Z" fill="var(--m-cardigan)"/>' +
+    '<path d="M164 220 C164 174 142 156 116 151 L107 220 Z" fill="var(--m-cardigan)"/>' +
+    '<g fill="var(--m-cardigan-shade)"><circle cx="90" cy="186" r="2.2"/><circle cx="91" cy="202" r="2.2"/></g>' +
+    // stethoscope
+    '<path d="M80 154 C78 186 94 194 100 194 C106 194 122 186 120 154" stroke="var(--m-steth)" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="100" cy="199" r="6.5" fill="var(--m-glass)" stroke="var(--m-steth)" stroke-width="3"/>' +
+    // badge (leaf-heart)
+    '<g transform="translate(134 186)"><circle r="8" fill="#fff"/><path d="M0 4 c-6 -4 -6 -9 -2.5 -9 c1.4 0 2.2 1 2.5 2 c0.3 -1 1.1 -2 2.5 -2 c3.5 0 3.5 5 -2.5 9z" fill="var(--m-scrub)"/></g>' +
+    // ears + earrings
+    '<circle cx="60" cy="100" r="7.5" fill="var(--m-skin-shade)"/><circle cx="140" cy="100" r="7.5" fill="var(--m-skin-shade)"/>' +
+    '<circle cx="60" cy="111" r="3" fill="var(--m-accent)"/><circle cx="140" cy="111" r="3" fill="var(--m-accent)"/>' +
+    // face
+    '<ellipse cx="100" cy="96" rx="40" ry="42" fill="var(--m-skin)"/>' +
+    // front hair with side parting and silver streak
+    '<path d="M59 96 C55 64 76 50 100 50 C126 50 147 64 141 96 C138 80 128 66 108 62 C96 68 80 70 63 92 Z" fill="var(--m-hair)"/>' +
+    '<path d="M108 62 C120 64 133 74 138 88" stroke="var(--m-silver)" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    // cheeks
+    '<circle cx="74" cy="111" r="7" fill="var(--m-blush)"/><circle cx="126" cy="111" r="7" fill="var(--m-blush)"/>' +
+    brows + eyes +
+    // glasses
+    '<g stroke="var(--m-steth)" stroke-width="2.4" fill="none"><circle cx="84" cy="97" r="11.5"/><circle cx="116" cy="97" r="11.5"/><path d="M95.5 96 Q100 93 104.5 96"/><path d="M72.5 95 L62 92"/><path d="M127.5 95 L138 92"/></g>' +
+    // nose
+    '<path d="M100 101 Q97 108 101.5 109" stroke="var(--m-skin-line)" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    mouth + props +
+    '</svg>';
+}
+
+
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  $('heroVeena').innerHTML = veena('hello', 300);
+  $('greetVeena').innerHTML = veena('hello', 96);
+  $('avatar1').innerHTML = veena('scanning', 64);
+  $('avatar2').innerHTML = veena('careful', 64);
+
+  var EXPR = [
+    ['hello','Hello','Onboarding, greetings, the daily nudge.'],
+    ['scanning','Checking','While the photo or report is being read. Covers AI wait time.'],
+    ['good','Go ahead','Small, beside a Go verdict. A quiet nod, not a party.'],
+    ['careful','Have less','Beside a Have-less verdict, with the safe amount.'],
+    ['skip','Skip today','Protective, never scolding. Shrinks to an avatar in serious mode.'],
+    ['celebrate','Well done','Weekly wins and lab improvements only. Never on alert screens.'],
+    ['listening','Listening','Voice mode, while the user speaks.'],
+    ['resting','Good night','Evening wind-down and quiet hours.']
+  ];
+  var row = $('exprRow'), sheet = $('sheet');
+  function show(k){
+    var e = EXPR.filter(function(x){return x[0]===k;})[0];
+    $('stageVeena').innerHTML = veena(k, 240);
+    $('exprNote').textContent = e[1] + ': ' + e[2];
+    Array.prototype.forEach.call(row.children, function(b){ b.setAttribute('aria-pressed', b.dataset.k===k ? 'true':'false'); });
+  }
+  EXPR.forEach(function(e){
+    var b = document.createElement('button'); b.type='button'; b.dataset.k=e[0]; b.textContent=e[1];
+    b.addEventListener('click', function(){ show(e[0]); }); row.appendChild(b);
+    var f = document.createElement('figure'); f.innerHTML = veena(e[0], 112) + '<figcaption><b>' + e[1] + '</b><span>' + e[0] + '</span></figcaption>'; sheet.appendChild(f);
+  });
+  show('hello');
+
+  // swatches
+  function sw(target, list){
+    $(target).innerHTML = list.map(function(s){ return '<div class="sw"><i style="background:var('+s[0]+')"></i><div><b>'+s[1]+'</b><span>'+s[0].replace('--','')+'</span><span>'+s[2]+'</span></div></div>'; }).join('');
+  }
+  sw('swBrand', [['--peacock-900','Peacock 900','headings on light'],['--peacock-700','Peacock 700','primary · #0F5E63'],['--peacock-500','Peacock 500','scrubs, charts'],['--peacock-200','Peacock 200','borders on soft'],['--peacock-50','Peacock 50','soft fills'],['--marigold-500','Marigold 500','accent · #F2A93B'],['--marigold-100','Marigold 100','warm fills'],['--marigold-700','Marigold 700','accent text']]);
+  sw('swNeutral', [['--canvas','Canvas','app background'],['--surface','Surface','cards'],['--sunken','Sunken','tracks, wells'],['--line','Line','dividers'],['--ink','Ink','primary text'],['--ink-2','Ink 2','secondary text'],['--ink-3','Ink 3','captions only']]);
+
+  // verdicts
+  var SH = {
+    go: '<svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--go)"/><path d="M6 10.5l2.7 2.7L14 7.8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    limit: '<svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L18 16.5H2z" fill="var(--limit)" stroke="var(--limit)" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="7" width="2" height="5" rx="1" fill="#fff"/><circle cx="10" cy="14" r="1.1" fill="#fff"/></svg>',
+    skip: '<svg width="28" height="28" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 1.5h7l5 5v7l-5 5h-7l-5-5v-7z" fill="var(--skip)"/><rect x="5.5" y="9" width="9" height="2.2" rx="1.1" fill="#fff"/></svg>'
+  };
+  $('verdictRow').innerHTML = [
+    ['go','Go ahead','Circle with a check','Fits today\'s limits at this portion. "Enjoy it."'],
+    ['limit','Have less','Triangle with a bar','Fine in a smaller amount. Always states the amount: "Half a katori."'],
+    ['skip','Skip today','Octagon with a dash','Conflicts with a current lab value or medicine. Always offers a swap.']
+  ].map(function(v){ return '<div class="vbox"><span class="vchip v-'+v[0]+'">'+SH[v[0]]+v[1]+'</span><p><b style="color:var(--ink)">'+v[2]+'.</b> '+v[3]+'</p><span class="mono small muted">--'+v[0]+' · --'+v[0]+'-soft</span></div>'; }).join('');
+
+  // type scale
+  var TS = [['display','Anek 600 · 34/40',34,'var(--f-display)',600,'Care that explains itself'],['title-1','Anek 600 · 28/34',28,'var(--f-display)',600,'Potassium is high'],['title-2','Anek 600 · 22/28',22,'var(--f-display)',600,'This week\'s plan'],['body-lg','Noto 400 · 20/30',20,'var(--f-body)',400,'Swap the banana for an apple today.'],['body','Noto 400 · 18/27',18,'var(--f-body)',400,'One glass has about 600 mg potassium, and your last report showed 5.8.'],['label','Noto 600 · 16/22',16,'var(--f-body)',600,'Daily fluid limit'],['caption','Noto 400 · 14/20',14,'var(--f-body)',400,'From your report dated 3 Nov · never for essential information']];
+  function renderTS(m){
+    $('typeScale').innerHTML = TS.map(function(t){ return '<div class="ts"><div><b>'+t[0]+'</b><div class="mono">'+t[1]+'</div></div><div style="font-family:'+t[3]+';font-weight:'+t[4]+';font-size:'+(t[2]*m)+'px;line-height:1.35;min-width:0;overflow-wrap:anywhere">'+t[5]+'</div></div>'; }).join('');
+  }
+  renderTS(1);
+  Array.prototype.forEach.call($('sizeBar').children, function(b){ b.addEventListener('click', function(){ Array.prototype.forEach.call($('sizeBar').children, function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); }); renderTS(parseFloat(b.dataset.s)); }); });
+
+  // spacing table
+  $('spaceTable').innerHTML = '<tr><th>Token</th><th>px</th><th></th></tr>' + [[1,4],[2,8],[3,12],[4,16],[5,20],[6,24],[8,32],[10,40],[14,56]].map(function(s){ return '<tr><td class="mono">space.'+s[0]+'</td><td>'+s[1]+'</td><td style="width:60%"><div class="bar" style="width:'+(s[1]*2)+'px;max-width:100%"></div></td></tr>'; }).join('');
+
+  // lab chips
+  $('labRow').innerHTML = [
+    ['Potassium','5.8','mmol/L','High ↑','var(--skip-soft)','var(--skip)'],
+    ['HbA1c','7.4','%','Improving ↓','var(--limit-soft)','var(--limit)'],
+    ['LDL','96','mg/dL','On target','var(--go-soft)','var(--go)']
+  ].map(function(l){ return '<span class="lab"><span style="display:grid"><small>'+l[0]+' · 3 Nov</small><span><b>'+l[1]+'</b> <small>'+l[2]+'</small></span></span><span class="flag" style="background:'+l[4]+';color:'+l[5]+'">'+l[3]+'</span></span>'; }).join('');
+
+  // tab bars
+  var IC = {
+    today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>',
+    plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg>',
+    scan:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--primary-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>',
+    reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+    family:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3.3-.6 6 1.6 6 5.5"/></svg>'
+  };
+  function tabs(id, on){
+    $(id).innerHTML = [['today','Today'],['plan','Plan'],['scan','Scan'],['reports','Reports'],['family','Family']].map(function(t){
+      if (t[0]==='scan') return '<div class="tab"><span class="fab">'+IC.scan+'</span><span>Scan</span></div>';
+      return '<div class="tab'+(t[0]===on?' on':'')+'">'+IC[t[0]]+'<span>'+t[1]+'</span></div>';
+    }).join('');
+  }
+  tabs('tabbar1','today'); tabs('tabbar2',''); tabs('tabbar3','reports');
+
+  // multilingual scan result
+  var L = {
+    en:{name:'English',dir:'ltr',script:'latin',font:'var(--f-body)',title:'Scan',tag:'Tender coconut water · 1 glass',verdict:'Skip today',food:'Coconut water',why:'One glass (240 ml) has about 600 mg potassium. Your potassium was 5.8 on 3 Nov, and your BP tablet (telmisartan) can raise it further.',swap:'Instead: plain water or buttermilk without salt. Both suit your sugar, BP and kidneys.',src:'Checked against all 5 of your conditions, 3 medicines and your report of 3 Nov',est:'Potassium 520–680 mg · high confidence',chips:['1 glass','Half glass','Tender (malai)'],q:'Portion'},
+    hi:{name:'हिन्दी',dir:'ltr',script:'indic',font:"'Noto Sans Devanagari',var(--f-body)",title:'स्कैन',tag:'नारियल पानी · 1 गिलास',verdict:'आज छोड़ दें',food:'नारियल पानी',why:'एक गिलास (240 ml) में लगभग 600 mg पोटैशियम है। 3 नवंबर को आपका पोटैशियम 5.8 था, और आपकी BP की दवा (टेल्मिसार्टन) इसे और बढ़ा सकती है।',swap:'इसके बदले: सादा पानी या बिना नमक की छाछ। ये आपकी शुगर, BP और किडनी, तीनों के लिए ठीक हैं।',src:'आपकी 5 बीमारियों, 3 दवाओं और 3 नवंबर की रिपोर्ट से जाँचा गया',est:'पोटैशियम 520–680 mg · भरोसा: ज़्यादा',chips:['1 गिलास','आधा गिलास','मलाई वाला'],q:'मात्रा'},
+    ta:{name:'தமிழ்',dir:'ltr',script:'indic',font:"'Noto Sans Tamil',var(--f-body)",title:'ஸ்கேன்',tag:'இளநீர் · 1 கிளாஸ்',verdict:'இன்று தவிர்க்கவும்',food:'இளநீர்',why:'ஒரு கிளாஸில் (240 ml) சுமார் 600 mg பொட்டாசியம் உள்ளது. நவம்பர் 3 அன்று உங்கள் பொட்டாசியம் 5.8; உங்கள் BP மாத்திரை (டெல்மிசார்டன்) அதை மேலும் உயர்த்தலாம்.',swap:'பதிலாக: வெறும் தண்ணீர் அல்லது உப்பில்லாத மோர். இவை உங்கள் சர்க்கரை, BP, சிறுநீரகம் மூன்றுக்கும் ஏற்றவை.',src:'உங்கள் 5 நோய்கள், 3 மருந்துகள் மற்றும் நவம்பர் 3 அறிக்கையுடன் சரிபார்க்கப்பட்டது',est:'பொட்டாசியம் 520–680 mg · நம்பகத்தன்மை அதிகம்',chips:['1 கிளாஸ்','அரை கிளாஸ்','வழுக்கை'],q:'அளவு'},
+    ar:{name:'العربية',dir:'rtl',script:'arabic',font:"'Noto Sans Arabic',var(--f-body)",title:'مسح',tag:'ماء جوز الهند · كوب واحد',verdict:'تجنّبه اليوم',food:'ماء جوز الهند',why:'يحتوي الكوب (240 مل) على نحو 600 ملغ من البوتاسيوم. كان البوتاسيوم لديك 5.8 في 3 نوفمبر، ودواء الضغط (تلميسارتان) قد يرفعه أكثر.',swap:'بديل: ماء عادي أو لبن رائب بلا ملح. يناسبان السكر والضغط والكلى معًا.',src:'تم التحقق وفق حالاتك الخمس وأدويتك الثلاثة وتقريرك بتاريخ 3 نوفمبر',est:'البوتاسيوم 520–680 ملغ · ثقة عالية',chips:['كوب واحد','نصف كوب','مع اللب'],q:'الكمية'}
+  };
+  var lb = $('langBar');
+  function renderScan(k){
+    var t = L[k], s = $('scanScreen'), body = $('scanBody');
+    s.dataset.script = t.script; s.dir = t.dir; body.lang = k; body.style.fontFamily = t.font; $('scanTitle').textContent = t.title;
+    body.innerHTML =
+      '<div class="camera" aria-hidden="true"><div class="glass"></div><div class="nut"></div><div class="frame"></div><span class="tag">'+t.tag+'</span></div>' +
+      '<div class="vcard"><span class="vchip v-skip" style="font-size:15px;min-height:34px">'+SH.skip.replace('width="28" height="28"','width="24" height="24"')+t.verdict+'</span>' +
+      '<h4>'+t.food+'</h4><p class="why">'+t.why+'</p>' +
+      '<div class="swap">'+SH.go.replace('width="28" height="28"','width="20" height="20"')+'<span>'+t.swap+'</span></div>' +
+      '<span class="range"><span class="dot" style="background:var(--go)"></span>'+t.est+'</span>' +
+      '<span class="src">'+t.src+'</span></div>' +
+      '<div style="display:grid;gap:6px"><span class="small muted">'+t.q+'</span><div class="chips">'+t.chips.map(function(c,i){return '<span'+(i===0?' class="on"':'')+'>'+c+'</span>';}).join('')+'</div></div>';
+    Array.prototype.forEach.call(lb.children, function(b){ b.setAttribute('aria-pressed', b.dataset.k===k?'true':'false'); });
+  }
+  Object.keys(L).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.dataset.k=k; b.textContent=L[k].name; b.lang=k; b.addEventListener('click',function(){renderScan(k);}); lb.appendChild(b); });
+  renderScan('en');
+  $('mcChip').innerHTML = SH.limit.replace('width="28" height="28"','width="24" height="24"') + 'Have less';
+
+  // tokens JSON (W3C DTCG 2025.10)
+  function c(v){ return {"$type":"color","$value":v}; }
+  function d(v){ return {"$type":"dimension","$value":{"value":v,"unit":"px"}}; }
+  var tokens = {
+    "primitive": {
+      "color": {
+        "peacock": {"900":c("#0B3B40"),"700":c("#0F5E63"),"500":c("#2F8C8C"),"200":c("#BFE0DC"),"50":c("#EAF5F3")},
+        "marigold": {"700":c("#8F540A"),"500":c("#F2A93B"),"100":c("#FDEFD6")}
+      },
+      "space": {"1":d(4),"2":d(8),"3":d(12),"4":d(16),"5":d(20),"6":d(24),"8":d(32),"10":d(40),"14":d(56)},
+      "radius": {"sm":d(8),"md":d(14),"lg":d(22),"pill":d(999)},
+      "font": {
+        "display": {"$type":"fontFamily","$value":["Anek Latin","Anek Devanagari","Noto Sans","sans-serif"]},
+        "body": {"$type":"fontFamily","$value":["Noto Sans","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Arabic","sans-serif"]}
+      },
+      "duration": {"quick":{"$type":"duration","$value":{"value":120,"unit":"ms"}},"base":{"$type":"duration","$value":{"value":220,"unit":"ms"}},"gentle":{"$type":"duration","$value":{"value":360,"unit":"ms"}}}
+    },
+    "semantic": {
+      "light": {
+        "canvas":c("#F4F8F7"),"surface":c("#FFFFFF"),"sunken":c("#E8EFEE"),"line":c("#D3DEDD"),
+        "ink":c("#132124"),"ink-2":c("#4B5F64"),"ink-3":c("#5C6F73"),
+        "primary":{"$type":"color","$value":"{primitive.color.peacock.700}"},"accent":{"$type":"color","$value":"{primitive.color.marigold.500}"},
+        "verdict": {"go":c("#14563A"),"go-soft":c("#DFF2E6"),"limit":c("#6B3F00"),"limit-soft":c("#FCEBC8"),"skip":c("#8A2616"),"skip-soft":c("#F9E1DA")}
+      },
+      "dark": {
+        "canvas":c("#0D1719"),"surface":c("#142226"),"sunken":c("#0A1214"),"line":c("#2A3D42"),
+        "ink":c("#E6EEED"),"ink-2":c("#A9BBBD"),"ink-3":c("#8399A0"),
+        "primary":c("#5FC3BE"),"accent":c("#F5B95A"),
+        "verdict": {"go":c("#6FD39C"),"go-soft":c("#12301F"),"limit":c("#F2B650"),"limit-soft":c("#33260C"),"skip":c("#F4917B"),"skip-soft":c("#3A1A13")}
+      },
+      "lineHeight": {"latin":{"$type":"number","$value":1.5},"indic":{"$type":"number","$value":1.8},"arabic":{"$type":"number","$value":1.75}},
+      "target": {"min":d(48),"primary":d(56)}
+    },
+    "component": {
+      "button": {"height":{"$type":"dimension","$value":"{semantic.target.primary}"},"radius":{"$type":"dimension","$value":"{primitive.radius.md}"}},
+      "card": {"radius":{"$type":"dimension","$value":"{primitive.radius.lg}"},"padding":{"$type":"dimension","$value":"{primitive.space.4}"}},
+      "text": {"body":{"$type":"typography","$value":{"fontFamily":"{primitive.font.body}","fontSize":{"value":18,"unit":"px"},"fontWeight":400,"lineHeight":1.5,"letterSpacing":{"value":0,"unit":"px"}}}}
+    }
+  };
+  var js = JSON.stringify(tokens, null, 2);
+  $('json').textContent = js;
+  $('copyBtn').addEventListener('click', function(){
+    var msg = $('copyMsg');
+    try {
+      navigator.clipboard.writeText(js).then(function(){ msg.textContent = 'Copied'; }, function(){ sel(); });
+    } catch(e){ sel(); }
+    function sel(){ var r=document.createRange(); r.selectNodeContents($('json')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); msg.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.'; }
+  });
+})();
+</script>
+
+</body></html>

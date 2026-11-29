@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Move and sleep</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lg{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.seg{transition:transform .32s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1)}
+.bar{transform-origin:50% 100%;transition:transform .6s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1),background-color .25s ease}
+.swap{animation:sw .4s ease both}@keyframes sw{from{opacity:0;filter:blur(4px)}}
+@media (prefers-reduced-motion:reduce){.seg,.bar{transition:none}.swap{animation:none}.tap:active{transform:none;opacity:.75}}
+@media (prefers-reduced-transparency:reduce){.lg{background:#F9F9FB;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div style="position:absolute;inset:0;overflow-y:auto;padding:104px 16px 40px;box-sizing:border-box">
+    <h1 style="margin:0 4px;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.2px">Move and sleep</h1>
+    <div role="tablist" aria-label="Show" style="margin-top:12px;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E3E3E8;border-radius:12px;padding:2px">
+      <span aria-hidden="true" class="seg" style="{{ind}}"></span>
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" style="position:relative;height:36px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#111416;cursor:pointer">{{t.label}}</button></sc-for>
+    </div>
+    <div style="margin-top:14px;background:#FFFFFF;border-radius:26px;padding:16px">
+      <div class="swap" data-t="{{tab}}">
+        <div style="font-size:13px;font-weight:600;color:#5E6266">{{kicker}}</div>
+        <div style="font-size:34px;font-weight:700;letter-spacing:-.5px;line-height:40px;font-variant-numeric:tabular-nums">{{big}}<span style="font-size:15px;font-weight:500;color:#5E6266"> {{unit}}</span></div>
+      </div>
+      <div role="img" aria-label="{{chartAria}}" style="margin-top:14px;height:150px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;position:relative">
+        <span aria-hidden="true" style="position:absolute;left:0;right:0;bottom:{{goalB}};border-top:1.5px dashed #B9BCC0"></span>
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="7"><span class="bar" style="display:block;height:150px;border-radius:8px;background:{{b.c}};transform:scaleY({{b.s}})"></span></sc-for>
+      </div>
+      <div aria-hidden="true" style="margin-top:6px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;text-align:center;font-size:12px;color:#5E6266"><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>M</span></div>
+      <p style="margin:10px 0 0;font-size:13px;color:#5E6266">{{goalText}}</p>
+    </div>
+    <h2 style="margin:22px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">{{insH}}</h2>
+    <div class="swap" data-t="{{tab}}" style="background:#FFFFFF;border-radius:26px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+      <img src="/_blob/1075f3aa52849af3ae53f351b0b1af01" alt="" style="width:40px;height:44px;flex:none">
+      <div style="display:flex;flex-direction:column;gap:4px"><b style="font-size:16px">{{insT}}</b><span style="font-size:15px;line-height:21px;color:#3A3F42">{{insB}}</span></div>
+    </div>
+    <h2 style="margin:22px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Sources</h2>
+    <div style="background:#FFFFFF;border-radius:26px;padding:0 16px">
+      <div style="padding:12px 0;border-bottom:.5px solid rgba(60,60,67,.18);display:flex;justify-content:space-between;font-size:16px"><span>Apple Health</span><span style="color:#5E6266">Steps, sleep</span></div>
+      <div style="padding:12px 0;display:flex;justify-content:space-between;font-size:16px"><span>Accu-Chek glucometer</span><span style="color:#5E6266">After-meal sugar</span></div>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:104px;pointer-events:none;background:linear-gradient(#F2F2F7 55%,rgba(242,242,247,0))"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center">
+    <a href="H1-Health.dc.html" class="lg tap" aria-label="Back to Health" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 0, shown: false }; }
+  componentDidMount() { this.t = setTimeout(() => this.setState({ shown: true }), 80); }
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const t = this.state.tab, sh = this.state.shown;
+    const S = [5200, 6100, 3900, 6400, 7200, 5600, 4820], G = 6000, Mx = 8000;
+    const Z = [6.8, 7.1, 5.9, 6.5, 7.4, 7.0, 6.6], GZ = 7, MZ = 9;
+    const vals = t === 0 ? S : Z, goal = t === 0 ? G : GZ, mx = t === 0 ? Mx : MZ;
+    return {
+      tab: String(t),
+      tabs: ['Move', 'Sleep'].map((l, i) => ({ label: l, sel: t === i ? 'true' : 'false', pick: () => this.setState({ tab: i }) })),
+      ind: 'position:absolute;top:2px;left:2px;width:calc((100% - 4px) / 2);height:36px;border-radius:10px;background:#FFFFFF;box-shadow:0 3px 8px rgba(0,0,0,.12);transform:translateX(' + (t * 100) + '%)',
+      kicker: t === 0 ? 'Today so far' : 'Last night', big: t === 0 ? '4,820' : '6 h 36 m', unit: t === 0 ? 'steps' : 'asleep',
+      bars: vals.map((v, i) => ({ s: sh ? String(v / mx) : '0.02', c: v >= goal ? (t === 0 ? '#1F7A4D' : '#5B6BC0') : (i === 6 ? (t === 0 ? '#7FBF9B' : '#A9B2E3') : '#D5D8DC') })),
+      goalB: (goal / mx * 150) + 'px',
+      goalText: t === 0 ? 'Dashed line: Dr Rao’s 6,000-step goal. 3 of 7 days met.' : 'Dashed line: 7 hours. 3 of 7 nights met.',
+      chartAria: t === 0 ? 'Steps this week, between 3,900 and 7,200 a day' : 'Sleep this week, between 5.9 and 7.4 hours a night',
+      insH: t === 0 ? 'What walking does for her' : 'What sleep does for her',
+      insT: t === 0 ? '10 minutes after lunch helps' : 'Late dinners cost her sleep',
+      insB: t === 0 ? 'On days she walked after lunch, her 2-hour sugar was about 28 mg/dL lower. That is from 11 paired readings this month.' : 'On the 3 nights she ate after 9, she slept about 50 minutes less and her fasting sugar was higher.'
+    };
+  }
+}
+</script>
+</body>
+</html>

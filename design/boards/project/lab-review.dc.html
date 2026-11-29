@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check what we read</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 30px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(to bottom,transparent,var(--ground) 22px);z-index:30}.scanwell{position:relative;height:182px;margin:0 16px;border-radius:20px;background:var(--surface2);overflow:hidden}.paper{--hl:var(--pen);position:absolute;left:22px;right:22px;top:14px;height:210px;background:#fff;border-radius:3px;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.10);transform:rotate(-1.2deg);padding:12px 14px 0;color:rgba(0,0,0,.78);font:400 10.5px/14px var(--text)}.scr.dark .paper{--hl:color-mix(in srgb,var(--pen) 52%,black);filter:brightness(.94)}.paper .ph{font-weight:600;font-size:11.5px;color:rgba(0,0,0,.86)}.paper .pm{display:flex;justify-content:space-between;color:rgba(0,0,0,.6);margin-top:1px}.paper .pr{display:grid;grid-template-columns:1fr 64px 44px;align-items:center;height:20px;border-bottom:.75px solid rgba(0,0,0,.22)}.paper .pr.hd{height:18px;font-weight:600;color:rgba(0,0,0,.6);border-top:.75px solid rgba(0,0,0,.4);border-bottom:.75px solid rgba(0,0,0,.4);margin-top:6px}.paper .pv{position:relative;justify-self:start;padding:0 3px;font-family:var(--disp);font-stretch:90%;font-weight:500;font-size:11.5px;font-variant-numeric:tabular-nums;color:rgba(0,0,0,.88)}.paper .pv::before{content:'';position:absolute;inset:-3px -3px;border:1.5px solid var(--hl);border-radius:4px}.paper .pv.low::before{border-style:dashed}.paper .pb{position:absolute;left:-19px;top:-2px;width:16px;height:16px;border-radius:8px;background:var(--hl);color:#fff;font:600 11px/16px var(--disp);text-align:center}.ix{width:24px;height:24px;border-radius:12px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font:600 13px/1 var(--disp);font-stretch:90%;color:var(--ink2);flex:none;align-self:flex-start;margin-top:2px}.r.rv{display:grid;grid-template-columns:24px 1fr auto;column-gap:12px;align-items:center;padding:8px 12px 8px 16px}.rv .ix{align-self:center;margin:0}.rv .ix.low{background:none;border:1.5px dashed var(--ink2)}.rv .vv{display:block;font-size:18px;line-height:22px}.rv .acts{display:flex;align-items:center;gap:2px}.rv .ed1{font-size:15px;padding:0 10px}.flag{grid-column:2/4;display:flex;gap:6px;align-items:flex-start;margin:4px 0 2px;font:400 15px/21px var(--text);color:var(--ink)}.flag .i{margin-top:2px}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="health.dc.html" aria-label="Back to Health"><i class="i i-chev-l s20 b"></i></a>
+    <a class="gcap" href="camera.dc.html"><i class="i i-camera s20"></i>Scan again</a>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <p class="fn c-ink2">Clinic printout, 24 November</p>
+    <h1 class="t1" style="margin-top:2px">Check what we read</h1>
+  </div>
+
+  <figure class="scanwell" style="margin-top:12px" role="img" aria-label="Your scanned page. Five values are marked: fasting blood sugar 138, blood pressure 140 over 86, potassium 5.0, creatinine 1.6 and eGFR 39. The blood pressure is marked as unclear.">
+    <div class="paper" aria-hidden="true">
+      <div class="ph">BP and Sugar Clinic, Navrangpura</div>
+      <div class="pm"><span>Kamla Patel, 62 F</span><span>24/11/2026, 9:40 AM</span></div>
+      <div class="pr hd"><span>Test</span><span>Result</span><span>Unit</span></div>
+      <div class="pr"><span>Fasting blood sugar</span><span class="pv"><span class="pb">1</span>138</span><span>mg/dL</span></div>
+      <div class="pr"><span>Blood pressure</span><span class="pv low"><span class="pb">2</span>140/86</span><span>mmHg</span></div>
+      <div class="pr"><span>Serum potassium</span><span class="pv"><span class="pb">3</span>5.0</span><span>mmol/L</span></div>
+      <div class="pr"><span>Serum creatinine</span><span class="pv"><span class="pb">4</span>1.6</span><span>mg/dL</span></div>
+      <div class="pr"><span>eGFR</span><span class="pv"><span class="pb">5</span>39</span><span>mL/min</span></div>
+    </div>
+  </figure>
+
+  <div class="grp" style="margin-top:10px">
+    <div class="r rv" role="group" aria-label="Fasting glucose, 138 mg/dL, value 1 on the page.">
+      <span class="ix" aria-hidden="true">1</span>
+      <span class="t"><span class="s">Fasting glucose</span><span class="num6 vv">138 mg/dL</span></span>
+      <span class="acts"><button class="btnp ed1">Edit</button><button class="bordered">Confirm</button></span>
+    </div>
+    <div class="r rv" role="group" aria-label="Blood pressure, 140/86 mmHg, value 2 on the page. The scan was blurry here. Check the second number.">
+      <span class="ix low" aria-hidden="true">2</span>
+      <span class="t"><span class="s">Blood pressure</span><span class="num6 vv">140/86 mmHg</span></span>
+      <span class="acts"><button class="btnp ed1">Edit</button><button class="bordered">Confirm</button></span>
+      <span class="flag"><i class="i i-warn s16"></i><span>The scan was blurry here. Check the second number.</span></span>
+    </div>
+    <div class="r rv" role="group" aria-label="Potassium, 5.0 mmol/L, value 3 on the page.">
+      <span class="ix" aria-hidden="true">3</span>
+      <span class="t"><span class="s">Potassium</span><span class="num6 vv">5.0 mmol/L</span></span>
+      <span class="acts"><button class="btnp ed1">Edit</button><button class="bordered">Confirm</button></span>
+    </div>
+    <div class="r rv" role="group" aria-label="Creatinine, 1.6 mg/dL, value 4 on the page.">
+      <span class="ix" aria-hidden="true">4</span>
+      <span class="t"><span class="s">Creatinine</span><span class="num6 vv">1.6 mg/dL</span></span>
+      <span class="acts"><button class="btnp ed1">Edit</button><button class="bordered">Confirm</button></span>
+    </div>
+    <div class="r rv" role="group" aria-label="eGFR, 39 mL/min, value 5 on the page.">
+      <span class="ix" aria-hidden="true">5</span>
+      <span class="t"><span class="s">eGFR</span><span class="num6 vv">39 mL/min</span></span>
+      <span class="acts"><button class="btnp ed1">Edit</button><button class="bordered">Confirm</button></span>
+    </div>
+  </div>
+</div>
+<div class="actionbar">
+  <p class="fn c-ink2" style="text-align:center">Nothing is used until you confirm it.</p>
+  <a class="btn" href="health.dc.html">Confirm 5 values</a>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

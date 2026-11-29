@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicines</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px -10px rgba(11,59,64,.28)}
+.r{animation:r .5s cubic-bezier(.23,1,.32,1) both}@keyframes r{from{opacity:0;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.arc{stroke-dasharray:226;animation:ac 1.3s .3s cubic-bezier(.23,1,.32,1) both}@keyframes ac{from{stroke-dashoffset:226}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .25s ease,color .25s ease}.p:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.r,.arc{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C;display:flex;flex-direction:column;padding:58px 16px 30px;gap:12px">
+  <div style="display:flex;align-items:center;gap:12px">
+    <a href="S31-Settings.dc.html" class="g p" aria-label="Back" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1A1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-.5px">Medicines</h1>
+  </div>
+  <section class="r" aria-label="This week" style="display:flex;align-items:center;gap:16px;background:#FFFFFF;border-radius:24px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,59,64,.06)">
+    <svg width="84" height="84" viewBox="0 0 84 84" role="img" aria-label="{{pct}} of doses taken this week"><circle cx="42" cy="42" r="36" fill="none" stroke="#E3EAE9" stroke-width="9"/><circle class="arc" cx="42" cy="42" r="36" fill="none" stroke="#0F5E63" stroke-width="9" stroke-linecap="round" stroke-dashoffset="{{arcOff}}" transform="rotate(-90 42 42)" style="transition:stroke-dashoffset .6s cubic-bezier(.23,1,.32,1)"/><text x="42" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#0B1A1C" font-family="Inter,sans-serif">{{pct}}</text></svg>
+    <span style="display:flex;flex-direction:column;gap:3px"><b style="font-size:17px">{{taken}} of 28 doses this week</b><span style="font-size:14px;line-height:1.35;color:#4B5F64">One evening metformin missed on Wednesday. Veena now reminds you at dinner.</span></span>
+  </section>
+  <h2 class="r" style="margin:4px 4px 0;font-size:13px;font-weight:600;color:#5C6F73;animation-delay:.05s">TODAY</h2>
+  <div style="background:#FFFFFF;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(11,59,64,.06)">
+    <sc-for list="{{doses}}" as="d" hint-placeholder-count="4">
+      <div class="r" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:{{d.rule}};animation-delay:{{d.delay}}">
+        <span style="width:54px;font-size:13px;font-weight:700;color:#4B5F64;font-variant-numeric:tabular-nums;flex:none">{{d.time}}</span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><b style="font-size:15.5px;font-weight:600">{{d.name}}</b><span style="font-size:13px;color:#4B5F64">{{d.note}}</span></span>
+        <button type="button" class="p" aria-pressed="{{d.pressed}}" onClick="{{d.toggle}}" style="{{d.btn}}">{{d.label}}</button>
+      </div>
+    </sc-for>
+  </div>
+  <section class="r" aria-label="Refill" style="display:flex;align-items:center;gap:12px;background:#FDEFD6;border-radius:22px;padding:12px 14px;animation-delay:.3s">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A4508" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M8 3h8v4H8zM12 11v6M9 14h6"/></svg>
+    <span style="flex:1;font-size:14.5px;line-height:1.35"><b style="font-weight:600">Telmisartan runs out in 5 days.</b> Arjun can reorder from his phone.</span>
+  </section>
+  <section class="r" aria-label="Food to watch" style="background:#FFFFFF;border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(11,59,64,.06);animation-delay:.36s">
+    <b style="font-size:15.5px">Food to watch with these medicines</b>
+    <span style="font-size:14px;line-height:1.4;color:#4B5F64">Telmisartan: high-potassium foods and salt substitutes. Atorvastatin: grapefruit. Metformin: take with food, never on an empty stomach.</span>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: { a: 1, b: 1 } }; }
+  renderVals() {
+    const D = [['a', '8:00 am', 'Telmisartan 40 mg', 'With breakfast'], ['b', '8:30 am', 'Metformin 500 mg', 'After breakfast'], ['c', '8:30 pm', 'Metformin 500 mg', 'After dinner'], ['d', '10:00 pm', 'Atorvastatin 10 mg', 'At bedtime']];
+    const done = this.state.done;
+    const doses = D.map((d, i) => {
+      const t = !!done[d[0]];
+      return { time: d[1], name: d[2], note: d[3], pressed: t ? 'true' : 'false', label: t ? 'Taken' : 'Take', rule: i < D.length - 1 ? '.5px solid #E1E8E7' : '0', delay: (80 + i * 50) + 'ms',
+        btn: 'height:36px;min-width:74px;padding:0 14px;border-radius:18px;border:0;font:inherit;font-size:14px;font-weight:700;cursor:pointer;' + (t ? 'background:#DFF2E6;color:#14563A' : 'background:#0F5E63;color:#FFFFFF'),
+        toggle: () => { const n = Object.assign({}, done); if (n[d[0]]) delete n[d[0]]; else n[d[0]] = 1; this.setState({ done: n }); } };
+    });
+    const taken = 23 + Object.keys(done).length;
+    const p = Math.round(taken / 28 * 100);
+    return { doses, taken, pct: p + '%', arcOff: String(Math.round(226 * (1 - taken / 28))) };
+  }
+}
+</script>
+</body>
+</html>

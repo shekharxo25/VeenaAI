@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recipe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lg{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.num{display:inline-block;animation:nm .32s cubic-bezier(.23,1,.32,1) both}@keyframes nm{from{opacity:0;transform:translateY(6px);filter:blur(2px)}}
+.fade{transition:opacity .2s ease}
+.heart{transition:transform .35s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1)}
+@media (prefers-reduced-motion:reduce){.num{animation:none}.heart{transition:none}.tap:active{transform:none;opacity:.75}}
+@media (prefers-reduced-transparency:reduce){.lg{background:#F9F9FB;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div data-k="hero" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:360px;transform-origin:50% 100%;will-change:transform;background:radial-gradient(120% 90% at 50% 70%,#E9D6B0 0%,#C9A774 60%,#8A6A3E 100%)">
+    <div style="position:absolute;left:70px;top:90px;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFFFFF 0%,#E6E2D8 62%,#B9B2A3 64%,#EFEBE2 66%,#A39C8C 100%);box-shadow:0 30px 50px -20px rgba(60,40,10,.6)">
+      <div style="position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 30% 35%,#D7E3A0 0 5%,transparent 6%),radial-gradient(circle at 62% 30%,#D7E3A0 0 5%,transparent 6%),radial-gradient(circle at 55% 62%,#C2D486 0 6%,transparent 7%),radial-gradient(circle at 38% 66%,#F4C35A 0 4%,transparent 5%),radial-gradient(circle at 50% 45%,#F0B847 0%,#D99A2B 70%,#B57A1C 100%)"></div>
+    </div>
+  </div>
+  <div data-k="sc" onScroll="{{onScroll}}" style="position:absolute;inset:0;overflow-y:auto">
+    <div style="height:316px"></div>
+    <div style="position:relative;background:#F2F2F7;border-radius:30px 30px 0 0;padding:20px 16px 130px;min-height:600px">
+      <h1 style="margin:0 4px;font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.3px">Lauki chana dal</h1>
+      <p style="margin:4px 4px 0;font-size:15px;color:#5E6266">35 min · Pressure cooker · North Indian</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <span style="height:28px;padding:0 10px;border-radius:14px;background:#DFF2E6;color:#14563A;font-size:13px;font-weight:700;display:flex;align-items:center">Go ahead for Amma</span>
+        <span style="height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center">Kidney-friendly</span>
+        <span style="height:28px;padding:0 10px;border-radius:14px;background:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center">Diabetes-friendly</span>
+      </div>
+      <div style="margin-top:16px;background:#FFFFFF;border-radius:26px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between">
+        <span style="display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">Servings</span><span style="font-size:13px;color:#5E6266">Amma has 1; the rest is for the family</span></span>
+        <div style="display:flex;align-items:center;background:#EDEDF0;border-radius:10px;height:34px">
+          <button type="button" onClick="{{dec}}" aria-label="Fewer servings" style="width:46px;height:34px;border:0;background:transparent;font:inherit;font-size:22px;color:#111416;cursor:pointer;opacity:{{decOp}}">&minus;</button>
+          <span aria-live="polite" style="min-width:28px;text-align:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums"><span class="num" data-n="{{serv}}">{{serv}}</span></span>
+          <button type="button" onClick="{{inc}}" aria-label="More servings" style="width:46px;height:34px;border:0;background:transparent;font:inherit;font-size:22px;color:#111416;cursor:pointer;opacity:{{incOp}}">+</button>
+        </div>
+      </div>
+      <h2 style="margin:22px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Ingredients</h2>
+      <div style="background:#FFFFFF;border-radius:26px;padding:0 16px">
+        <sc-for list="{{ings}}" as="g" hint-placeholder-count="7">
+          <div style="display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:{{g.rule}};font-size:16px"><span style="flex:1;display:flex;flex-direction:column"><span>{{g.name}}</span><span style="font-size:13px;color:{{g.nc}}">{{g.note}}</span></span><span class="num" data-n="{{g.key}}" style="color:#5E6266;font-variant-numeric:tabular-nums">{{g.q}}</span></div>
+        </sc-for>
+      </div>
+      <h2 style="margin:22px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Changed for Amma</h2>
+      <div style="background:#E3F1EF;border-radius:22px;padding:12px 14px;display:flex;gap:10px"><img src="/_blob/1075f3aa52849af3ae53f351b0b1af01" alt="" style="width:36px;height:40px;flex:none"><span style="font-size:15px;line-height:21px;color:#0B3B40">Lauki is boiled first and the water thrown away, which removes some potassium. Tomato is halved and salt is 1 tsp for the whole pot. Tamarind replaces the lemon.</span></div>
+      <h2 style="margin:22px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Her portion</h2>
+      <div style="background:#FFFFFF;border-radius:26px;padding:4px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center">
+        <div style="padding:10px 0"><div style="font-size:19px;font-weight:700">24 g</div><div style="font-size:12px;color:#5E6266">Carbs</div></div>
+        <div style="padding:10px 0"><div style="font-size:19px;font-weight:700">11 g</div><div style="font-size:12px;color:#5E6266">Protein</div></div>
+        <div style="padding:10px 0"><div style="font-size:19px;font-weight:700">290</div><div style="font-size:12px;color:#5E6266">K, mg</div></div>
+        <div style="padding:10px 0"><div style="font-size:19px;font-weight:700">380</div><div style="font-size:12px;color:#5E6266">Na, mg</div></div>
+      </div>
+    </div>
+  </div>
+  <div data-k="bar" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:104px;pointer-events:none;opacity:0;background:rgba(242,242,247,.86);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="M1-Meal-plan.dc.html" class="lg tap" aria-label="Back to Meals" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="fade" style="font-size:17px;font-weight:600;opacity:{{titleOp}}">Lauki chana dal</span>
+    <button type="button" class="lg tap" onClick="{{fav}}" aria-pressed="{{favP}}" aria-label="Save to favourites" style="width:44px;height:44px;border-radius:22px;border:0;display:grid;place-items:center;cursor:pointer"><svg class="heart" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="transform:{{heartT}}"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" fill="{{heartF}}" stroke="{{heartS}}" stroke-width="2"/></svg></button>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:30px">
+    <a href="M4-Cooking.dc.html" class="tap" style="height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600;color:#FFFFFF;background:#0F5E63;text-decoration:none;box-shadow:0 10px 30px -10px rgba(15,94,99,.6)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Start cooking</a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { serv: 4, fav: false, t: 0 }; }
+  componentDidMount() {
+    this.hero = document.querySelector('[data-k="hero"]'); this.bar = document.querySelector('[data-k="bar"]');
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  renderVals() {
+    const s = this.state.serv, k = s / 4;
+    const fmt = (v, u) => { const r = Math.round(v * 4) / 4; const w = Math.floor(r), f = r - w; const fr = f === .25 ? '¼' : f === .5 ? '½' : f === .75 ? '¾' : ''; return ((w ? w : '') + fr || '0') + (u ? ' ' + u : ''); };
+    const I = [
+      ['Chana dal', 'Soaked 2 hours', '#5E6266', 0.75, 'cup'],
+      ['Lauki, cubed', 'Boil and drain first', '#0F5E63', 3, 'cups'],
+      ['Onion, chopped', '', '#5E6266', 1, ''],
+      ['Tomato, chopped', 'Halved for Amma', '#0F5E63', 0.5, ''],
+      ['Ginger-garlic paste', '', '#5E6266', 1, 'tsp'],
+      ['Salt', 'For the whole pot', '#0F5E63', 1, 'tsp'],
+      ['Ghee', 'For tadka', '#5E6266', 2, 'tsp']
+    ];
+    const ings = I.map((g, i) => ({ name: g[0], note: g[1], nc: g[2], q: fmt(g[3] * k, g[4]), key: i + '-' + s, rule: i < I.length - 1 ? '.5px solid rgba(60,60,67,.18)' : '0' }));
+    return {
+      serv: String(s), ings,
+      dec: () => this.setState({ serv: Math.max(1, s - 1) }), inc: () => this.setState({ serv: Math.min(8, s + 1) }),
+      decOp: s <= 1 ? '.3' : '1', incOp: s >= 8 ? '.3' : '1',
+      titleOp: this.state.t ? '1' : '0',
+      fav: () => this.setState({ fav: !this.state.fav }), favP: this.state.fav ? 'true' : 'false',
+      heartT: this.state.fav ? 'scale(1.12)' : 'scale(1)', heartF: this.state.fav ? '#D9342B' : 'none', heartS: this.state.fav ? '#D9342B' : '#111416',
+      onScroll: (e) => {
+        const y = e.currentTarget.scrollTop;
+        if (this.hero) this.hero.style.transform = y < 0 ? 'scale(' + (1 - y / 360) + ')' : (this.reduce ? 'none' : 'translateY(' + (-y * 0.45) + 'px)');
+        const op = Math.max(0, Math.min(1, (y - 200) / 80));
+        if (this.bar) this.bar.style.opacity = String(op);
+        const t = op > 0.6 ? 1 : 0; if (t !== this.state.t) this.setState({ t });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

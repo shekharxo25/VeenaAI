@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(11,59,64,.05),0 14px 34px -12px rgba(11,59,64,.32)}
+.r{animation:r .62s cubic-bezier(.23,1,.32,1) both}
+@keyframes r{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.96)}
+.br{animation:br 4.2s ease-in-out infinite}@keyframes br{50%{transform:translateY(-4px)}}
+.fill{transform-origin:left center;animation:fi 1.1s .35s cubic-bezier(.23,1,.32,1) both}@keyframes fi{from{transform:scaleX(0)}}
+.ck{transition:background-color .25s ease,border-color .25s ease,transform .3s cubic-bezier(.34,1.56,.64,1)}
+.done .ck{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.r,.br,.fill{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C">
+  <div style="position:absolute;inset:0;padding:58px 16px 0;display:flex;flex-direction:column;gap:12px">
+    <header class="r" style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px">
+      <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600;letter-spacing:.3px;color:#5C6F73">SUNDAY, 22 NOVEMBER</span><h1 style="margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.6px">Today</h1></div>
+      <a href="S31-Settings.dc.html" class="g p" aria-label="Profile and settings" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center;font-size:17px;font-weight:700;color:#0F5E63;text-decoration:none">S</a>
+    </header>
+    <section class="r" aria-label="Veena's morning note" style="position:relative;min-height:150px;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#0F5E63 0%,#17747A 100%);color:#FFFFFF;padding:16px 120px 16px 18px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;animation-delay:.06s">
+      <div aria-hidden="true" style="position:absolute;right:-30px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1)"></div>
+      <img class="br" src="/_blob/3aece4b8c8de7baeac2678957ad4fdf3" alt="Veena waving" style="position:absolute;right:4px;bottom:-14px;width:120px;height:132px">
+      <b style="font-size:19px;font-weight:700;letter-spacing:-.2px">Good morning, Shanta</b>
+      <span style="font-size:15px;line-height:1.38;color:rgba(255,255,255,.92)">Fasting sugar 132, BP 134/84. You slept under 6 hours, so take it easy today.</span>
+      <a href="S24-Voice.dc.html" class="p" style="margin-top:4px;align-self:flex-start;height:34px;padding:0 13px 0 9px;border-radius:17px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#FFFFFF;text-decoration:none;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen</a>
+    </section>
+    <section class="r" aria-label="Today's balance" style="background:#FFFFFF;border-radius:24px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,59,64,.06);display:flex;flex-direction:column;gap:11px;animation-delay:.12s">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:17px;font-weight:700">Today's balance</h2><span style="font-size:13px;color:#5C6F73">Limits set by your 5 conditions</span></div>
+      <sc-for list="{{meters}}" as="m" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums"><span style="font-weight:600">{{m.name}}</span><span style="color:#4B5F64">{{m.text}}</span></div>
+          <div style="height:9px;border-radius:5px;background:#E8EFEE;overflow:hidden"><div class="fill" style="width:{{m.pct}};height:100%;border-radius:5px;background:{{m.color}};animation-delay:{{m.delay}}"></div></div>
+        </div>
+      </sc-for>
+    </section>
+    <section class="r" aria-label="Three small things" style="background:#FFFFFF;border-radius:24px;padding:12px 6px 6px 16px;box-shadow:0 1px 2px rgba(11,59,64,.06);animation-delay:.18s">
+      <h2 style="margin:0 0 2px;font-size:17px;font-weight:700">Three small things</h2>
+      <sc-for list="{{tasks}}" as="t" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{t.pressed}}" onClick="{{t.toggle}}" class="{{t.cls}}" style="width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px 9px 0;background:transparent;border:0;border-bottom:{{t.rule}};font:inherit;color:#0B1A1C;text-align:left;cursor:pointer">
+          <span class="ck" aria-hidden="true" style="{{t.box}}"><sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if></span>
+          <span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="{{t.titleStyle}}">{{t.title}}</span><span style="font-size:13px;color:#5C6F73">{{t.sub}}</span></span>
+        </button>
+      </sc-for>
+    </section>
+    <section class="r" aria-label="Meals" style="background:#FFFFFF;border-radius:24px;padding:12px 16px;box-shadow:0 1px 2px rgba(11,59,64,.06);display:flex;flex-direction:column;gap:10px;animation-delay:.24s">
+      <h2 style="margin:0;font-size:17px;font-weight:700">Meals</h2>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span aria-hidden="true" style="width:46px;height:46px;border-radius:14px;background:radial-gradient(circle at 35% 40%,#F6F1E4 0 30%,#E9DFC6 31% 46%,transparent 47%),radial-gradient(circle at 68% 62%,#C6492E 0 22%,transparent 23%),#F3E7D3;flex:none"></span>
+        <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:15.5px;font-weight:600">Ragi idli, tomato chutney</b><span style="font-size:13px;color:#5C6F73">Breakfast · 8:10 am</span></span>
+        <span style="height:28px;padding:0 10px 0 5px;border-radius:14px;background:#DFF2E6;color:#14563A;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#14563A"/><path d="M6 10.5l2.7 2.7L14 7.8" stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Go ahead</span>
+      </div>
+    </section>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(180deg,rgba(242,245,244,0),rgba(242,245,244,.85) 70%)"></div>
+  <nav aria-label="Tabs" style="position:absolute;left:14px;right:14px;bottom:28px;display:flex;gap:10px;align-items:center">
+    <div class="g" style="flex:1;height:64px;border-radius:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;box-sizing:border-box">
+      <a href="S12-Today.dc.html" aria-current="page" style="border-radius:28px;background:rgba(15,94,99,.13);color:#0F5E63;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Today</a>
+      <a href="S21-Plan.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 7.5c0-1.4 1-1.8 1-3.2M12.5 7.5c0-1.4 1-1.8 1-3.2"/></svg>Plan</a>
+      <a href="S25-Reports.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M7.5 15l3.5-4 3 3 5-6.5"/></svg>Reports</a>
+      <a href="S29-Family.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c2.8-.4 5.2 1.2 5.9 4.9"/></svg>Family</a>
+    </div>
+    <a href="S13-Scan-food.dc.html" class="p" aria-label="Scan food" style="width:64px;height:64px;border-radius:32px;display:grid;place-items:center;background:rgba(15,94,99,.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:.5px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -10px rgba(15,94,99,.9)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg></a>
+  </nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { done: { med: 1 } }; }
+  renderVals() {
+    const meters = [
+      { name: 'Carbs', text: '62 of 180 g', pct: '34%', color: '#2F8C8C', delay: '.35s' },
+      { name: 'Salt', text: '3.1 of 5 g', pct: '62%', color: '#E8A33D', delay: '.45s' },
+      { name: 'Potassium', text: '1,240 of 2,000 mg', pct: '62%', color: '#E8A33D', delay: '.55s' }
+    ];
+    const T = [['walk', 'Walk 10 minutes after lunch', 'Before your 2:30 call'], ['med', 'Telmisartan with breakfast', 'Taken at 8:12 am'], ['sleep', 'Lights out by 10:30', 'Two nights under 6 hours']];
+    const tasks = T.map((t, i) => {
+      const d = !!this.state.done[t[0]];
+      return {
+        title: t[1], sub: t[2], done: d, pressed: d ? 'true' : 'false', cls: d ? 'done' : '',
+        rule: i < 2 ? '.5px solid #E1E8E7' : '0',
+        titleStyle: 'font-size:15.5px;font-weight:600;' + (d ? 'color:#5C6F73;text-decoration:line-through;text-decoration-color:rgba(92,111,115,.5)' : ''),
+        box: 'width:26px;height:26px;border-radius:13px;flex:none;display:grid;place-items:center;box-sizing:border-box;' + (d ? 'background:#0F5E63;border:2px solid #0F5E63' : 'background:#FFFFFF;border:2px solid #B5C4C2'),
+        toggle: () => { const n = Object.assign({}, this.state.done); if (n[t[0]]) delete n[t[0]]; else n[t[0]] = 1; this.setState({ done: n }); }
+      };
+    });
+    return { meters, tasks };
+  }
+}
+</script>
+</body>
+</html>

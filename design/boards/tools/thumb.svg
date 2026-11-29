@@ -1,0 +1,8 @@
+<svg class="thumb" viewBox="40 236 320 336" role="img" aria-label="Your photo: a steel thali with rajma, rice and salad">
+      <rect x="40" y="236" width="320" height="336" fill="#3b3530"/>
+      <circle cx="200" cy="404" r="150" fill="#8c918e"/><circle cx="200" cy="404" r="134" fill="#a2a7a4"/>
+      <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#d6cfbf"/>
+      <circle cx="126" cy="470" r="14" fill="#b3bc97"/><circle cx="148" cy="486" r="14" fill="#b3bc97"/><circle cx="170" cy="464" r="13" fill="#97433a"/><circle cx="174" cy="492" r="12" fill="#97433a"/>
+      <circle cx="146" cy="350" r="54" fill="#a6aba8"/><circle cx="146" cy="350" r="46" fill="#5a271c"/>
+      <rect x="40" y="236" width="320" height="336" fill="#000" opacity=".12"/>
+    </svg>

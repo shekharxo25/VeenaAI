@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Talk to Veena</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap">
+<style>
+body{margin:0}
+.lgd{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.95)}
+.glow{animation:gl 6s ease-in-out infinite alternate}
+@keyframes gl{0%{transform:scale(1) rotate(0deg)}100%{transform:scale(1.12) rotate(40deg)}}
+.orb{transition:transform .6s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1)}
+.w{display:inline-block;animation:wi .4s cubic-bezier(.23,1,.32,1) both}@keyframes wi{from{opacity:0;filter:blur(6px);transform:translateY(4px)}}
+.card{animation:cd .55s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) both}
+@keyframes cd{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.bars span{display:block;width:5px;border-radius:3px;background:#FFFFFF;animation:br .9s ease-in-out infinite}
+@keyframes br{0%,100%{height:8px}50%{height:28px}}
+@media (prefers-reduced-motion:reduce){.glow,.bars span{animation:none}.bars span{height:14px}.w,.card{animation:fd .2s ease both}.orb{transition:none}.tap:active{transform:none;opacity:.75}}
+@keyframes fd{from{opacity:0}}
+@media (prefers-reduced-transparency:reduce){.lgd{background:#2C2C2E;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#06211F;font-family:-apple-system,'SF Pro Text',Inter,'Noto Sans Devanagari',system-ui,sans-serif;color:#FFFFFF">
+  <div aria-hidden="true" class="glow" style="position:absolute;left:-120px;top:420px;width:630px;height:630px;border-radius:50%;background:radial-gradient(circle at 35% 40%,rgba(245,185,90,.55),transparent 45%),radial-gradient(circle at 65% 55%,rgba(47,160,150,.6),transparent 50%),radial-gradient(circle at 50% 30%,rgba(200,90,120,.35),transparent 45%);filter:blur(30px)"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="V1-Ask-Veena.dc.html" class="lgd tap" aria-label="Close voice" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+    <span class="lgd" style="height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:14px;font-weight:600">हिन्दी · Hindi</span>
+    <a href="V1-Ask-Veena.dc.html" class="lgd tap" aria-label="Switch to typing" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></a>
+  </div>
+  <div style="position:absolute;left:24px;right:24px;top:132px">
+    <span style="font-size:14px;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.3px">{{phase}}</span>
+    <p lang="hi" aria-live="polite" style="margin:10px 0 0;font-size:30px;line-height:42px;font-weight:600;font-family:'Noto Sans Devanagari',-apple-system,sans-serif;min-height:84px"><sc-for list="{{words}}" as="w" hint-placeholder-count="6"><span class="w" style="animation-delay:{{w.d}}">{{w.t}}&nbsp;</span></sc-for></p>
+    <p style="margin:6px 0 0;font-size:16px;color:rgba(255,255,255,.7);opacity:{{enOp}};transition:opacity .3s ease">Can Amma have khichdi tonight?</p>
+  </div>
+  <sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+    <section class="card" aria-label="Veena's answer" style="position:absolute;left:16px;right:16px;top:330px;border-radius:28px;background:#FFFFFF;color:#111416;padding:16px">
+      <div style="display:flex;align-items:center;gap:10px"><span style="height:26px;padding:0 10px;border-radius:13px;font-size:13px;font-weight:700;background:#DFF2E6;color:#14563A;display:flex;align-items:center">Go ahead</span><span style="font-size:13px;color:#5E6266">Moong dal khichdi, 1 katori</span></div>
+      <p lang="hi" style="margin:10px 0 0;font-size:19px;line-height:28px;font-family:'Noto Sans Devanagari',-apple-system,sans-serif">हाँ, मूंग दाल की खिचड़ी ठीक है। एक कटोरी, साथ में दही। नमक कम रखें।</p>
+      <p style="margin:6px 0 0;font-size:15px;line-height:21px;color:#5E6266">Yes, moong dal khichdi is fine. One katori with curd. Keep the salt low.</p>
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <a href="M3-Recipe.dc.html" class="tap" style="height:44px;border-radius:22px;background:#E9E9EE;color:#111416;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none">Recipe</a>
+        <a href="M1-Meal-plan.dc.html" class="tap" style="height:44px;border-radius:22px;background:#0F5E63;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;text-decoration:none">Add to dinner</a>
+      </div>
+    </section>
+  </sc-if>
+  <div style="position:absolute;left:0;right:0;bottom:56px;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <button type="button" class="orb tap" onClick="{{tap}}" aria-label="{{orbAria}}" style="width:120px;height:120px;border-radius:60px;border:0;cursor:pointer;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;box-shadow:0 0 0 {{ring}} rgba(245,185,90,.25),0 20px 50px -10px rgba(0,0,0,.6);transform:{{orbT}};transition:transform .6s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1),box-shadow .4s ease"><img src="{{img}}" alt="" style="width:128px;height:140px;margin-top:10px"></button>
+    <div class="bars" aria-hidden="true" style="height:30px;display:flex;align-items:center;gap:5px;opacity:{{barsOp}};transition:opacity .25s ease"><span></span><span style="animation-delay:.12s"></span><span style="animation-delay:.24s"></span><span style="animation-delay:.36s"></span><span style="animation-delay:.48s"></span></div>
+    <span style="font-size:15px;color:rgba(255,255,255,.75)">{{hint}}</span>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { k: 0, phase: 0 }; }
+  componentDidMount() { this.run(); }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.t); }
+  run() {
+    clearInterval(this.iv); clearTimeout(this.t);
+    this.setState({ k: 0, phase: 0 });
+    this.iv = setInterval(() => {
+      const k = this.state.k + 1;
+      if (k >= 7) { clearInterval(this.iv); this.setState({ k: 6, phase: 1 }); this.t = setTimeout(() => this.setState({ phase: 2 }), 1100); }
+      else this.setState({ k });
+    }, 420);
+  }
+  renderVals() {
+    const W = ['क्या', 'अम्मा', 'आज', 'रात', 'खिचड़ी', 'खा सकती हैं?'];
+    const ph = this.state.phase;
+    return {
+      words: W.slice(0, this.state.k).map(t => ({ t, d: '0s' })),
+      phase: ph === 0 ? 'Listening' : ph === 1 ? 'Checking her limits' : 'Veena',
+      enOp: ph >= 1 ? '1' : '0',
+      answered: ph === 2,
+      img: ph === 0 ? '/_blob/86b042de9793860cb27986881a5408aa' : ph === 1 ? '/_blob/95d3a567f2ecfc15042478799081569e' : '/_blob/1075f3aa52849af3ae53f351b0b1af01',
+      orbT: ph === 0 ? 'scale(1)' : ph === 1 ? 'scale(.9)' : 'scale(.78) translateY(10px)',
+      ring: ph === 0 ? '14px' : '0px',
+      barsOp: ph === 0 ? '1' : '0',
+      hint: ph === 2 ? 'Tap Veena to ask again' : ph === 1 ? 'One moment' : 'Speak in any language',
+      orbAria: ph === 2 ? 'Ask again' : 'Stop listening',
+      tap: () => { if (ph === 0) { clearInterval(this.iv); this.setState({ k: 6, phase: 1 }); this.t = setTimeout(() => this.setState({ phase: 2 }), 900); } else if (ph === 2) this.run(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

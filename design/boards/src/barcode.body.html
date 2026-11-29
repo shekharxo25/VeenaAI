@@ -1,0 +1,63 @@
+<!--{"title":"Packet label","w":390,"h":844,"style":".vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.bc .home{z-index:90}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;background:linear-gradient(to bottom,transparent,var(--surface) 20px);z-index:5}.thumb{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none;display:block}.g2{background:var(--surface2);margin:0 16px}.nv{font-family:var(--disp);font-weight:500;font-stretch:90%;font-variant-numeric:tabular-nums;font-size:17px;color:var(--ink);white-space:nowrap}.ok{width:28px;height:28px;border-radius:14px;background:var(--pen);color:var(--onPen);display:flex;align-items:center;justify-content:center;flex:none;position:relative}.ok::after{content:'';position:absolute;inset:-8px}.est-tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--ruleStrong);font:500 13px/1 var(--text);color:var(--ink2);white-space:nowrap}.unk{width:28px;height:28px;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ruleStrong);border:0;flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink2)}"}-->
+<main class="scr bc {{theme}}" style="background:#000">
+<!--sb:light-->
+<div class="behind" style="background:#2a2521;top:12px" aria-hidden="true"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Packet label">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px">
+    <a class="gbtn" href="log-sheet.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <a class="gcap" href="camera.dc.html"><i class="i i-barcode s20"></i>Scan again</a>
+  </div>
+
+  <div class="hs g12 px16" style="margin-top:10px">
+    <svg class="thumb" viewBox="0 0 56 56" role="img" aria-label="Your photo of the nutrition label">
+      <rect width="56" height="56" fill="#3b3530"/>
+      <g transform="rotate(-4 28 28)">
+        <rect x="9" y="6" width="40" height="46" rx="2" fill="#e9e6df"/>
+        <rect x="13" y="10" width="22" height="3" rx="1" fill="#2b2a28"/>
+        <path d="M13 17.5H45M13 23H45M13 28.5H45M13 34H45M13 39.5H45M13 45H45" stroke="#2b2a28" stroke-width=".8"/>
+        <path d="M13 20h14M13 25.5h10M13 31h16M13 36.5h11M13 42h13" stroke="#55534f" stroke-width="1.6"/>
+        <path d="M38 20h6M39 25.5h5M37 31h7M40 36.5h4M39 42h5" stroke="#55534f" stroke-width="1.6"/>
+      </g>
+      <rect width="56" height="56" fill="#000" opacity=".1"/>
+    </svg>
+    <div>
+      <p class="fn c-ink2">Daily Grain</p>
+      <h1 class="t2" style="margin-top:1px">Masala oats</h1>
+      <p class="sub c-ink2">40 g pack</p>
+      <a class="sub w5" href="search.dc.html">Not right? Change product</a>
+    </div>
+  </div>
+
+  <div class="hs g12" style="margin:16px 16px 0;padding:10px 14px;border-radius:12px;background:var(--surface2)">
+    <i class="i i-doc s20 c-ink2"></i>
+    <p class="sub"><span class="w5">Read from the label.</span> <span class="c-ink2">This barcode isn't in our list yet.</span></p>
+  </div>
+
+  <div class="hs between" style="margin:20px 20px 8px">
+    <h2 class="sh" style="margin:0">Per serving, 1 pack (40 g)</h2>
+    <span class="fn c-ink2">3 of 4 confirmed</span>
+  </div>
+  <div class="grp g2">
+    <div class="r"><span class="t bd">Carbs</span><span class="nv">26 g</span><button class="ok" aria-label="Carbs 26 grams, confirmed" aria-pressed="true"><i class="i i-check s16 b"></i></button></div>
+    <div class="r"><span class="t bd">Sodium</span><span class="nv">480 mg</span><button class="ok" aria-label="Sodium 480 milligrams, confirmed" aria-pressed="true"><i class="i i-check s16 b"></i></button></div>
+    <div class="r"><span class="t bd">Protein</span><span class="nv">4 g</span><button class="ok" aria-label="Protein 4 grams, confirmed" aria-pressed="true"><i class="i i-check s16 b"></i></button></div>
+    <div class="r"><span class="t bd">Potassium</span><span class="est-tag">Estimated</span><span class="nv c-ink2" style="color:var(--ink2)">210 mg</span><button class="unk" aria-label="Potassium 210 milligrams, estimated. Edit"><i class="i i-pencil s16"></i></button></div>
+  </div>
+  <p class="sf" style="margin:8px 20px 0">Potassium isn't on this label. We'll use a typical value of 210&nbsp;mg, marked as estimated.</p>
+
+  <h2 class="sh" style="margin:24px 20px 8px">How much will you have?</h2>
+  <div class="px16">
+    <div class="seg" role="radiogroup" aria-label="How much you'll have">
+      <span role="radio" aria-checked="false">½ pack</span><span class="on" role="radio" aria-checked="true">1 pack</span><span role="radio" aria-checked="false">2 packs</span>
+    </div>
+  </div>
+
+
+  <div class="actionbar">
+    <a class="btn xl" href="verdict-less.dc.html">Check this</a>
+  </div>
+</section>
+<!--home-->
+</main>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Anek+Devanagari:wght@400..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#ECEEEB;--paper:#FFFFFF;--ink:#17191A;--ink2:#555C59;--rule:#DCE0DD;--track:#E3E6E3;
+--blue:#2539A6;--blue-t:#E5E8F6;--go:#17804C;--go-g:#1E9A5C;--go-t:#DDF1E5;--less:#8F5300;--less-g:#E19A0C;--less-t:#FBEDCF;
+--skip:#B3261E;--skip-g:#DC3B2E;--skip-t:#FADFDB;--ask:#2539A6;--ask-t:#E5E8F6;
+--disp:'Anek Latin','Anek Devanagari',system-ui,sans-serif;--text:'Hind','Anek Devanagari',system-ui,sans-serif}
+html,body{margin:0;background:#C9CDCA;overflow-x:clip}
+*{box-sizing:border-box}
+.scr{width:390px;height:844px;overflow:hidden;position:relative;background:var(--steel);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.42;font-weight:400;-webkit-font-smoothing:antialiased}
+.scr.white{background:var(--paper)}
+.wrap{position:absolute;inset:0;padding:56px 16px 0;display:flex;flex-direction:column}
+h1,h2,h3,p{margin:0}
+.t1{font-family:var(--disp);font-stretch:87.5%;font-weight:700;font-size:34px;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+.t2{font-family:var(--disp);font-stretch:87.5%;font-weight:650;font-size:26px;line-height:1.12;letter-spacing:-.008em;text-wrap:balance}
+.t3{font-family:var(--disp);font-stretch:90%;font-weight:650;font-size:20px;line-height:1.2}
+.num{font-family:var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;font-weight:600}
+.hd{font-weight:600}
+.sub{font-size:15px;line-height:1.4;color:var(--ink2)}
+.fn{font-size:13px;line-height:1.38;color:var(--ink2)}
+.s2{color:var(--ink2)}
+.b{color:var(--blue)}
+p{text-wrap:pretty}
+.card{background:var(--paper);border-radius:20px}
+.grp{background:var(--paper);border-radius:16px;overflow:hidden}
+.gh{font-size:15px;font-weight:600;color:var(--ink2);margin:0 4px 6px}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;color:var(--ink);text-decoration:none}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--rule)}
+.row.i+.row::before,.row.i+.row.i::before{left:64px}
+.grow{flex:1;min-width:0}
+.wrap>*{flex-shrink:0}
+.tile{flex:none;width:36px;height:36px;border-radius:10px;background:var(--steel);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--blue);color:#fff;font:600 17px/1 var(--text);text-decoration:none;border:0;padding:0 22px}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--blue-t);color:var(--blue);font:600 17px/1 var(--text);text-decoration:none;border:0;padding:0 22px}
+.btn3{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--blue);font:500 17px/1 var(--text);text-decoration:none;background:none;border:0}
+.sm{height:40px;border-radius:20px;font-size:15px;padding:0 16px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--steel);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.nav{display:flex;align-items:center;justify-content:space-between;height:44px;margin:0 -8px}
+.nav .back{display:flex;align-items:center;gap:2px;min-width:44px;height:44px;color:var(--blue);text-decoration:none;font-size:17px;padding-right:8px}
+.nav .nt{position:absolute;left:96px;right:96px;text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circ{width:44px;height:44px;border-radius:22px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0}
+.seg{display:flex;background:#E0E3E0;border-radius:10px;padding:2px;gap:2px}
+.seg span{flex:1;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:15px;font-weight:500}
+.seg .on{background:var(--paper);box-shadow:0 1px 3px rgba(23,25,26,.14);font-weight:600}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#D5D9D6;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.sw.on{background:var(--go-g)}.sw.on::after{left:22px}
+.bar{height:8px;border-radius:4px;background:var(--track);position:relative;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.dv{font-family:'Anek Devanagari','Hind',sans-serif}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;gap:10px;align-items:center}
+.mat{background:rgba(252,253,252,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px rgba(23,25,26,.14),0 0 0 .5px rgba(23,25,26,.10)}
+@media (prefers-reduced-transparency:reduce){.mat{background:#fff;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<main class="scr">
+
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px"><div><div class="s2" style="font-size:15px">Week of 23 November</div><h1 class="t1">Dinners</h1></div><a href="25-groceries.dc.html" class="circ" aria-label="Grocery list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6l2-8H6.6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></a></div>
+  <div class="seg" style="margin-top:12px"><span>Breakfast</span><span>Lunch</span><span class="on">Dinner</span></div>
+  <div class="grp" style="margin-top:12px"><a class="row" href="22-recipe.dc.html" style="padding-left:8px"><span style="flex:none;width:46px;text-align:center"><span class="fn" style="display:block">Tue</span><span class="num" style="font-size:20px;color:var(--blue)">24</span></span><span class="grow"><span class="hd">Moong dal, 2 phulka, lauki sabzi</span><br><span class="sub">Tonight</span></span><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row" href="22-recipe.dc.html" style="padding-left:8px"><span style="flex:none;width:46px;text-align:center"><span class="fn" style="display:block">Wed</span><span class="num" style="font-size:20px;">25</span></span><span class="grow"><span class="hd">Varan bhaat, ¾ katori rice</span><br><span class="sub">Toor dal, lightly salted</span></span><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row" href="22-recipe.dc.html" style="padding-left:8px"><span style="flex:none;width:46px;text-align:center"><span class="fn" style="display:block">Thu</span><span class="num" style="font-size:20px;">26</span></span><span class="grow"><span class="hd">Jowar bhakri with pithla</span><br><span class="sub">Besan, no extra salt</span></span><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row" href="22-recipe.dc.html" style="padding-left:8px"><span style="flex:none;width:46px;text-align:center"><span class="fn" style="display:block">Fri</span><span class="num" style="font-size:20px;">27</span></span><span class="grow"><span class="hd">Vegetable khichdi with curd</span><br><span class="sub">After the doctor visit</span></span><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row" href="22-recipe.dc.html" style="padding-left:8px"><span style="flex:none;width:46px;text-align:center"><span class="fn" style="display:block">Sat</span><span class="num" style="font-size:20px;">28</span></span><span class="grow"><span class="hd">Paneer bhurji, 2 phulka</span><br><span class="sub">100 g paneer</span></span><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="row" href="22-recipe.dc.html" style="padding-left:8px"><span style="flex:none;width:46px;text-align:center"><span class="fn" style="display:block">Sun</span><span class="num" style="font-size:20px;">29</span></span><span class="grow"><span class="hd">Masoor dal, tondli sabzi, bhakri</span><br><span class="sub">Soak the dal first</span></span><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <p class="fn" style="margin:10px 4px 0">Built from dishes Maa already cooks. Every day stays inside all four budgets.</p>
+  <div style="margin-top:auto;margin-bottom:34px;display:flex;gap:10px"><a class="btn" style="flex:1" href="25-groceries.dc.html">Make grocery list</a><a class="btn2" style="flex:1" href="40-family.dc.html">Send to cook</a></div>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

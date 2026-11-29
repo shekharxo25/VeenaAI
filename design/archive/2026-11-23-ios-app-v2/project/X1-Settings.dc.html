@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lg{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.row:active{background:#E5E5EA;transition:none}
+.sw{transition:background-color .25s ease}.knob{transition:transform .35s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1)}
+.sp{transition:opacity .25s ease}
+@media (prefers-reduced-motion:reduce){.knob{transition:none}.tap:active{transform:none;opacity:.75}}
+@media (prefers-reduced-transparency:reduce){.lg{background:#F9F9FB;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div onScroll="{{onScroll}}" style="position:absolute;inset:0;overflow-y:auto;padding:104px 16px 40px;box-sizing:border-box">
+    <h1 class="sp" style="margin:0 4px;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.2px;opacity:{{bigOp}}">Settings</h1>
+    <a href="O5-Review.dc.html" class="row" style="margin-top:12px;display:flex;align-items:center;gap:14px;background:#FFFFFF;border-radius:26px;padding:14px 16px;text-decoration:none;color:#111416">
+      <span aria-hidden="true" style="width:58px;height:58px;border-radius:29px;background:linear-gradient(145deg,#F5B95A,#C47A12);display:grid;place-items:center;color:#FFFFFF;font-size:24px;font-weight:700">S</span>
+      <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:20px">Sunita Sharma</b><span style="font-size:14px;color:#5E6266">5 conditions · 4 medicines · managed with Arjun</span></span>
+      <svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="#B9BCC0" stroke-width="2" stroke-linecap="round"/></svg>
+    </a>
+    <a href="X2-Plans.dc.html" class="row" style="margin-top:12px;display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:26px;padding:12px 16px;text-decoration:none;color:#111416">
+      <span style="width:30px;height:30px;border-radius:8px;background:#0F5E63;display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="#F5B95A" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span>
+      <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px;font-weight:600">VeenaAI Plus · free trial</span><span style="font-size:13px;color:#5E6266">9 days left</span></span>
+      <span style="font-size:15px;color:#0F5E63;font-weight:600">See plans</span>
+    </a>
+    <sc-for list="{{sections}}" as="s" hint-placeholder-count="3">
+      <div>
+        <h2 style="margin:22px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">{{s.title}}</h2>
+        <div style="background:#FFFFFF;border-radius:26px;overflow:hidden">
+          <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3">
+            <div class="row" style="display:flex;align-items:center;gap:12px;padding:0 0 0 16px;min-height:50px">
+              <span style="width:30px;height:30px;border-radius:8px;background:{{r.c}};display:grid;place-items:center;flex:none;color:#FFFFFF;font-size:14px;font-weight:700" aria-hidden="true">{{r.ab}}</span>
+              <span style="flex:1;display:flex;align-items:center;gap:8px;padding:12px 16px 12px 0;border-bottom:{{r.rule}};min-height:26px">
+                <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:16px">{{r.name}}</span><sc-if value="{{r.hasSub}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:#5E6266">{{r.sub}}</span></sc-if></span>
+                <sc-if value="{{r.isNav}}" hint-placeholder-val="{{true}}"><span style="font-size:15px;color:#5E6266">{{r.val}}</span><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="#B9BCC0" stroke-width="2" stroke-linecap="round"/></svg></sc-if>
+                <sc-if value="{{r.isSw}}" hint-placeholder-val="{{false}}"><button type="button" role="switch" aria-checked="{{r.on}}" aria-label="{{r.name}}" aria-disabled="{{r.locked}}" onClick="{{r.toggle}}" class="sw" style="width:51px;height:31px;border-radius:16px;border:0;padding:0;cursor:pointer;position:relative;flex:none;background:{{r.bg}};opacity:{{r.op}}"><span class="knob" style="position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#FFFFFF;box-shadow:0 2px 4px rgba(0,0,0,.2);transform:{{r.kx}}"></span></button></sc-if>
+              </span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{s.hasFoot}}" hint-placeholder-val="{{false}}"><p style="margin:7px 16px 0;font-size:13px;line-height:18px;color:#5E6266">{{s.foot}}</p></sc-if>
+      </div>
+    </sc-for>
+    <a href="X3-Lock-screen.dc.html" style="margin-top:22px;height:44px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none">Preview lock screen alerts</a>
+    <p style="margin:4px 0 0;text-align:center;font-size:13px;color:#5E6266">VeenaAI 1.0 (iOS 27)</p>
+  </div>
+  <div aria-hidden="true" class="sp" style="position:absolute;left:0;right:0;top:0;height:104px;pointer-events:none;background:linear-gradient(#F2F2F7 50%,rgba(242,242,247,0));opacity:{{edge}}"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:center">
+    <span class="sp" style="font-size:17px;font-weight:600;opacity:{{edge}}">Settings</span>
+    <a href="T1-Today.dc.html" class="lg tap" style="position:absolute;right:0;top:0;height:44px;padding:0 16px;border-radius:22px;display:flex;align-items:center;font-size:17px;font-weight:600;text-decoration:none">Done</a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sw: { nudge: true, face: true, voice: false }, edge: 0 }; }
+  renderVals() {
+    const sw = this.state.sw;
+    const nav = (ab, c, name, val, sub) => ({ ab, c, name, val, sub: sub || '', hasSub: !!sub, isNav: true, isSw: false });
+    const tog = (ab, c, name, key, sub, locked) => { const on = locked ? true : !!sw[key]; return { ab, c, name, sub: sub || '', hasSub: !!sub, isNav: false, isSw: true, on: on ? 'true' : 'false', locked: locked ? 'true' : 'false', bg: on ? '#1F7A4D' : '#E3E3E8', kx: on ? 'translateX(20px)' : 'translateX(0)', op: locked ? '.55' : '1', toggle: () => { if (locked) return; const n = Object.assign({}, sw); n[key] = !sw[key]; this.setState({ sw: n }); } }; };
+    const S = [
+      { title: 'Care', rows: [nav('Dr', '#2F8C8C', 'Doctor', 'Dr Rao'), nav('Rx', '#5B6BC0', 'Medicines', '4'), nav('Hx', '#C0506E', 'Conditions and limits', 'Set by Dr Rao')] },
+      { title: 'Veena', rows: [nav('A', '#C47A12', 'Language', 'Hinglish'), tog('V', '#8E5BB8', 'Speak answers aloud', 'voice'), nav('Aa', '#3E4A50', 'Text size', 'Large')] },
+      { title: 'Notifications', foot: 'Urgent lab alerts can’t be turned off. They break through Focus because a missed one could be dangerous.', rows: [tog('N', '#D9342B', 'Meal and walk nudges', 'nudge', 'Balanced, 3 a day'), tog('!', '#B42318', 'Urgent lab alerts', 'urgent', 'Always on', true)] },
+      { title: 'Privacy', foot: 'Health data is stored in India and encrypted. Veena never sells it or uses it to train other products.', rows: [tog('ID', '#1F7A4D', 'Lock with Face ID', 'face'), nav('↓', '#0F5E63', 'Export her records', 'PDF'), nav('×', '#8A8F93', 'Delete account', '')] }
+    ];
+    S.forEach(s => { s.hasFoot = !!s.foot; s.foot = s.foot || ''; s.rows.forEach((r, i) => { r.rule = i < s.rows.length - 1 ? '.5px solid rgba(60,60,67,.18)' : '0'; if (!r.isSw) { r.on = 'false'; r.locked = 'false'; r.bg = ''; r.kx = ''; r.op = '1'; r.toggle = () => {}; } if (r.isSw) r.val = ''; }); });
+    return {
+      sections: S,
+      edge: String(this.state.edge), bigOp: this.state.edge ? '0' : '1',
+      onScroll: (e) => { const v = e.currentTarget.scrollTop > 36 ? 1 : 0; if (v !== this.state.edge) this.setState({ edge: v }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

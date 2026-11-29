@@ -1,0 +1,11 @@
+# Uploaded images referenced by sys-capture.dc.html as /_blob/<id>
+# id -> storyboard frame (rendered from the board of the same name)
+39e6c578f9723cceb7d8b6227e05a8f3  photos
+3c22873b475ceed75ad33b02817a65fb  barcode-scan
+3d1ce72efaf3872addbb88e2354fa7b4  voice-confirm
+5384cb4f0e5c3ef9f97a747332a0cce4  verdict-less
+7052e9c0d7ca28bf07d4f38137764745  logged
+79ac39ed32d7925d96550975d1702150  log-sheet
+960865f9b4bb83dea3b74e514b96fbc3  voice
+aec185d8397a4dd6111932dae1306f32  today
+fd12ca8945ae2b4c677ccdca4a02db48  camera

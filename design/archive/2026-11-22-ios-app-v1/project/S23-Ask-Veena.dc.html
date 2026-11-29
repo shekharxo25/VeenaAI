@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask Veena</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 30px -12px rgba(11,59,64,.3)}
+.in{animation:in .45s cubic-bezier(.34,1.3,.64,1) both}@keyframes in{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.inr{transform-origin:right bottom}.inl{transform-origin:left bottom}
+.dot{animation:dt 1.2s ease-in-out infinite}@keyframes dt{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.in,.dot{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C">
+  <div aria-live="polite" style="position:absolute;left:0;right:0;top:0;bottom:0;padding:132px 14px 0;display:flex;flex-direction:column;gap:10px">
+    <span style="align-self:center;font-size:12.5px;font-weight:600;color:#5C6F73">Today 12:40 pm</span>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
+      <sc-if value="{{m.me}}" hint-placeholder-val="{{false}}">
+        <div class="in inr" style="align-self:flex-end;max-width:76%;background:#0F5E63;color:#FFFFFF;border-radius:22px 22px 6px 22px;padding:10px 14px;font-size:16px;line-height:1.4">{{m.text}}</div>
+      </sc-if>
+      <sc-if value="{{m.veena}}" hint-placeholder-val="{{true}}">
+        <div class="in inl" style="display:flex;gap:8px;align-items:flex-end;max-width:88%">
+          <span style="width:32px;height:32px;border-radius:16px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/3aece4b8c8de7baeac2678957ad4fdf3" alt="" style="width:38px;height:42px;margin-top:3px"></span>
+          <div style="background:#FFFFFF;border-radius:22px 22px 22px 6px;padding:11px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(11,59,64,.06)">
+            <span style="font-size:16px;line-height:1.42">{{m.text}}</span>
+            <sc-if value="{{m.card}}" hint-placeholder-val="{{false}}">
+              <div style="display:flex;flex-direction:column;gap:6px;background:#F2F5F4;border-radius:14px;padding:9px 11px">
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span>Carbs left today</span><b>42 g → 27 g</b></div>
+                <div style="height:6px;border-radius:3px;background:#DCE5E4;overflow:hidden"><div style="width:64%;height:100%;background:#2F8C8C;border-radius:3px"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span>Potassium left</span><b>310 → 140 mg</b></div>
+                <div style="height:6px;border-radius:3px;background:#DCE5E4;overflow:hidden"><div style="width:86%;height:100%;background:#E8A33D;border-radius:3px"></div></div>
+              </div>
+            </sc-if>
+            <span style="font-size:12.5px;color:#5C6F73;border-top:1px dashed #D3DEDD;padding-top:6px">{{m.src}}</span>
+          </div>
+        </div>
+      </sc-if>
+    </sc-for>
+    <sc-if value="{{typing}}" hint-placeholder-val="{{false}}">
+      <div class="in inl" role="status" aria-label="Veena is typing" style="display:flex;gap:8px;align-items:flex-end">
+        <span style="width:32px;height:32px;border-radius:16px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/b2bb4dccc0f33443eaea170476bd9451" alt="" style="width:38px;height:42px;margin-top:3px"></span>
+        <div style="background:#FFFFFF;border-radius:22px 22px 22px 6px;padding:14px 16px;display:flex;gap:5px">
+          <span class="dot" style="width:8px;height:8px;border-radius:4px;background:#5C6F73"></span><span class="dot" style="width:8px;height:8px;border-radius:4px;background:#5C6F73;animation-delay:.15s"></span><span class="dot" style="width:8px;height:8px;border-radius:4px;background:#5C6F73;animation-delay:.3s"></span>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <header class="g" style="position:absolute;left:10px;right:10px;top:50px;height:64px;border-radius:32px;display:flex;align-items:center;gap:10px;padding:0 10px">
+    <a href="S12-Today.dc.html" class="p" aria-label="Back" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B1A1C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span style="width:40px;height:40px;border-radius:20px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/3aece4b8c8de7baeac2678957ad4fdf3" alt="" style="width:46px;height:50px;margin-top:4px"></span>
+    <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:17px">Veena</b><span style="font-size:12.5px;color:#4B5F64">Knows your 5 conditions and 3 medicines</span></span>
+    <a href="S24-Voice.dc.html" class="p" aria-label="Talk to Veena" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(15,94,99,.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5E63" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></a>
+  </header>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:0 10px 28px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(242,245,244,0),rgba(242,245,244,.95) 40%)">
+    <div style="display:flex;gap:6px;overflow:hidden;padding:12px 4px 0">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+        <button type="button" class="g p" onClick="{{c.send}}" style="height:38px;padding:0 14px;border-radius:19px;font:inherit;font-size:14.5px;font-weight:600;color:#0F5E63;white-space:nowrap;cursor:pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <div class="g" style="height:56px;border-radius:28px;display:flex;align-items:center;gap:8px;padding:0 6px 0 8px">
+      <button type="button" class="p" aria-label="Attach a photo or report" style="width:40px;height:40px;border-radius:20px;border:0;background:#EEF3F2;display:grid;place-items:center;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B1A1C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <label for="ask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Veena</label>
+      <input id="ask" placeholder="Ask about any food or report" style="flex:1;min-width:0;height:40px;border:0;background:transparent;font:inherit;font-size:16px;color:#0B1A1C;outline:none">
+      <a href="S24-Voice.dc.html" class="p" aria-label="Speak instead" style="width:44px;height:44px;border-radius:22px;background:#0F5E63;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></a>
+    </div>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { extra: [], typing: false, used: {} }; }
+  send(label, reply) {
+    if (this.state.typing) return;
+    const used = Object.assign({}, this.state.used); used[label] = 1;
+    this.setState({ extra: this.state.extra.concat([{ me: true, text: label }]), typing: true, used });
+    this._t = setTimeout(() => this.setState({ typing: false, extra: this.state.extra.concat([{ veena: true, text: reply, src: 'Logged to today' }]) }), 1400);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const base = [
+      { me: true, text: 'Can I have mango today? It’s my birthday.' },
+      { veena: true, card: true, text: 'Happy birthday, Shanta! Yes, a small one. Half a medium mango (about 100 g) has 15 g carbs and 170 mg potassium. Have it right after lunch, then take your 10-minute walk.', src: 'From your 3 Nov report and today’s log' }
+    ];
+    const msgs = base.concat(this.state.extra);
+    const C = [['Log half a mango', 'Done. Half a mango is in today’s diary, and I’ve moved tonight’s roti count from 2 to 1 to balance it.'], ['A sugar-free dessert idea?', 'Try ragi phirni with stevia and cardamom. It fits your sugar and kidneys, and the recipe is in your Plan.']];
+    const chips = C.filter(c => !this.state.used[c[0]]).map(c => ({ label: c[0], send: () => this.send(c[0], c[1]) }));
+    return { msgs, chips, typing: this.state.typing };
+  }
+}
+</script>
+</body>
+</html>

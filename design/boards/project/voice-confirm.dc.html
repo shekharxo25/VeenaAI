@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice log: confirm</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.vc .home{z-index:90}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;background:linear-gradient(to bottom,transparent,var(--surface) 20px);z-index:5}.said{font:500 19px/34px var(--disp);color:var(--ink2);margin-top:2px}.said .u{white-space:nowrap;text-decoration:underline 2px var(--pen);text-underline-offset:6px;text-decoration-skip-ink:none}.items{background:var(--surface2);margin:0 16px}.items .it{padding:14px 16px 16px}.items .it+.it{border-top:1px solid var(--rule);margin-left:16px;padding-left:0}.it-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}.it .portion>span{background:var(--surface)}.it .portion>.on{background:var(--penWash)}.addrow{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;margin:16px 16px 0;border-radius:20px;background:var(--surface2);color:var(--pen)!important;font:500 17px/1 var(--text);width:calc(100% - 32px);text-align:left}</style>
+</helmet>
+<main class="scr vc {{theme}}" style="background:#000">
+<div class="sb light" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="behind" style="background:var(--ground);top:12px" aria-hidden="true"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Check my lunch">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px">
+    <a class="gbtn" href="today.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <a class="gcap" href="voice.dc.html"><i class="i i-mic s20"></i>Say again</a>
+  </div>
+
+  <div class="px16" style="margin-top:8px">
+    <h1 class="t2">Check my lunch</h1>
+    <p class="fn c-ink2" style="margin-top:10px">You said. Tap a word to fix it.</p>
+    <p class="said" lang="hi"><span class="u">एक कटोरी राजमा</span> और <span class="u">एक कटोरी चावल</span>, <span class="u">थोड़ा सलाद</span></p>
+  </div>
+
+  <h2 class="sh" style="margin:24px 20px 8px">We heard 3 things</h2>
+  <div class="grp items">
+    <div class="it reveal">
+      <div class="it-h"><span><span class="hl">Rajma</span><span class="sub c-ink2" lang="hi" style="margin-left:8px">राजमा</span></span><span class="fn c-ink2">katori</span></div>
+      <div class="stp" role="group" aria-label="Rajma amount"><button class="sb2b" aria-label="Half a katori less"><i class="i i-minus s24 b"></i></button><span class="sv">1<small>katori</small></span><button class="sb2b" aria-label="Half a katori more"><i class="i i-plus s24 b"></i></button></div>
+    </div>
+    <div class="it reveal d1">
+      <div class="it-h"><span><span class="hl">Rice</span><span class="sub c-ink2" lang="hi" style="margin-left:8px">चावल</span></span><span class="fn c-ink2">katori</span></div>
+      <div class="stp" role="group" aria-label="Rice amount"><button class="sb2b" aria-label="Half a katori less"><i class="i i-minus s24 b"></i></button><span class="sv">1<small>katori</small></span><button class="sb2b" aria-label="Half a katori more"><i class="i i-plus s24 b"></i></button></div>
+    </div>
+    <div class="it reveal d2">
+      <div class="it-h"><span><span class="hl">Salad</span><span class="sub c-ink2" lang="hi" style="margin-left:8px">सलाद</span></span><span class="fn c-ink2">a little</span></div>
+      <div class="portion" role="radiogroup" aria-label="Salad, how much">
+        <span class="on" role="radio" aria-checked="true" style="font-family:var(--text);font-size:16px;padding-top:3px">Small</span><span role="radio" aria-checked="false" style="font-family:var(--text);font-size:16px;padding-top:3px">Medium</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="addrow reveal d3" href="search.dc.html"><i class="i i-plus s20 b"></i>Add something we missed</a>
+  <div class="r tight" style="margin:12px 16px 0;padding:8px 0;border-top:1px solid var(--rule)"><i class="i i-clock s20 c-ink2"></i><span class="t sub">Now, 1:12 PM</span><button class="sub w5 c-pen">I ate this earlier</button></div>
+  <p class="sf">Nothing is logged until you check this meal.</p>
+
+  <div class="actionbar">
+    <a class="btn xl" href="verdict-less.dc.html">Check this meal</a>
+  </div>
+</section>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

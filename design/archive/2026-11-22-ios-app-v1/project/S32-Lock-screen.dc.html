@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lock Screen widgets and alerts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#FDEFD6}
+.gw{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:.5px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 34px -16px rgba(0,0,0,.5)}
+.drop{animation:dp .7s .4s cubic-bezier(.34,1.3,.64,1) both}@keyframes dp{from{opacity:0;transform:translateY(-30px) scale(.94)}}
+.up{animation:up .7s .2s cubic-bezier(.32,.72,0,1) both}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.prog{transform-origin:left;animation:pg 10s linear infinite}@keyframes pg{from{transform:scaleX(.6)}to{transform:scaleX(1)}}
+.drift{animation:df 16s ease-in-out infinite alternate}@keyframes df{to{transform:translate(30px,40px) scale(1.15)}}
+.clock{animation:ck .9s cubic-bezier(.23,1,.32,1) both}@keyframes ck{from{opacity:0;filter:blur(10px);transform:scale(1.04)}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.92)}
+@media (prefers-reduced-motion:reduce){.drop,.up,.prog,.drift,.clock{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:linear-gradient(170deg,#0E5A60 0%,#0B3B40 55%,#1F2A1E 100%);font-family:-apple-system,'SF Pro Display','SF Pro Text',Inter,system-ui,sans-serif;color:#FFFFFF;display:flex;flex-direction:column;align-items:center">
+  <div aria-hidden="true" class="drift" style="position:absolute;left:-60px;top:330px;width:300px;height:300px;border-radius:50%;background:#2F8C8C;filter:blur(60px);opacity:.7"></div>
+  <div aria-hidden="true" class="drift" style="position:absolute;right:-80px;top:120px;width:260px;height:260px;border-radius:50%;background:#C98A2E;filter:blur(70px);opacity:.45;animation-delay:-6s"></div>
+  <span style="position:relative;margin-top:64px;font-size:19px;font-weight:600;color:rgba(255,255,255,.92)">Sunday 22 November</span>
+  <span class="clock" style="position:relative;font-size:96px;line-height:1;font-weight:700;letter-spacing:-3px;font-variant-numeric:tabular-nums;margin-top:2px">1:24</span>
+  <div aria-label="VeenaAI widgets" style="position:relative;margin-top:14px;display:flex;gap:10px">
+    <div class="gw" style="width:76px;height:76px;border-radius:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">
+      <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true" style="position:absolute"><circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="5" stroke-dasharray="146 195" stroke-linecap="round" transform="rotate(135 38 38)"/><circle cx="38" cy="38" r="31" fill="none" stroke="#6FD39C" stroke-width="5" stroke-dasharray="80 195" stroke-linecap="round" transform="rotate(135 38 38)"/></svg>
+      <b style="font-size:22px;letter-spacing:-.5px">118</b><span style="font-size:10.5px;font-weight:600;opacity:.85">mg/dL</span></div>
+    <div class="gw" style="width:168px;height:76px;border-radius:22px;padding:10px 12px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:4px">
+      <span style="font-size:12px;font-weight:600;opacity:.85">Salt left today</span>
+      <b style="font-size:20px">0.8 g</b>
+      <span style="height:5px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden;display:block"><span style="display:block;width:84%;height:100%;background:#F5B95A;border-radius:3px"></span></span>
+    </div>
+  </div>
+  <div style="flex:1"></div>
+  <section class="gw drop" aria-label="Notification from Veena" style="position:relative;width:358px;border-radius:26px;padding:12px 14px;box-sizing:border-box;display:flex;gap:12px;align-items:flex-start">
+    <span style="width:40px;height:40px;border-radius:11px;background:#FFFFFF;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/3aece4b8c8de7baeac2678957ad4fdf3" alt="" style="width:46px;height:50px;margin-top:4px"></span>
+    <span style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="display:flex;justify-content:space-between;font-size:14px"><b>VeenaAI</b><span style="opacity:.75">now</span></span>
+      <span style="font-size:15px;line-height:1.35">Lunch in 20 minutes: millet roti and lauki chana dal. It fits all 5 conditions.</span></span>
+  </section>
+  <section class="gw up" aria-label="Live activity: after-lunch walk" style="position:relative;margin-top:10px;width:358px;border-radius:30px;padding:14px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;border-radius:21px;background:#0F5E63;display:grid;place-items:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l3-3 3 2 3 1M11 9l-1 5"/></svg></span>
+      <span style="flex:1;display:flex;flex-direction:column"><b style="font-size:16px">After-lunch walk</b><span style="font-size:13.5px;opacity:.85">Keeps sugar steadier through your 2:30 call</span></span>
+      <b style="font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.5px">6:12</b>
+    </div>
+    <span style="height:7px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;display:block"><span class="prog" style="display:block;width:100%;height:100%;background:#6FD39C;border-radius:4px"></span></span>
+  </section>
+  <div style="position:relative;width:100%;display:flex;justify-content:space-between;padding:22px 46px 40px;box-sizing:border-box">
+    <button type="button" class="gw p" aria-label="Torch" style="width:52px;height:52px;border-radius:26px;display:grid;place-items:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/></svg></button>
+    <a href="S13-Scan-food.dc.html" class="gw p" aria-label="Scan food with VeenaAI" style="width:52px;height:52px;border-radius:26px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg></a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

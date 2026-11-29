@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verdict: Skip today</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.scr .home{z-index:80}.vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:22px 16px 30px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(to bottom,transparent,var(--surface) 22px);z-index:5}.grp.on2{background:var(--surface2)}</style>
+</helmet>
+<main class="scr {{theme}}" style="background:#000">
+<div class="sb light" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="behind" style="background:var(--ground);top:12px"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Packet check">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px;position:relative">
+    <a class="gbtn" href="today.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <button class="gcap" aria-label="Read aloud"><i class="i i-speaker s20"></i>Read aloud</button>
+  </div>
+
+  <div class="px16 serious-in" style="margin-top:6px">
+    <div class="hs between" style="align-items:flex-end">
+      <div>
+        <p class="hs g4 fn c-ink2"><i class="i i-barcode s16"></i>Scanned packet, 11:40 AM</p>
+        <h1 class="t2" style="margin-top:2px">Lite salt</h1>
+        <p class="sub c-ink2">Salt substitute, made of potassium chloride</p>
+      </div>
+    </div>
+
+    <div class="hs g16" style="margin-top:18px">
+      <svg class="vgh skip serious" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g class="shg"><path class="sh" d="M21.4 1.75h21.2l19.65 19.65v21.2L42.6 62.25H21.4L1.75 42.6V21.4z"/><path class="sy" d="M22.5 22.5l19 19M41.5 22.5l-19 19" stroke-width="6.5"/></g></svg>
+      <div>
+        <p class="lt c-skip">Skip today</p>
+        <p class="hl" style="margin-top:2px">Decided by kidney health and telmisartan</p>
+      </div>
+    </div>
+    <p class="co" style="margin-top:12px">This salt substitute is made of potassium. With kidney disease and telmisartan, it can push potassium too high.</p>
+
+    <div class="well hs g12" style="margin-top:14px;padding:12px 14px;align-items:flex-start">
+      <i class="i i-shield s20" style="margin-top:1px"></i>
+      <p class="sub">This is a safety rule. It applies whatever today’s budgets say.</p>
+    </div>
+
+    <div class="well" style="margin-top:12px;padding:12px 14px 12px">
+      <p class="fn c-ink2">Try instead</p>
+      <p class="hl" style="margin-top:2px">A pinch of regular salt within today’s sodium budget, or lemon and roasted jeera for flavour</p>
+      <p class="hs g8 sub" style="margin-top:8px"><i class="vg vg-go s18"></i><span><span class="vw vw-go">Go ahead</span> for every condition</span></p>
+    </div>
+  </div>
+
+  <h2 class="sh serious-in" style="margin-top:20px">Every condition</h2>
+  <div class="grp on2 serious-in">
+    <a class="r" href="verdict-breakdown.dc.html"><i class="vg vg-skip s24"></i><span class="t"><span class="bd">Kidney health</span><span class="s">Safety rule for potassium salts</span></span><span class="fn vw vw-skip">Skip today</span></a>
+    <a class="r" href="medicines-list.dc.html"><i class="vg vg-skip s24"></i><span class="t"><span class="bd">Your 6 medicines</span><span class="s">Conflict with telmisartan</span></span><span class="fn vw vw-skip">Skip today</span></a>
+  </div>
+
+  <div class="actionbar">
+    <a class="btn xl" href="swaps.dc.html">See safer options</a>
+    <a class="btnp" href="today.dc.html">I already used it</a>
+  </div>
+</section>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

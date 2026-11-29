@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ask Veena</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lg{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.me{transform-origin:100% 100%;animation:me .45s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1) both}
+@keyframes me{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.ans{animation:an .5s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) both}
+@keyframes an{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:4px;background:#8A8F93;animation:dt 1.1s ease-in-out infinite}
+@keyframes dt{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.me,.ans{animation:fd .2s ease both}.dots span{animation:none;opacity:.6}.tap:active{transform:none;opacity:.75}}
+@keyframes fd{from{opacity:0}}
+@media (prefers-reduced-transparency:reduce){.lg{background:#F9F9FB;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div data-k="log" role="log" aria-live="polite" style="position:absolute;inset:0;overflow-y:auto;padding:110px 16px 190px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="align-self:center;font-size:13px;color:#5E6266">Today 14:05 · about Amma</div>
+    <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+      <div>
+        <sc-if value="{{m.mine}}" hint-placeholder-val="{{false}}">
+          <div style="display:flex;justify-content:flex-end"><p class="me" style="margin:0;max-width:78%;padding:10px 14px;border-radius:20px 20px 6px 20px;background:#0F5E63;color:#FFFFFF;font-size:17px;line-height:23px">{{m.text}}</p></div>
+        </sc-if>
+        <sc-if value="{{m.theirs}}" hint-placeholder-val="{{true}}">
+          <div class="ans" style="display:flex;gap:10px;align-items:flex-start">
+            <span style="width:34px;height:34px;border-radius:17px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/9e39437eddb807ee0963cfe13eb9b5a1" alt="" style="width:38px;height:42px;margin-top:3px"></span>
+            <div style="flex:1;background:#FFFFFF;border-radius:6px 22px 22px 22px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+              <span style="align-self:flex-start;height:24px;padding:0 9px;border-radius:12px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;background:{{m.bg}};color:{{m.fg}}">{{m.tag}}</span>
+              <p style="margin:0;font-size:17px;line-height:23px">{{m.text}}</p>
+              <span style="font-size:13px;color:#5E6266">{{m.src}}</span>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <sc-if value="{{typing}}" hint-placeholder-val="{{false}}">
+      <div class="ans" style="display:flex;gap:10px;align-items:center"><span style="width:34px;height:34px;border-radius:17px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/95d3a567f2ecfc15042478799081569e" alt="" style="width:38px;height:42px;margin-top:3px"></span><span class="dots" aria-label="Veena is checking" style="background:#FFFFFF;border-radius:18px;padding:12px 14px;display:flex;gap:5px"><span></span><span style="animation-delay:.15s"></span><span style="animation-delay:.3s"></span></span></div>
+    </sc-if>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:110px;pointer-events:none;background:linear-gradient(#F2F2F7 55%,rgba(242,242,247,0))"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="T1-Today.dc.html" class="lg tap" aria-label="Back to Today" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span style="display:flex;flex-direction:column;align-items:center"><b style="font-size:17px">Veena</b><span style="font-size:12px;color:#5E6266">Knows Amma's report from 3 Nov</span></span>
+    <button type="button" class="lg tap" aria-label="Language, Hinglish" style="height:44px;padding:0 14px;border-radius:22px;border:0;font:inherit;font-size:15px;font-weight:600;color:#111416;cursor:pointer">EN · हि</button>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:200px;pointer-events:none;background:linear-gradient(rgba(242,242,247,0),#F2F2F7 45%)"></div>
+  <div class="chips" style="position:absolute;left:0;right:0;bottom:96px;display:flex;gap:8px;overflow-x:auto;padding:0 16px">
+    <sc-for list="{{sugs}}" as="s" hint-placeholder-count="3">
+      <button type="button" class="lg tap" onClick="{{s.ask}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:0;font:inherit;font-size:15px;font-weight:500;color:#111416;cursor:pointer;opacity:{{s.op}}">{{s.q}}</button>
+    </sc-for>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;bottom:30px;display:flex;gap:8px;align-items:center">
+    <label class="lg" style="flex:1;height:52px;border-radius:26px;display:flex;align-items:center;padding:0 6px 0 18px;box-sizing:border-box">
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Message Veena</span>
+      <input type="text" placeholder="Ask about any food or medicine" style="flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:#111416;outline:none">
+      <a href="S1-Camera.dc.html" aria-label="Add a photo" style="width:40px;height:40px;border-radius:20px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></a>
+    </label>
+    <a href="V2-Voice.dc.html" class="tap" aria-label="Talk to Veena" style="width:52px;height:52px;border-radius:26px;background:#0F5E63;display:grid;place-items:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></a>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { order: [0], typing: false }; }
+  componentWillUnmount() { clearTimeout(this.t); }
+  scroll() { setTimeout(() => { const el = document.querySelector('[data-k="log"]'); if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); }, 30); }
+  renderVals() {
+    const Y = ['#DFF2E6', '#14563A'], C = ['#FCEBC8', '#6B3F00'], R = ['#F9E1DA', '#8A2616'];
+    const QA = [
+      ['Can Amma have mango today?', 'Have less', C, 'Four thin slices after lunch, not on an empty stomach. Mango adds sugar and some potassium, and she has room for a small portion today.', 'Her potassium budget: 640 mg left · ADA 2026'],
+      ['Is grapefruit OK with her BP tablet?', 'Fine', Y, 'Grapefruit does not clash with telmisartan. It does with some other BP medicines, so ask me again if Dr Rao changes it.', 'Checked against her 3 medicines'],
+      ['What can she eat at Saturday’s wedding?', 'Plan', Y, 'Start with dal and a salad, then one roti and paneer. Skip the fried starters and gulab jamun. I’ll rank the buffet when you photograph it.', 'Based on her limits for Saturday'],
+      ['Should she still walk if her knee hurts?', 'Ask Dr Rao', R, 'A sore knee is worth checking. Until then, a gentle 10 minutes sitting and standing from a chair still helps her sugar after meals.', 'Veena does not diagnose pain']
+    ];
+    const order = this.state.order || [0];
+    const msgs = [];
+    order.forEach((qi, k) => {
+      const q = QA[qi]; msgs.push({ mine: true, theirs: false, text: q[0] });
+      if (k < order.length - 1 || !this.state.typing) msgs.push({ mine: false, theirs: true, tag: q[1], bg: q[2][0], fg: q[2][1], text: q[3], src: q[4] });
+    });
+    return {
+      msgs, typing: this.state.typing,
+      sugs: [1, 2, 3].map(idx => ({ q: QA[idx][0], op: order.indexOf(idx) >= 0 ? '.4' : '1', ask: () => {
+        if (this.state.typing || order.indexOf(idx) >= 0) return;
+        this.setState({ order: order.concat(idx), typing: true }); this.scroll();
+        clearTimeout(this.t); this.t = setTimeout(() => { this.setState({ typing: false }); this.scroll(); }, 1300);
+      } }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!--{"title":"First check","w":390,"h":844,"style":".onav{position:absolute;top:54px;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:20}.oprog{position:absolute;top:108px;left:16px;right:16px;height:3px;border-radius:2px;background:var(--rule);z-index:20}.oprog>i{display:block;height:100%;border-radius:2px;background:var(--ink2)}.obody{position:absolute;left:0;right:0;top:124px;bottom:0;overflow:hidden}.obar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(to bottom,transparent,var(--ground) 20px);z-index:30}.obar.two{padding-bottom:24px}"}-->
+<main class="scr {{theme}}">
+<!--sb-->
+<div class="onav">
+  <a class="gbtn" href="conditions.dc.html" aria-label="Back"><i class="i i-chev-l s20 b"></i></a>
+  <button class="gcap" aria-label="Read aloud"><i class="i i-speaker s20"></i>Read aloud</button>
+</div>
+<div class="oprog" role="progressbar" aria-label="Setting up, step 3 of 11" aria-valuemin="0" aria-valuemax="11" aria-valuenow="3"><i style="width:27.3%"></i></div>
+
+<div class="obody">
+  <h1 class="t1 px16">Try it on something you eat often.</h1>
+  <p class="co c-ink2 px16" style="margin-top:8px">VeenaAI checks it against your diabetes, kidney disease and blood pressure at once.</p>
+
+  <div class="hs g8 wrap px16" style="margin-top:16px" role="radiogroup" aria-label="Your usual dishes">
+    <a class="chip on" href="first-check.dc.html" role="radio" aria-checked="true"><i class="i i-check s16 b"></i>Rajma chawal</a>
+    <a class="chip out" href="first-check.dc.html" role="radio" aria-checked="false">Idli sambar</a>
+    <a class="chip out" href="first-check.dc.html" role="radio" aria-checked="false">Poha</a>
+    <a class="chip out" href="first-check.dc.html" role="radio" aria-checked="false">Dal roti</a>
+    <a class="chip out" href="first-check.dc.html" role="radio" aria-checked="false">Khichdi</a>
+    <a class="chip out" href="search.dc.html" aria-label="Search for a dish"><i class="i i-search s16"></i>Search</a>
+  </div>
+
+  <section class="card" style="margin-top:16px;padding:16px 16px 14px" aria-label="Have less. Decided by kidney health. Rajma is high in potassium, which VeenaAI keeps low for kidney health.">
+    <p class="fn c-ink2">Rajma chawal, 1 katori rajma and 1 katori rice</p>
+    <div class="hs g16 reveal" style="margin-top:12px">
+      <!--gen:glyph {"kind":"less","size":48}-->
+      <div>
+        <p class="t1 c-less">Have less</p>
+        <p class="hl">Decided by kidney health</p>
+      </div>
+    </div>
+    <p class="co reveal d1" style="margin-top:10px">Rajma is high in potassium, which VeenaAI keeps low for kidney health.</p>
+    <div class="well reveal d2" style="margin-top:12px;padding:10px 12px">
+      <p class="fn c-ink2">Try instead</p>
+      <p class="hl" style="margin-top:1px">½ katori rajma, soaked and boiled twice</p>
+      <p class="hs g8 sub" style="margin-top:6px"><i class="vg vg-go s18"></i><span><span class="vw vw-go">Go ahead</span> for every condition</span></p>
+    </div>
+  </section>
+
+  <div class="banner mx16" style="margin-top:12px">
+    <i class="i i-info s20 c-ink2" style="margin-top:1px"></i>
+    <span>Using standard limits for now. Add your medicines and reports to make this yours.</span>
+  </div>
+</div>
+
+<div class="obar two">
+  <a class="btn xl" href="medicines.dc.html">Make it mine</a>
+  <a class="btnp" href="first-check.dc.html" style="align-self:center">Try another dish</a>
+</div>
+<!--home-->
+</main>

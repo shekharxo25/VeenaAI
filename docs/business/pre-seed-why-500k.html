@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeenaAI pre-seed: why $500K</title>
+<meta name="description" content="Interactive investor dashboard for VeenaAI, the food tracker for people living with chronic illness. Pre-seed raise of $500,000.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VeenaAI pitch dashboard. Design language "Steel plate": steel ground, paper panels, one ballpoint-blue action colour, Anek for numbers and titles, Hind for text. */
+:root{
+  --steel:#ECEEEB; --steel2:#E2E5E2; --paper:#FFFFFF; --ink:#17191A; --ink2:#555C59; --rule:#DCE0DD; --track:#E3E6E3;
+  --blue:#2539A6; --blue2:#5A6FD6; --blue-t:#E5E8F6; --deep:#18246F;
+  --go:#17804C; --go-g:#1E9A5C; --go-t:#DDF1E5; --less:#8F5300; --less-g:#E19A0C; --less-t:#FBEDCF; --skip:#B3261E; --skip-g:#DC3B2E; --skip-t:#FADFDB;
+  --s-plus:#2539A6; --s-care:#7F90E0; --s-b2b:#17804C; --s-glob:#C98A12; --s-us:#8A5A34; --s-api:#8A9490;
+  --disp:'Anek Latin',system-ui,sans-serif; --text:'Hind',system-ui,sans-serif;
+  --r1:10px; --r2:16px; --r3:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--steel);color:var(--ink);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}
+p{text-wrap:pretty}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.num{font-family:var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;font-weight:500}
+td b,td strong,.mlist b{font-weight:500}
+.s2{color:var(--ink2)}
+.fn{font-size:14px;line-height:1.45;color:var(--ink2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* layout */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 16px 24px 24px;border-right:1px solid var(--rule);background:var(--steel)}
+.brand{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:26px;letter-spacing:-.01em}
+.brand-sub{font-size:14px;color:var(--ink2);margin-top:4px}
+.rail nav{margin-top:20px;display:flex;flex-direction:column;gap:4px}
+.rail nav a{display:flex;gap:8px;align-items:baseline;padding:8px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.25}
+.rail nav a .n{font-family:var(--disp);font-variant-numeric:tabular-nums;color:var(--ink2);width:18px;flex:none;font-size:14px}
+.rail nav a:hover{background:var(--steel2)}
+.rail nav a[aria-current="true"]{background:var(--paper);color:var(--blue);font-weight:500;box-shadow:inset 0 0 0 1px var(--rule)}
+.rail .tools{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.main{min-width:0}
+.sec{padding:56px 48px;border-bottom:1px solid var(--rule);scroll-margin-top:0}
+.wrap{max-width:1120px;margin:0 auto}
+.h2{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:44px;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;max-width:20ch}
+.lede{font-size:19px;line-height:1.5;color:var(--ink2);margin-top:12px;max-width:62ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-side{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.panel{background:var(--paper);border-radius:var(--r3);padding:24px}
+.panel.flat{background:transparent;padding:0}
+.ph{font-family:var(--disp);font-stretch:90%;font-weight:600;font-size:21px;line-height:1.2}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+.stat .v{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:15px;color:var(--ink2);margin-top:8px;line-height:1.4}
+
+
+/* figure strip: a row of figures in one surface, split by hairlines, instead of a row of identical cards */
+.figs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--paper);border-radius:var(--r3)}
+.figs>.stat{padding:24px;border-left:1px solid var(--rule)}
+.figs>.stat:first-child{border-left:0}
+.band .figs{background:rgba(255,255,255,.07)}
+.band .figs>.stat{border-left-color:rgba(255,255,255,.16)}
+/* ruled rows and ruled columns inside one panel */
+.rows .row2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:8px 32px;padding:16px 0;border-top:1px solid var(--rule)}
+.rows .row2:first-child{border-top:0;padding-top:0}
+.rows .row2:last-child{padding-bottom:0}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 0}
+.cols>.col{padding:0 24px;border-left:1px solid var(--rule)}
+.cols>.col:first-child{border-left:0}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:500;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .16s ease}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.btn.tint{background:var(--blue-t);color:var(--blue)}
+.seg{display:inline-flex;background:var(--steel2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:8px;background:transparent;font-size:15px;font-weight:500;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--paper);font-weight:500;box-shadow:inset 0 0 0 1px var(--rule);color:var(--blue)}
+.panel .seg{background:var(--steel)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.field label{font-size:15px}
+.field output{font-family:var(--disp);font-variant-numeric:tabular-nums;font-weight:600;font-size:18px}
+.field input[type=range]{grid-column:1/-1;width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--blue),var(--blue)) 0/var(--p,50%) 100% no-repeat,var(--track)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-9px;box-shadow:0 1px 4px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--track)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.check{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:16px}
+.check input{width:22px;height:22px;accent-color:var(--blue)}
+
+/* verdict pills */
+.v-pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 6px;border-radius:16px;font-size:15px;font-weight:600;white-space:nowrap}
+.v-go{background:var(--go-t);color:var(--go)}.v-less{background:var(--less-t);color:var(--less)}.v-skip{background:var(--skip-t);color:var(--skip)}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:500;text-align:left;color:var(--ink2);font-size:14px;padding:8px 12px;border-bottom:1px solid var(--rule)}
+td{padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:600}
+.scroll-x{overflow-x:auto}
+
+/* tooltip */
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;max-width:280px;opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease}
+.tip.on{opacity:1;transform:none}
+.tip b{font-family:var(--disp);font-weight:600}
+
+/* hero */
+.hero{padding-top:64px;padding-bottom:64px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.h1{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:68px;line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.quote{margin-top:24px;padding-left:16px;border-left:3px solid var(--blue);font-size:19px;line-height:1.5;max-width:52ch}
+.ask-row{display:flex;gap:16px 28px;flex-wrap:wrap;margin-top:28px}
+.ask-row .stat .l{font-size:14px}
+.ask-row .stat .v{font-size:40px}
+
+/* the ask band */
+.band{background:var(--deep);color:#fff}
+.band .lede,.band .s2,.band .fn,.band .stat .l{color:rgba(255,255,255,.78)}
+.band .panel{background:rgba(255,255,255,.07);color:#fff}
+.band .btn{background:#fff;color:var(--deep)}
+.band .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+
+/* plate */
+.plate-wrap{display:flex;justify-content:center}
+.katori{cursor:pointer}
+.katori:focus-visible{outline:none}
+.katori:focus-visible circle.k-rim{stroke:var(--blue);stroke-width:3}
+
+/* charts */
+.chart{width:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.axis text{font:13px var(--text);fill:var(--ink2)}
+.axis line{stroke:var(--rule)}
+
+/* demo */
+.foods{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--paper);font-size:16px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--rule)}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff;box-shadow:none}
+.charts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dchart{background:var(--paper);border-radius:var(--r2);padding:16px;display:flex;flex-direction:column;gap:8px;min-height:160px}
+.dchart.off{opacity:.45}
+.dchart .v-pill{align-self:flex-start}
+.dchart h4{font-family:var(--disp);font-stretch:90%;font-weight:600;font-size:18px}
+.answer{background:var(--paper);border-radius:var(--r3);padding:20px 24px;display:flex;gap:16px;align-items:center}
+
+
+/* recipe kitchen: a printed recipe with the kitchen's edits in ballpoint blue */
+.kit-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.kit-conds{display:flex;gap:0 20px;flex-wrap:wrap}
+.kit{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.kit-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.kit-title{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:32px;line-height:1.05;margin-top:4px}
+.kit-lines{list-style:none;margin:0;padding:0}
+.kit-lines li{display:flex;flex-direction:column;padding:12px 0;border-bottom:1px solid var(--rule);font-size:17px;line-height:1.4}
+.kit-lines li:last-child{border-bottom:0;padding-bottom:0}
+.kit-lines .was{color:var(--ink2);text-decoration-color:var(--blue);text-decoration-thickness:2px;font-size:15px}
+.kit-lines .now{color:var(--blue);font-weight:500}
+.kit-lines .by{font-size:13px;color:var(--ink2);margin-top:4px}
+.kit-answer{display:flex;gap:16px;align-items:center}
+.kit-verdict{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:32px;line-height:1.05}
+.kit-was{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
+.kit-meters{display:flex;flex-direction:column;gap:16px;padding-top:16px;border-top:1px solid var(--rule)}
+.kit-meter-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;font-size:16px}
+.kit-meter-top .num{font-size:20px;text-align:right}
+.kit-meter-top .fn{grid-column:1/-1}
+.kit-bar-track{position:relative;height:12px;border-radius:6px;background:var(--track);margin-top:8px}
+.kit-bar-track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.kit-bar-track .was-bar{opacity:.28}
+.kit-bar-track .lim{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.45}
+
+/* steps */
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step-card{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center}
+
+/* raise compare */
+.opt{background:var(--paper);border-radius:var(--r3);padding:20px;border:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .16s ease}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--blue)}
+.opt .v{font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:38px;line-height:1}
+.mlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.mlist li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.mlist li:last-child{border-bottom:0}
+.mlist li>svg,.mlist li>span:first-child{flex:none}
+.xscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tick{flex:none;width:8px;height:8px;border-radius:50%;background:var(--go-g);margin:8px 8px 0}
+.mlist .when{margin-left:auto;font-size:14px;color:var(--ink2);white-space:nowrap;padding-left:8px}
+
+/* risk grid */
+.rgrid{display:grid;grid-template-columns:112px repeat(3,minmax(0,1fr));gap:8px}
+.rcell{background:var(--paper);border-radius:16px;min-height:96px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.rlab{font-size:14px;color:var(--ink2);display:flex;align-items:center}
+.rdot{min-height:36px;padding:0 12px;border-radius:8px;border:0;font-size:14px;line-height:1.2;cursor:pointer;text-align:left}
+.rdot[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:0}
+.tl-item{padding:12px 12px 0 0;border-top:3px solid var(--rule);position:relative}
+.tl-item.money{border-top-color:var(--blue)}
+.tl-item .when{font-family:var(--disp);font-weight:500;font-size:16px}
+.tl-item p{font-size:14px;color:var(--ink2);margin-top:4px;line-height:1.4}
+
+/* present mode */
+body.present .rail{display:none}
+body.present .app{grid-template-columns:1fr}
+body.present .sec{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.present-hint{position:fixed;right:16px;bottom:16px;z-index:40;display:none;background:var(--ink);color:#fff;border-radius:16px;padding:8px 8px 8px 16px;font-size:14px;align-items:center;gap:10px}
+body.present .present-hint{display:flex}
+.present-hint button{min-height:36px;border:0;border-radius:8px;padding:0 12px;background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .rail{position:sticky;top:0;height:auto;z-index:30;padding:8px 16px;border-right:0;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:12px;overflow-x:auto}
+  .rail .brand-sub{display:none}
+  .rail nav{flex-direction:row;margin:0;gap:4px}
+  .rail nav a{white-space:nowrap}
+  .rail nav a .n{display:none}
+  .rail .tools{display:none}
+  .sec{padding:40px 20px}
+  .hero-grid,.g-side,.g2,.g3,.step-card,.kit{grid-template-columns:minmax(0,1fr)}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .h1{font-size:46px}.h2{font-size:34px}
+  .charts3{grid-template-columns:minmax(0,1fr)}
+  .figs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs>.stat:nth-child(odd){border-left:0}
+  .figs>.stat:nth-child(n+3){border-top:1px solid var(--rule)}
+  .band .figs>.stat:nth-child(n+3){border-top-color:rgba(255,255,255,.16)}
+  .figs>.stat:last-child:nth-child(odd){grid-column:1/-1}
+  .rows .row2{grid-template-columns:minmax(0,1fr)}
+  .cols{grid-template-columns:minmax(0,1fr);padding:8px 0}
+  .cols>.col{border-left:0;border-top:1px solid var(--rule);padding:16px 24px}
+  .cols>.col:first-child{border-top:0}
+  .rgrid{grid-template-columns:80px repeat(3,minmax(0,1fr))}
+  .tl{grid-template-columns:minmax(0,1fr)}
+  .tl-item{border-top:0;border-left:3px solid var(--rule);padding:0 0 14px 14px}
+  .tl-item.money{border-left-color:var(--blue)}
+}
+@media (max-width:520px){.figs{grid-template-columns:minmax(0,1fr)} .figs>.stat{border-left:0!important;border-top:1px solid var(--rule)} .figs>.stat:first-child{border-top:0} .band .figs>.stat{border-top-color:rgba(255,255,255,.16)} .kit-head{flex-direction:column;align-items:flex-start} .kit-head .fn{text-align:left!important} .xscroll svg{min-width:660px} .g4{grid-template-columns:minmax(0,1fr)} .rgrid{grid-template-columns:minmax(0,1fr)} .rlab{display:none} .rcell:empty{display:none} .rcell{min-height:0} .rcell::before{content:attr(data-k);width:100%;font-size:13px;color:var(--ink2);padding:2px 4px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff}
+  .rail,.present-hint,.no-print,.tip{display:none!important}
+  .app{display:block}
+  .sec{break-after:page;padding:0 0 8mm;border:0}
+  .panel,.figs{border:1px solid var(--rule)}
+  .band .figs{background:#fff}
+  .band{background:#fff;color:var(--ink)} .band .lede,.band .s2,.band .fn{color:var(--ink2)} .band .panel{background:#fff;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail" aria-label="Deck sections">
+  <div>
+    <div class="brand">VeenaAI</div>
+    <div class="brand-sub">Pre-seed, $500K</div>
+  </div>
+  <nav id="nav"></nav>
+  <div class="tools">
+    <button class="btn" id="presentBtn" type="button">Present</button>
+    <button class="btn ghost" id="printBtn" type="button">Print or save as PDF</button>
+    <button class="btn ghost" id="dlBtn" type="button">Download this file</button>
+    <p class="fn" id="dlNote" hidden>Download and print are blocked in this viewer. Open the HTML file sent with this deck in any browser: it works offline, and printing gives one page per section.</p>
+  </div>
+</aside>
+
+<main class="main" id="main">
+
+<!-- 1 -->
+<section class="sec hero" id="cover" data-title="The raise">
+ <div class="wrap hero-grid">
+  <div>
+   <h1 class="h1">The food tracker for people with more than one chronic illness</h1>
+   <p class="lede">Log a meal by photo, voice, barcode or menu. Before you eat, VeenaAI checks it against every condition and medicine you have, and gives one answer: Go ahead, Have less or Skip today. A recipe kitchen rewrites home recipes for the same conditions.</p>
+   <p class="quote">“My mother has kidney disease, diabetes and high blood pressure. The banana her diabetes chart allows, her kidney chart forbids.”<br><span class="fn">The founder</span></p>
+   <div class="ask-row">
+    <div class="stat"><div class="v">$500K</div><div class="l">pre-seed, SAFE or CCPS</div></div>
+    <div class="stat"><div class="v">Feb 2027</div><div class="l">app live in India</div></div>
+    <div class="stat"><div class="v">$3M</div><div class="l">seed it is built to earn, Q4 2027</div></div>
+   </div>
+   <div class="mt24 no-print" style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" href="#raise">See why $500K</a>
+    <a class="btn ghost" href="https://claude.ai/artifact/F6bkyAevGttmceKn6pzSJ3" target="_blank" rel="noopener">Open the 45-screen prototype</a>
+   </div>
+  </div>
+  <div class="panel" aria-labelledby="plateTitle">
+   <h2 class="ph" id="plateTitle">The raise, on one plate</h2>
+   <p class="fn mt8">Each bowl is a share of the $500K. Select one to see what it buys.</p>
+   <div class="plate-wrap mt12" id="plate"></div>
+   <div id="plateDetail" class="mt12" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="sec" id="problem" data-title="Problem">
+ <div class="wrap">
+  <h2 class="h2">Three diet charts. One plate. No answer</h2>
+  <p class="lede">Chronic illness comes in clusters, but diet advice comes one disease at a time. Calorie apps were built for weight loss, so they count the wrong numbers for the sick and never read a lab report.</p>
+  <div class="figs mt24">
+   <div class="stat"><div class="v">72–91%</div><div class="l">of Indians over 60 with one chronic condition have another (LASI)</div></div>
+   <div class="stat"><div class="v">51%</div><div class="l">of US adults live with two or more chronic conditions (CDC, 2025)</div></div>
+   <div class="stat"><div class="v">0</div><div class="l">food trackers we found that set limits from your own labs and medicines</div></div>
+  </div>
+  <div class="panel mt24">
+   <h3 class="ph">Try it: one sample person, three conditions</h3>
+   <p class="fn mt8">Kamla, 66, a sample profile: type 2 diabetes, kidney disease stage 3b, high blood pressure on telmisartan. Pick a food, then switch conditions on and off.</p>
+   <div class="foods mt16" id="foods" role="group" aria-label="Food"></div>
+   <div class="mt12" id="condToggles" style="display:flex;gap:18px;flex-wrap:wrap"></div>
+   <div class="charts3 mt16" id="charts3"></div>
+   <div class="answer mt12" id="answer" aria-live="polite"></div>
+   <p class="fn mt8">Illustrative values for a sample person. In the product, limits come from the user's own prescription and lab report.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="sec" id="product" data-title="Product">
+ <div class="wrap">
+  <h2 class="h2">One answer before every meal, set by her own reports</h2>
+  <p class="lede">A food tracker people already know how to use, with a rules engine underneath. Rules decide in a fixed safety order; the AI only explains. A doctor's target always wins.</p>
+  <div class="steps mt24 seg" id="steps" role="tablist" aria-label="How it works"></div>
+  <div class="panel mt16 step-card" id="stepCard"></div>
+  <div class="figs mt16" id="engine"></div>
+ </div>
+</section>
+
+<!-- recipe kitchen -->
+<section class="sec" id="kitchen" data-title="Recipe kitchen">
+ <div class="wrap">
+  <h2 class="h2">The recipe kitchen rewrites dinner for her conditions</h2>
+  <p class="lede">A separate section of the app, beside the tracker. The tracker answers “can I eat this?”. The kitchen answers “what should I cook tonight?”, in her own cuisine, with every condition and medicine already applied. Cooking a recipe logs it.</p>
+  <div class="kit-bar mt24">
+   <div class="seg" id="cuisineSeg" role="group" aria-label="Cuisine"></div>
+   <div class="kit-conds" id="kitConds" role="group" aria-label="Conditions"></div>
+  </div>
+  <div class="kit mt16">
+   <article class="panel kit-card" id="kitCard" aria-live="polite"></article>
+   <div class="panel kit-side" id="kitSide"></div>
+  </div>
+  <p class="fn mt8">Kamla, the sample person from the demo above. Blue lines are the kitchen’s edits; switch a condition off and its edits go away. Per-serving values and meal limits are illustrative. In the product they come from the ICMR-NIN food tables, the Indian Nutrient Databank and her own targets.</p>
+  <div class="grid g-side mt24" style="align-items:start">
+   <div class="panel">
+    <h3 class="ph">Recipe libraries exist. None rewrites the recipe for one person</h3>
+    <table class="mt12"><tbody id="libRows"></tbody></table>
+    <p class="fn mt12">These collections filter by tags. VeenaAI starts from a family recipe and changes it for one person’s labs and medicines, with the same rules engine as the tracker.</p>
+   </div>
+   <div class="panel">
+    <h3 class="ph">What the kitchen adds</h3>
+    <ul class="mlist mt8" id="kitBiz"></ul>
+    <p class="fn mt12">50 recipes at the February 2027 launch, 150 with the kidney module in April, 300 across six cuisines by September and 1,000 by the end of 2028. Gulf and diaspora cooking ships with the 2028 UAE launch. Built inside the existing product and clinical budgets: the raise does not change.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="sec" id="why-now" data-title="Why now">
+ <div class="wrap">
+  <h2 class="h2">Demand is proven, payers are paying, and nobody resolves the conflicts</h2>
+  <div class="panel rows mt24" id="whyNow"></div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="sec" id="market" data-title="Market">
+ <div class="wrap">
+  <h2 class="h2">A $10.4B Indian market, entered through $0.77B of it</h2>
+  <p class="lede">Sized bottom-up and de-duplicated: people, not diagnoses. The 2031 base case needs less than 1% of the serviceable market.</p>
+  <div class="mt24"><div class="seg" id="mktSeg" role="group" aria-label="Market"></div></div>
+  <div class="grid g2 mt16">
+   <div class="panel"><svg id="mktChart" class="chart" role="img" aria-label="Market size, nested"></svg></div>
+   <div class="panel" id="mktList"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="sec" id="model" data-title="Business model">
+ <div class="wrap">
+  <h2 class="h2">Families pay for answers. Partners pay for outcomes</h2>
+  <p class="lede">D2C-led and B2B2C-monetised: a free app earns trust, Plus and Care earn subscriptions, and pharma, labs, dialysis chains and insurers fund members. Dollar markets follow the diaspora.</p>
+  <div class="panel mt24 scroll-x">
+   <table id="priceTable"><thead><tr><th>Who pays</th><th>Price</th><th>India</th><th>What they get</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="grid g-side mt16">
+   <div class="panel">
+    <h3 class="ph">Unit economics, live</h3>
+    <div class="seg mt12" id="ueSeg" role="group" aria-label="Plan"></div>
+    <div class="grid mt16" id="ueFields" style="gap:14px"></div>
+   </div>
+   <div class="panel" id="ueOut"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="sec" id="competition" data-title="Competition">
+ <div class="wrap">
+  <h2 class="h2">Trackers own the habit. Programmes own the payers. Nobody owns the conflict</h2>
+  <div class="grid g-side mt24">
+   <div class="panel"><svg id="compChart" class="chart" role="img" aria-label="Competitive map"></svg><p class="fn mt8">Positions are our qualitative read of each product's public features. Select a dot for the detail.</p></div>
+   <div class="panel">
+    <div id="compDetail" aria-live="polite"></div>
+    <h3 class="ph mt24">What compounds</h3>
+    <ol class="mt8" style="padding-left:20px;display:flex;flex-direction:column;gap:8px" id="moat"></ol>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="sec" id="proof" data-title="Where we are">
+ <div class="wrap">
+  <h2 class="h2">Pre-product today, live in India in February 2027</h2>
+  <p class="lede">No revenue and no users yet. The build starts in December 2026 with the first close. Discovery interviews and a concierge pilot run alongside it, so real families shape the January beta instead of delaying it.</p>
+  <div class="panel cols mt24" id="proofCols"></div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="sec" id="financials" data-title="Financials">
+ <div class="wrap">
+  <h2 class="h2" id="finTitle">$18.2M revenue and profit by 2031, on $2.2M of peak burn</h2>
+  <div class="mt24" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+   <div class="seg" id="scSeg" role="group" aria-label="Scenario"></div>
+   <div class="seg" id="fxSeg" role="group" aria-label="Exchange rate"></div>
+  </div>
+  <div class="figs mt16" id="finStats"></div>
+  <div class="panel mt16">
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3 class="ph">Revenue by stream and EBITDA, USD millions</h3><div class="legend" id="finLegend"></div></div>
+   <div class="xscroll"><svg id="finChart" class="chart mt12" role="img" aria-label="Revenue and EBITDA by year"></svg></div>
+  </div>
+  <details class="panel mt16"><summary style="cursor:pointer;font-weight:600;min-height:32px">Profit and loss table</summary><div class="scroll-x mt12"><table id="plTable"></table></div></details>
+  <p class="fn mt12" id="finNote"></p>
+ </div>
+</section>
+
+<!-- 10 -->
+<section class="sec" id="raise" data-title="Why $500K">
+ <div class="wrap">
+  <h2 class="h2">$500K is what launch, growth and the seed milestones cost, built line by line</h2>
+  <p class="lede">The right raise is the money it takes to hit the milestones that unlock the next round. Move the sliders: every change shows the raise it implies and when the seed raise would have to start.</p>
+  <div class="grid g-side mt24">
+   <div class="panel">
+    <h3 class="ph">Monthly spend by bucket</h3>
+    <div class="grid mt16" id="raiseFields" style="gap:14px"></div>
+    <label class="check mt12"><input type="checkbox" id="grantToggle"> Add $53–74K of grants (not counted in the plan)</label>
+   </div>
+   <div class="panel" id="raiseOut"></div>
+  </div>
+  <div class="panel mt16">
+   <h3 class="ph">The 12 months, month by month</h3>
+   <div class="xscroll"><svg id="runwayChart" class="chart mt12" role="img" aria-label="Runway timeline"></svg></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 -->
+<section class="sec" id="sizes" data-title="Why not more or less">
+ <div class="wrap">
+  <h2 class="h2">$350K stops before the growth proof. $800K pays for proof that doesn't exist yet</h2>
+  <div class="grid g3 mt24" id="sizeOpts" role="group" aria-label="Raise size"></div>
+  <div class="grid g-side mt16">
+   <div class="panel"><h3 class="ph" id="sizeHead"></h3><ul class="mlist mt12" id="sizeList"></ul></div>
+   <div class="panel" id="sizeVerdict"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 -->
+<section class="sec" id="terms" data-title="Dilution and path">
+ <div class="wrap">
+  <h2 class="h2">10–15% for the riskiest year, then two rounds to profit</h2>
+  <div class="grid g-side mt24">
+   <div class="panel">
+    <h3 class="ph">Ownership through Series A</h3>
+    <svg id="capChart" class="chart mt12" role="img" aria-label="Ownership by round"></svg>
+    <div class="legend mt8" id="capLegend"></div>
+   </div>
+   <div class="panel"><div class="grid" id="capFields" style="gap:14px"></div><div class="mt16" id="capOut"></div></div>
+  </div>
+  <div class="panel mt16">
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3 class="ph">Money raised against cumulative burn</h3><div class="seg" id="pathSeg" role="group" aria-label="Scenario"></div></div>
+   <div class="xscroll"><svg id="pathChart" class="chart mt12" role="img" aria-label="Capital path"></svg></div>
+   <p class="fn mt8" id="pathNote"></p>
+  </div>
+ </div>
+</section>
+
+<!-- 13 -->
+<section class="sec" id="benchmarks" data-title="Benchmarks">
+ <div class="wrap">
+  <h2 class="h2">At the top of the pre-seed band, a fraction of what peers raised</h2>
+  <div class="grid g2 mt24">
+   <div class="panel"><h3 class="ph">Pre-seed and early rounds, USD</h3><svg id="benchChart" class="chart mt12" role="img" aria-label="Round size benchmarks"></svg></div>
+   <div class="panel"><h3 class="ph">What chronic-care peers raised, USD millions</h3><svg id="peerChart" class="chart mt12" role="img" aria-label="Peer capital raised"></svg></div>
+  </div>
+  <p class="fn mt12">Sugar.fit reached $7.1M revenue at about a −68% EBITDA margin after about $26M raised. VeenaAI carries no device costs, coaches AI-first and acquires through referrals and partners: the claim the seed milestones test early.</p>
+ </div>
+</section>
+
+<!-- 14 -->
+<section class="sec" id="milestones" data-title="Milestones">
+ <div class="wrap">
+  <h2 class="h2">Dated, gated, and tied to each round</h2>
+  <div class="tl mt24" id="timeline"></div>
+  <p class="fn mt16"><span style="display:inline-block;width:22px;height:3px;background:var(--blue);vertical-align:middle;margin-right:8px"></span>A blue rule marks a stage that includes a funding event.</p>
+ </div>
+</section>
+
+<!-- 15 -->
+<section class="sec" id="risks" data-title="Risks">
+ <div class="wrap">
+  <h2 class="h2">Every risk has a mitigation, and four have tripwires</h2>
+  <p class="lede mt12">Select a risk on the grid to read its mitigation.</p>
+  <div class="rgrid mt24" id="riskGrid"></div>
+  <div class="grid g2 mt16">
+   <div class="panel" id="riskDetail" aria-live="polite"></div>
+   <div class="panel"><h3 class="ph">Plan-changing triggers</h3><ul class="mlist mt8" id="triggers"></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 -->
+<section class="sec" id="team" data-title="Team">
+ <div class="wrap">
+  <h2 class="h2">A founder who lives the problem, and a first hire that fixes the biggest gap</h2>
+  <div class="grid g-side mt24" style="align-items:start">
+   <div class="panel">
+    <h3 class="ph">Founder and CEO</h3>
+    <p class="mt8">PGDM from MICA Ahmedabad; product and go-to-market lead; caregiver to a mother with kidney disease approaching dialysis, alongside diabetes and high blood pressure. Has already built the concept, PRD, design system, financial model and a 45-screen prototype.</p>
+    <p class="mt12"><b>The gap investors discount most:</b> a solo, non-technical founder in an AI and clinical product. The technical co-founder is recruited before the first close.</p>
+    <h3 class="ph mt24">Clinical advisory board</h3>
+    <p class="mt8 s2">Diabetologist, nephrologist, cardiologist, hepatologist, clinical pharmacologist and a senior clinical dietitian.</p>
+    <h3 class="ph mt24">Already built, before any money</h3>
+    <ul class="mlist mt8">
+     <li><span class="tick"></span><span>Investor concept document with the research base, market model and five-year plan</span></li>
+     <li><span class="tick"></span><span>45-screen iOS prototype covering onboarding, the conflict check, plans and caregiver views</span></li>
+     <li><span class="tick"></span><span>Financial model with bear, base and bull cases at two exchange rates</span></li>
+     <li><span class="tick"></span><span>Design system, PRD and this dashboard</span></li>
+    </ul>
+   </div>
+   <div class="panel scroll-x"><h3 class="ph">Who the pre-seed hires</h3><table class="mt8" id="hireTable"></table></div>
+  </div>
+ </div>
+</section>
+
+<!-- 17 -->
+<section class="sec band" id="ask" data-title="The ask">
+ <div class="wrap">
+  <h2 class="h2" style="max-width:22ch">$500,000 to launch in February, prove the tracker is safe, and win paying families and partners</h2>
+  <div class="figs mt24" id="askStats"></div>
+  <div class="grid g2 mt16">
+   <div class="panel"><h3 class="ph">Terms</h3><ul class="mlist mt8" id="askTerms"></ul></div>
+   <div class="panel"><h3 class="ph">What you can check in 12 months</h3><ul class="mlist mt8" id="askChecks"></ul></div>
+  </div>
+  <div class="mt24 no-print" style="display:flex;gap:10px;flex-wrap:wrap">
+   <a class="btn" href="https://claude.ai/artifact/F6bkyAevGttmceKn6pzSJ3" target="_blank" rel="noopener">Open the prototype</a>
+   <a class="btn ghost" href="https://claude.ai/artifact/VwsY29nX3GGgduj66gTgNm" target="_blank" rel="noopener">Read the full concept document</a>
+  </div>
+ </div>
+</section>
+
+<!-- 18 -->
+<section class="sec" id="sources" data-title="Sources">
+ <div class="wrap">
+  <h2 class="h2">Where every number comes from</h2>
+  <div class="grid g2 mt24">
+   <div class="panel"><h3 class="ph">Assumptions</h3><ul class="mt8" style="padding-left:20px;display:flex;flex-direction:column;gap:8px" id="assumptions"></ul></div>
+   <div class="panel"><h3 class="ph">Sources</h3><ul class="mt8" style="padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px" id="srcList"></ul></div>
+  </div>
+  <p class="fn mt16">A strategy and investment document, not medical advice or a regulatory opinion. Figures are estimates in USD at ₹94 = $1 unless stated.</p>
+ </div>
+</section>
+
+</main>
+</div>
+<div class="present-hint" role="status">Use the arrow keys to move between sections <button type="button" id="exitPresent">Exit</button></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+/* ---------- data: every figure comes from the VeenaAI concept document and its financial model, or a cited source ---------- */
+const SC = {"base": {"rev": [0.183, 1.387, 5.011, 12.27, 18.236], "gp": [0.073, 0.721, 3.007, 7.975, 12.401], "ebitda": [-0.418, -0.864, -1.015, 0.901, 3.018], "cum": [-0.418, -1.282, -2.297, -1.396, 1.622], "people": [0.198, 0.585, 1.489, 2.766, 3.83], "mkt": [0.187, 0.638, 1.809, 3.191, 4.043], "clin": [0.059, 0.213, 0.383, 0.532, 0.66], "tech": [0.048, 0.149, 0.34, 0.585, 0.851], "plus": [0.061, 0.505, 1.617, 3.436, 4.851], "care": [0.029, 0.239, 0.766, 1.628, 2.298], "b2b": [0.094, 0.532, 1.915, 4.255, 5.984], "glob": [0.0, 0.11, 0.66, 1.925, 3.025], "us": [0.0, 0.0, 0.0, 0.6, 1.44], "api": [0.0, 0.0, 0.053, 0.426, 0.638]}, "bear": {"rev": [0.04, 0.427, 1.635, 4.219, 7.082], "gp": [0.014, 0.201, 0.899, 2.532, 4.462], "ebitda": [-0.363, -1.012, -2.101, -2.713, -2.538], "cum": [-0.363, -1.375, -3.476, -6.189, -8.727], "people": [0.158, 0.468, 1.191, 2.213, 3.064], "mkt": [0.112, 0.383, 1.085, 1.915, 2.426], "clin": [0.059, 0.213, 0.383, 0.532, 0.66], "tech": [0.048, 0.149, 0.34, 0.585, 0.851], "plus": [0.027, 0.227, 0.728, 1.546, 2.183], "care": [0.013, 0.108, 0.345, 0.732, 1.034], "b2b": [0.0, 0.042, 0.239, 0.862, 1.915], "glob": [0.0, 0.05, 0.297, 0.866, 1.361], "us": [0.0, 0.0, 0.0, 0.0, 0.27], "api": [0.0, 0.0, 0.027, 0.213, 0.319]}, "bull": {"rev": [0.329, 2.496, 9.004, 21.958, 32.634], "gp": [0.142, 1.373, 5.672, 14.931, 23.17], "ebitda": [-0.474, -0.614, 0.555, 5.889, 11.213], "cum": [-0.474, -1.088, -0.533, 5.356, 16.569], "people": [0.247, 0.731, 1.862, 3.457, 4.787], "mkt": [0.262, 0.894, 2.532, 4.468, 5.66], "clin": [0.059, 0.213, 0.383, 0.532, 0.66], "tech": [0.048, 0.149, 0.34, 0.585, 0.851], "plus": [0.109, 0.91, 2.911, 6.185, 8.732], "care": [0.052, 0.431, 1.379, 2.93, 4.136], "b2b": [0.169, 0.957, 3.447, 7.66, 10.771], "glob": [0.0, 0.198, 1.188, 3.465, 5.445], "us": [0.0, 0.0, 0.0, 1.08, 2.592], "api": [0.0, 0.0, 0.08, 0.638, 0.957]}, "base100": {"rev": [0.172, 1.31, 4.75, 11.685, 17.41], "gp": [0.069, 0.681, 2.85, 7.595, 11.839], "ebitda": [-0.393, -0.809, -0.93, 0.945, 3.019], "cum": [-0.393, -1.202, -2.132, -1.187, 1.832], "people": [0.186, 0.55, 1.4, 2.6, 3.6], "mkt": [0.176, 0.6, 1.7, 3.0, 3.8], "clin": [0.055, 0.2, 0.36, 0.5, 0.62], "tech": [0.045, 0.14, 0.32, 0.55, 0.8], "plus": [0.057, 0.475, 1.52, 3.23, 4.56], "care": [0.027, 0.225, 0.72, 1.53, 2.16], "b2b": [0.088, 0.5, 1.8, 4.0, 5.625], "glob": [0.0, 0.11, 0.66, 1.925, 3.025], "us": [0.0, 0.0, 0.0, 0.6, 1.44], "api": [0.0, 0.0, 0.05, 0.4, 0.6]}};
+const YRS = [2027, 2028, 2029, 2030, 2031];
+const STREAMS = [
+  ['plus', 'India Plus and Family', 'var(--s-plus)'], ['care', 'India Care', 'var(--s-care)'],
+  ['b2b', 'India partner-funded', 'var(--s-b2b)'], ['glob', 'Global consumer', 'var(--s-glob)'],
+  ['us', 'US partner-funded', 'var(--s-us)'], ['api', 'API and licensing', 'var(--s-api)']];
+
+const FUNDS = [
+  {k:'prod', name:'Product and engineering', short:'Product', amt:175000, pct:35, color:'var(--blue)',
+   buys:'The February 2027 app, the rules engine, the Indian food database, the recipe kitchen, label scan, Hindi and the safety pipeline. Pays the technical co-founder, two React Native engineers and a backend and ML engineer from December 2026.'},
+  {k:'mkt', name:'Marketing, advertising and sales', short:'Marketing', amt:150000, pct:30, color:'var(--s-care)',
+   buys:'Paid ads on Meta, Google and YouTube in Hindi and English from the February launch (about $66K), a partnerships and sales lead for pharma, lab and dialysis contracts (about $28K), dietitian creators and vernacular video (about $25K), launch PR and clinic camps (about $15K), and a CRM, sales material and conferences (about $16K).'},
+  {k:'clin', name:'Clinical and safety', short:'Clinical', amt:70000, pct:14, color:'var(--go)',
+   buys:'Two clinical dietitians, a part-time clinical pharmacist and research analyst, specialty advisers, dietitian sign-off on every recipe and adaptation rule, the evidence library, a benchmark of 1,000 dishes across 12 patient profiles, and beta audits.'},
+  {k:'gtm', name:'Partner pilots', short:'Pilots', amt:40000, pct:8, color:'var(--less-g)',
+   buys:'A January beta with 200 to 300 families through a dialysis centre and two diabetology clinics, then onboarding a lab partner for the first paid contract.'},
+  {k:'legal', name:'Privacy, legal and compliance', short:'Legal', amt:30000, pct:6, color:'var(--s-us)',
+   buys:'DPDP readiness before 13 May 2027, security, a data-protection impact assessment and groundwork for the regulatory dossier.'},
+  {k:'buf', name:'Buffer', short:'Buffer', amt:35000, pct:7, color:'var(--s-api)',
+   buys:'About a month of runway for the slips every launch has.'}];
+
+const CONDS = [['d', 'Diabetes chart'], ['k', 'Kidney chart'], ['b', 'Blood-pressure chart']];
+const FOODS = [
+  {id:'banana', name:'Banana, 1 medium', d:['less','About 27 g carbs, mostly sugar. Half fits.'], k:['less','About 420 mg potassium, and hers is 5.3.'], b:['go','Potassium helps blood pressure.'], swap:'Half a banana, or a small apple with about 110 mg potassium.'},
+  {id:'rajma', name:'Rajma chawal', d:['less','About 78 g carbs against a 55 g meal target.'], k:['less','About 640 mg potassium against a 600 mg meal budget.'], b:['go','About 450 mg sodium, well inside the day.'], swap:'Keep the rajma, halve the rice.'},
+  {id:'coconut', name:'Coconut water', d:['go','About 6 g natural sugar.'], k:['less','About 500 mg potassium in one glass.'], b:['go','Often recommended for blood pressure.'], swap:'Plain water, or nimbu pani without salt.'},
+  {id:'lite', name:'Lite low-sodium salt', d:['go','No carbs.'], k:['skip','Potassium chloride with telmisartan can push potassium dangerously high.'], b:['go','Lower sodium is exactly what this chart asks for.'], swap:'Regular salt, used lightly, with lemon, amchur or roasted jeera.'},
+  {id:'sabudana', name:'Sabudana khichdi', d:['skip','About 60 g fast carbs a katori.'], k:['go','Low in potassium.'], b:['less','Usually salty. Go light.'], swap:'Rajgira roti with lauki sabzi.'},
+  {id:'moong', name:'Moong dal, 2 phulka', d:['go','Slow carbs with protein.'], k:['go','Soaked and drained, inside budget.'], b:['go','Low salt as cooked at home.'], swap:'Nothing to change. Enjoy it.'}];
+
+const STEPS = [
+  ['Add reports', 'Photograph a prescription, upload a lab report or import from ABHA. VeenaAI reads the values; the user confirms them; nothing counts until confirmed.', 'Prototype screens 05–06', 'lab'],
+  ['Get a plate', 'Daily budgets for the nutrients her conditions make matter, each showing who set it: carbs, potassium, sodium, protein and calories.', 'Screens 08–09', 'plate'],
+  ['Check a meal', 'Photo, voice in Hindi, barcode, label, restaurant menu or a family recipe. Portions are confirmed in katoris, not grams.', 'Screens 11–13 and 19–22', 'portion'],
+  ['One verdict', 'Go ahead, Have less or Skip today, with the condition that decided it, the numbers, and the research behind the rule.', 'Screens 14–16', 'verdict'],
+  ['A safer swap', 'The same food made safer: less rice, a phulka, a soaked dal. The swap is logged and the day rebalances.', 'Screens 17–18', 'swap'],
+  ['Cook from the kitchen', 'A separate recipe section: 50 recipes at launch and six Indian cuisines by September 2027, each recipe rewritten for her conditions, labs and medicines. Cooking it logs it.', 'Recipe kitchen, next section', 'kitchen'],
+  ['Family and doctor', 'A caregiver view for the son in another city, and a one-page report for the next clinic visit.', 'Screens 39–41', 'family']];
+
+const ENGINE = [
+  ['5 steps', 'Fixed decision order: hard safety, the most fragile organ, adequacy floors, long-term risk, then preferences'],
+  ['0', 'Numbers written by the AI model. Rules decide from tables; the model only explains'],
+  ['<1%', 'False-safe rate required on the dish benchmark before each condition module ships'],
+  ['1 library', 'Of clinical guidelines and PubMed-indexed research, graded and signed off by specialists']];
+
+const WHY = [
+  ['People already ask AI about their health', 'ChatGPT Health and Google’s $9.99-a-month AI Health Coach launched in 2026. Demand is proven; their advice is still one-size-fits-all.'],
+  ['Payers pay for chronic care', 'The US CMS ACCESS model pays $360–$420 per patient a year for technology-enabled chronic care.'],
+  ['India’s records went digital', 'Over 104 crore health records are linked to ABHA accounts, so reports can be imported with consent.'],
+  ['The privacy rules are set', 'India’s DPDP Rules apply from May 2027. Building for them from day one is cheaper than retrofitting.'],
+  ['AI got cheap enough', 'Routing and caching bring model cost to $0.29–$0.49 per heavy user a month, inside a $21 annual plan.'],
+  ['Peers proved willingness, not the answer', 'Single-disease programmes raised and consolidated: PB Health acquired Fitterfly in November 2025. None resolves conflicts between conditions.']];
+
+const MARKET = {
+  india: {label:'India', unit:'B', layers:[
+    ['TAM', 10.43, 'Theoretical: 490M adults with a covered condition × ₹2,000 ($21.3) a year'],
+    ['SAM', 1.55, 'Serviceable: 52M adults in India’s consuming class with a covered condition, blended $29.8'],
+    ['Diagnosed', 1.01, '34M of them already hold reports and prescriptions'],
+    ['Launch segment', 0.77, '26M multimorbid adults: two or more conditions'],
+    ['SOM 2031', 0.0138, 'Base case: about 1M paying or partner-funded users, $13.8M, about 2% of SAM users']]},
+  global: {label:'Global', unit:'B', layers:[
+    ['Global TAM', 36, '1.8B people with hypertension, diabetes or asthma, net of overlap, × $20'],
+    ['Expansion SAM', 10.9, 'US (130M adults with 2+ conditions × $80) plus GCC ($0.53B)'],
+    ['US serviceable', 10.4, '130M US adults with two or more conditions × $80 a year'],
+    ['GCC serviceable', 0.53, '5.3M Saudi and 1.27M UAE adults with diabetes × $80'],
+    ['Global SOM 2031', 0.0045, 'Base case: 55K paying users at $55 + 12K US partner members at $120, $4.5M']]}};
+
+const PRICES = [
+  ['Free', '$0', '₹0', 'Safety rules, 3 checks a day, a few kitchen recipes a week, read-aloud, urgent-help guidance'],
+  ['Plus', '$59.99 a year', '₹1,999 ≈ $21', 'Unlimited checks, labels, menus, the full recipe kitchen and the week plan'],
+  ['Family', '$89.99 a year', '≈ $32', 'Plus for up to 4 people, caregiver alerts, one family meal with per-person portions'],
+  ['Care', '$29.99 a month', '≈ $106 a year', 'Monthly plan review and a weekly menu from a clinical dietitian'],
+  ['Partners in India', 'Per member per month', '₹25–100 ($0.27–1.06)', 'Pharma programmes, labs, dialysis chains and insurers fund members'],
+  ['US partners', '$360–420 per patient', '—', 'Through CMS ACCESS participants, from 2029']];
+
+const UE = {
+  plus: {label:'India Plus', price:21.27, gm:59, ren:50, cac:13.30, note:'Paid CAC. Blended CAC with referrals is $8.24–10.64, which lifts LTV:CAC to 2.1–2.7×.'},
+  care: {label:'India Care', price:106.38, gm:52, ren:65, cac:15.96, note:'Care carries a dietitian review, so margin is lower and retention higher.'}};
+
+const COMP = [
+  {n:'MyFitnessPal', x:.08, y:.12, d:'The habit leader in calorie and macro tracking. Built for weight goals; no lab-based limits.'},
+  {n:'HealthifyMe', x:.22, y:.22, d:'Indian calorie tracking with coaching; now merged with US-based Berry Street.'},
+  {n:'DaVita and NKF recipe libraries', x:.36, y:.06, d:'Large condition recipe collections: DaVita lists 1,200+ kidney recipes. Filtered by tags; never adapted to one person’s labs or medicines.'},
+  {n:'Google Health Coach', x:.30, y:.32, d:'$9.99-a-month AI coach launched in 2026. General guidance across fitness, sleep and food.'},
+  {n:'ChatGPT Health', x:.42, y:.40, d:'Connects records and explains them. Advice is generic and does not run a food log against limits.'},
+  {n:'Fitterfly (PB Health)', x:.55, y:.24, d:'Diabetes digital therapeutics; raised a $12M Series A, acquired by PB Health in November 2025.'},
+  {n:'Sugar.fit', x:.68, y:.28, d:'Diabetes programme with coaches and devices; about $26M raised.'},
+  {n:'Twin Health', x:.74, y:.44, d:'Metabolic “Whole Body Digital Twin”; raised a $140M Series C. Enterprise-sold, single disease cluster.'},
+  {n:'VeenaAI', x:.90, y:.90, d:'Tracks the budgets your own labs and medicines set, and resolves conflicts between conditions on Indian food.', me:true}];
+
+/* recipe kitchen: one sample person, six cuisines. Values are illustrative per serving. */
+const KCONDS = [['d', 'Diabetes'], ['k', 'Kidney disease, stage 3b'], ['b', 'High blood pressure']];
+const KCNAME = {d:'diabetes', k:'kidney health', b:'blood pressure'};
+const KLIM = {
+  carb:{c:'d', name:'Carbs', u:'g', go:45, less:60},
+  k:{c:'k', name:'Potassium', u:'mg', go:500, less:700},
+  p:{c:'k', name:'Protein', u:'g', go:15, less:20},
+  na:{c:'b', name:'Sodium', u:'mg', go:500, less:700}};
+const RECIPES = [
+  {c:'North Indian', name:'Rajma chawal', serves:'One plate', base:{carb:83, k:1000, p:16, na:780}, lines:[
+    {t:'Rajma, 50 g dry, soaked overnight', alt:'Rajma, 35 g dry, soaked, boiled twice, water thrown away', by:'k', d:{carb:-9, k:-500, p:-4}},
+    {t:'White rice, 60 g raw', alt:'One jowar roti, 30 g flour', by:'d', d:{carb:-25, k:60, p:-1}},
+    {t:'Onion–tomato masala, 2 tomatoes', alt:'Onion masala with 1 tomato', by:'k', d:{carb:-2, k:-100}},
+    {t:'Salt, 1¼ tsp', alt:'Salt, ½ tsp, with amchur and roasted jeera', by:'b', d:{na:-330}},
+    {t:'Ghee, 2 tsp'},
+    {add:'Cucumber–onion salad, eaten first', by:'d', d:{carb:3, k:70}}]},
+  {c:'South Indian', name:'Sambar rice', serves:'One plate', base:{carb:78, k:940, p:12, na:820}, lines:[
+    {t:'Drumstick, potato and brinjal', alt:'Drumstick, bottle gourd and brinjal, cut small, boiled from cold water, drained', by:'k', d:{carb:-4, k:-380}},
+    {t:'Toor dal, 40 g', alt:'Toor dal, 25 g', by:'k', d:{carb:-7, k:-110, p:-4}},
+    {t:'Ponni rice, 70 g raw', alt:'Ponni rice 35 g with little millet 25 g', by:'d', d:{carb:-10, k:30}},
+    {t:'Sambar powder and salt, 1¼ tsp', alt:'Salt-free sambar powder, salt ½ tsp', by:'b', d:{na:-380}},
+    {t:'Tamarind, curry leaves, mustard tempering'}]},
+  {c:'Gujarati', name:'Khichdi and kadhi', serves:'One bowl each', base:{carb:70, k:620, p:13, na:900}, lines:[
+    {t:'Rice 40 g with moong dal 30 g', alt:'Rice 20 g, broken wheat 20 g, moong dal 25 g', by:'d', d:{carb:-6, k:20, p:-1}},
+    {t:'Kadhi: 1 cup curd, 2 tsp sugar', alt:'Kadhi: ¾ cup curd, no sugar', by:'d', d:{carb:-14, k:-70, p:-1}},
+    {t:'Salt, 1½ tsp across both', alt:'Salt, ½ tsp, with ginger and curry leaves', by:'b', d:{na:-520}},
+    {t:'Ghee tadka with jeera, 2 tsp'}]},
+  {c:'Maharashtrian', name:'Kanda poha', serves:'One plate', base:{carb:58, k:560, p:7, na:620}, lines:[
+    {t:'Potato, 1 small, diced', alt:'No potato; 2 tbsp peas, boiled and drained', by:'k', d:{carb:-10, k:-330}},
+    {t:'Poha, 50 g', alt:'Poha, 40 g, with extra onion and capsicum', by:'d', d:{carb:-8, k:40}},
+    {t:'Peanuts, 2 tbsp', alt:'Peanuts, 1 tbsp', by:'k', d:{k:-50, p:-2}},
+    {t:'Sugar, 1 tsp', alt:'No sugar', by:'d', d:{carb:-4}},
+    {t:'Salt, ¾ tsp', alt:'Salt, ¼ tsp, and a squeeze of lemon', by:'b', d:{na:-400}}]},
+  {c:'Bengali', name:'Macher jhol with rice', serves:'One plate', base:{carb:74, k:1020, p:24, na:760}, lines:[
+    {t:'Rohu, 120 g', alt:'Rohu, 75 g', by:'k', d:{k:-130, p:-8}},
+    {t:'Potato, 1 medium, in the curry', alt:'Potato cut small and boiled twice before it goes in', by:'k', d:{k:-250}},
+    {t:'Tomato, 1', alt:'No tomato; lime at the end', by:'k', d:{carb:-2, k:-150}},
+    {t:'Gobindobhog rice, 75 g raw', alt:'Rice, 45 g raw, with a cucumber salad', by:'d', d:{carb:-22, k:-10}},
+    {t:'Salt, 1 tsp', alt:'Salt, ⅓ tsp, with kalonji and green chilli', by:'b', d:{na:-390}}]},
+  {c:'Gulf', name:'Chicken machboos', serves:'One plate', base:{carb:80, k:820, p:32, na:1100}, lines:[
+    {t:'Chicken, 150 g', alt:'Chicken, 80 g, skin off', by:'k', d:{k:-170, p:-14}},
+    {t:'Basmati rice, 75 g raw', alt:'Basmati 40 g with 80 g cauliflower rice', by:'d', d:{carb:-24, k:150}},
+    {t:'Machboos spice mix with salt, and a stock cube', alt:'Salt-free spice mix, no stock cube', by:'b', d:{na:-760}},
+    {t:'2 tomatoes and dried lime', alt:'1 tomato, dried lime kept', by:'k', d:{carb:-2, k:-110}},
+    {t:'Raisin and fried onion garnish', alt:'Fried onion only', by:'d', d:{carb:-9, k:-70}}]}];
+const LIBS = [
+  ['DaVita', '1,200+ kidney recipes, filtered for dialysis, non-dialysis and diabetes diets'],
+  ['National Kidney Foundation', 'Recipes tagged by CKD stage, dialysis, transplant and diabetes'],
+  ['Kidney Care UK, Kidney Kitchen', 'Dietitian-approved for every CKD stage, with carbs per portion'],
+  ['ADA Diabetes Food Hub', 'Diabetes recipes, a meal planner and kidney-friendly tags made with DaVita']];
+const KITCHEN_BIZ = [
+  ['Free', 'See the verdict on any recipe; cook a few each week'],
+  ['Plus', 'The full adapted library, a week plan and a shopping list'],
+  ['Family', 'One meal for the household, with each person’s portion and swap'],
+  ['Care', 'A weekly menu the dietitian builds and signs'],
+  ['Partners', 'Dialysis chains and pharma programmes give it to members within the per-member fee']];
+
+const MOAT = ['The conflict rules and their fixed safety order, versioned and auditable',
+  'An evidence library that grows with every guideline and study, signed off by specialists',
+  'A weighed-photo dataset of Indian dishes and household portions',
+  'A recipe kitchen of Indian home cooking, rewritten per person by the same rules',
+  'Published safety metrics, such as the false-safe rate, that general assistants do not report',
+  'Partner channels: dialysis centres, labs, pharma programmes and insurers'];
+
+const PROOF = [
+  ['Built', ['Investor concept document and financial model', 'PRD with acceptance criteria and safety gates', '45-screen iOS prototype in the “Steel plate” design language', 'Design system and evidence-library method']],
+  ['December 2026', ['First close of $300K; incorporate', 'Technical co-founder and two engineers start building', 'Discovery interviews and a concierge pilot run alongside the build', 'Dietitians start the dish and recipe database']],
+  ['January – March 2027', ['WhatsApp and web beta with 200–300 families', 'Diabetes and blood-pressure safety gates passed', 'App live in India in February', 'Final $200K on beta results, by March']]];
+
+const MIL = [
+  {m:2, t:'WhatsApp and web beta with 200–300 families; diabetes and blood-pressure safety gates passed', when:'Jan 2027'},
+  {m:3, t:'App live in India in English and Hindi: diabetes, blood pressure and 50 recipes', when:'Feb 2027'},
+  {m:5, t:'Kidney module live after its gate: false-safe under 1%, zero hard-safety misses; 150 recipes', when:'Apr 2027'},
+  {m:7, t:'Day-30 retention of 40%+; 60%+ of active users with two or more conditions', when:'Jun 2027'},
+  {m:8, t:'First paid partner contract (pharma or lab chain)', when:'Jul 2027'},
+  {m:10, t:'3,000+ paying subscribers and $80–110K annualised revenue', when:'Sep 2027'},
+  {m:12, t:'Second partner contract, two insurer letters of intent, outcome study enrolling', when:'Nov 2027'}];
+
+const TIMELINE = [
+  ['Dec 2026', 'First close, $300K. CTO, two engineers and a sales lead start; discovery and a concierge pilot run alongside the build', true],
+  ['Jan 2027', 'WhatsApp and web beta, 200–300 families via a dialysis centre and two clinics; diabetes and blood-pressure gates', false],
+  ['Feb 2027', 'India app launch on Android and iOS, English and Hindi: diabetes, blood pressure, 50 recipes; Free and Plus; paid ads and creator campaigns start', false],
+  ['Mar 2027', 'Final close, $200K, released on beta results', true],
+  ['Apr – May 2027', 'Kidney module after its safety gate; 150 recipes; Family plan; DPDP readiness by 13 May', false],
+  ['Jun – Jul 2027', 'Care plan; first paid partner contract; seed raise opens', false],
+  ['Sep 2027', '3,000+ paying subscribers; 300 recipes across six cuisines', false],
+  ['Q4 2027', '$3M seed; second partner contract; outcome study enrolling', true],
+  ['2028', 'Heart failure, thyroid and gout modules; four more languages; diaspora and UAE launch; insurer pilot', false],
+  ['2029', 'B2B API; UK and Saudi Arabia; US entry via an ACCESS participant; Series A, $12–15M', true],
+  ['2030', 'Base-case EBITDA breakeven', false],
+  ['2031', 'Base case: $18.2M revenue, $3.0M EBITDA', false]];
+
+const RISKS = [
+  ['False “Go ahead” causes harm', 'M', 'severe', 'Fixed resolution order; hard-safety rules first; no model-generated numbers; ranges and clarifying questions; each condition module ships only after its false-safe gate; dietitian audits.'],
+  ['Launching before the market is validated', 'M', 'high', 'Discovery and a concierge pilot run alongside the build; a January beta before the public app; the final $200K is released on beta results; pivot criteria written before launch.'],
+  ['Scope creep across every disease', 'H', 'high', 'Module gates (15% of users, benchmark, specialist sign-off); cardiometabolic-only clinical claims until 2028; honest “safety rules only” labels.'],
+  ['Weak evidence in long-tail conditions', 'H', 'medium', 'Clinician-set parameters for contested targets; evidence grades shown; no numeric claims where guidelines disagree.'],
+  ['Drug–food liability, device reclassification', 'M', 'high', 'Label-derived wording; pharmacist sign-off; versioned rules; classification opinion before launch; professional indemnity cover.'],
+  ['Buyers reject behaviour-only tools', 'H', 'high', 'Partner-clinician medicine titration; controlled study on HbA1c, BP and LDL; outcome-linked pricing later.'],
+  ['Big Tech commoditises logging', 'H', 'medium', 'Compete on conflict resolution, Indian food and prescriptions, published safety metrics, evidence and partnerships.'],
+  ['Weak Indian willingness to pay', 'H', 'high', 'Partner-funded revenue first; annual and family plans; Plus as a funnel; dollar pricing via diaspora and GCC.'],
+  ['Photo portion errors on Indian dishes', 'H', 'medium', 'Household-measure correction; label and search paths; ranges; proprietary weighed-photo dataset.'],
+  ['Long B2B sales cycles', 'M', 'medium', 'Several buyer types in parallel; per-member pricing; outcome reports.'],
+  ['Data breach', 'L', 'severe', 'Regional hosting; no ad SDKs; encryption; impact assessment; breach runbook; ISO 27001 or SOC 2 by seed.'],
+  ['Low digital literacy among elders', 'H', 'medium', 'Caregiver-first design; voice; WhatsApp; clinic-assisted onboarding; urban focus first.'],
+  ['Solo-founder bandwidth', 'H', 'high', 'Technical co-founder before the first close; advisory board; documented processes.'],
+  ['Model-vendor dependency', 'M', 'medium', 'Provider abstraction; regional endpoints; data-processing agreements; small-model fallbacks.'],
+  ['Rupee weakness', 'M', 'medium', 'Costs mostly in rupees; dollar revenue from 2028; at ₹100 = $1 the 2031 EBITDA is about the same.']];
+const TRIGGERS = [
+  ['No two paid partner contracts by mid-2028', 'Defer the US and the Series A, cut paid marketing, freeze new modules, run India as a lean partner-funded business'],
+  ['Beta Day-7 activation below 30% in January', 'Hold the public launch, fix onboarding first, and take the final $200K only on the fixed numbers'],
+  ['Beta paid conversion below 1.5%', 'Go partner-first and de-emphasise consumer monetisation in India'],
+  ['Model cost above $1.20 per active user a month at 10K monthly users', 'Push on-device inference and route 90%+ of calls to small models']];
+
+const HIRES = [
+  ['Technical co-founder and CTO', 'Backend and applied AI; equity plus cash'],
+  ['2 React Native engineers', 'iOS and Android from one codebase'],
+  ['Partnerships and sales lead', 'Pharma, lab and dialysis contracts, paid per member'],
+  ['Backend and ML engineer', 'Rules service, food database, vision and OCR'],
+  ['2 clinical dietitians', 'Renal and cardiometabolic; audit every rule'],
+  ['Clinical pharmacist, part time', 'Drug–food rules and label wording'],
+  ['Medical research analyst, part time', 'Evidence library from guidelines and PubMed'],
+  ['Designer, part time; privacy and regulatory counsel, fractional', 'Accessibility, DPDP and the dossier']];
+
+const BENCH = [
+  {n:'India pre-seed rounds, 2026', lo:120000, hi:500000, src:'StartupMonk, 2026'},
+  {n:'Average pre-seed instrument (Carta, Q1 2026)', v:276000, src:'Carta'},
+  {n:'Dedicated pre-seed fund cheque (Eximius)', lo:250000, hi:500000, src:'F4 Fund'},
+  {n:'VeenaAI pre-seed', v:500000, me:true},
+  {n:'Median Indian early-stage ticket, Q3 2026', v:1200000, src:'Inc42'}];
+const PEERS = [
+  {n:'VeenaAI pre-seed', v:0.5, me:true}, {n:'Fitterfly seed', v:1}, {n:'VeenaAI seed (plan)', v:3, me:true},
+  {n:'Fitterfly Series A', v:12}, {n:'Sugar.fit, total raised', v:26}, {n:'Twin Health Series C', v:140}];
+
+const ASSUMPTIONS = [
+  'All figures in USD at ₹94 = $1 (the rupee closed at 94.20 on 13 Nov 2026). At ₹100 = $1, 2031 revenue is $17.4M and EBITDA about $3.0M.',
+  'Volumes are averages of paying or enrolled users per year; consumer prices are net of discounts.',
+  'Partner price falls from $11.70 to $7.98 per member per year as insurer and employer contracts grow.',
+  'Grants, the prevention funnel, anaemia, PCOS and gout-only users, UK sizing and data licensing are not in the numbers.',
+  'The pre-seed runway assumes $38,800 a month for 12 months, including $12,500 a month for marketing, advertising and sales; months are counted from December 2026.',
+  'The fast plan launches in February 2027 with diabetes and blood pressure; kidney follows in April after its safety gate. Revenue arrives about a year earlier than the October 2027 launch plan it replaces.',
+  'Target dilution of 10–15% is a convention, not a sourced benchmark. Later-round valuations in the dilution tool are illustrative inputs.',
+  'There are no users, revenue or pilot results yet. Personas are hypotheses until discovery interviews are done.'];
+const SOURCES = [
+  ['VeenaAI investor concept document (Nov 2026)', 'https://claude.ai/artifact/VwsY29nX3GGgduj66gTgNm'],
+  ['VeenaAI 45-screen iOS prototype', 'https://claude.ai/artifact/F6bkyAevGttmceKn6pzSJ3'],
+  ['Inc42: Indian startup funding, Q3 2026', 'https://inc42.com/buzz/startup-funding-crawls-up-5-yoy-to-2-2-bn-in-q3-2026-as-investors-get-picky/'],
+  ['StartupMonk: State of Indian startup funding 2026', 'https://startupmonk.talkytools.com/blog/india-startup-funding-landscape-2026'],
+  ['Carta: pre-seed funding guide', 'https://carta.com/blog/the-first-close-podcast-conscience-vc/'],
+  ['F4 Fund: Eximius Ventures profile', 'https://f4.fund/firms/eximius-ventures'],
+  ['TechCrunch: how much to raise', 'https://techcrunch.com/2022/12/12/how-much-to-raise/'],
+  ['NYU Entrepreneurial Institute: the runway equation', 'https://entrepreneur.nyu.edu/blog/2025/11/22/the-runway-equation-how-much-to-raise-and-when-to-spend-it/'],
+  ['DocSend: pre-seed pitch deck research', 'https://www.docsend.com/blog/how-to-structure-a-pre-seed-pitch-deck-beyond-the-minimum-viable-powerpoint'],
+  ['Business Standard: Fitterfly $12M Series A', 'https://www.business-standard.com/article/companies/fitterfly-raises-12-mn-in-series-a-funding-led-by-amazon-smbhav-fireside-122072000494_1.html'],
+  ['CB Insights: Sugar.fit total raised', 'https://www.cbinsights.com/company/sugarfit-1'],
+  ['Inc42: Twin Health $140M Series C', 'https://inc42.com/buzz/healthtech-startup-twin-health-raises-140-mn-series-c'],
+  ['LASI multimorbidity (BMC Geriatrics 2023)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9885687/'],
+  ['CDC multimorbidity 2025', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12007472/'],
+  ['CMS ACCESS model', 'https://cms.gov/priorities/innovation/innovation-models/access'],
+  ['ABHA records linked (News on AIR)', 'https://newsonair.gov.in/over-104-crore-health-records-linked-to-over-93-crore-abha-accounts-says-govt/'],
+  ['DPDP Rules (AZB & Partners)', 'https://www.azbpartners.com/bank/update-indias-digital-personal-data-protection-framework-comes-into-effect/'],
+  ['Google AI Health Coach (TechCrunch)', 'https://techcrunch.com/2026/05/07/googles-9-99-per-month-ai-health-coach-launches-may-19/'],
+  ['ChatGPT Health (OpenAI)', 'https://openai.com/index/introducing-chatgpt-health/'],
+  ['DaVita kidney-friendly recipes', 'https://davita.com/?p=22070'],
+  ['National Kidney Foundation recipes', 'https://kidney.org/recipes'],
+  ['Kidney Care UK: Kidney Kitchen', 'https://kidneycareuk.org/get-support/loving-your-kidneys-loving-your-food'],
+  ['ADA Diabetes Food Hub: kidney-friendly recipes', 'https://diabetesfoodhub.org/blog/recipes-help-manage-kidney-disease'],
+  ['Statista: daily home cooking by country, 2024', 'https://www.statista.com/chart/amp/35514/global-cooking-habits-home-made-meals-frequency-in-different-countries'],
+  ['Boiling and potassium in potatoes (J Food Sci 2008)', 'https://pubmed.ncbi.nlm.nih.gov/18576999/'],
+  ['ICMR-NIN Indian Food Composition Tables 2017', 'https://nin.res.in/ebooks/IFCT2017.pdf'],
+  ['Indian Nutrient Databank (Curr Dev Nutr 2024)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11277795/'],
+  ['PB Health acquires Fitterfly (Inc42)', 'https://inc42.com/buzz/pb-health-acquires-fitterfly-to-strengthen-chronic-care-offerings']];
+</script>
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, ...kids){ const e = document.createElement(tag); for (const k in (attrs||{})) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } kids.flat().forEach(c => c != null && e.append(c)); return e; }
+function sv(tag, attrs, ...kids){ const e = document.createElementNS(NS, tag); for (const k in (attrs||{})) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } kids.flat().forEach(c => c != null && e.append(c)); return e; }
+const clear = n => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
+const usd = (v, d) => '$' + v.toLocaleString('en-US', {maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d == null ? 0 : d});
+const K = v => '$' + (Math.round(v / 100) / 10).toLocaleString('en-US') + 'K';
+const Mn = (v, d = 1) => (v < 0 ? '−' : '') + '$' + Math.abs(v).toFixed(d) + 'M';
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const monthName = m => { const i = 11 + (m - 1); return MONTHS[i % 12] + ' ' + (2026 + Math.floor(i / 12)); };
+
+/* tooltip, for pointer and keyboard */
+const tip = $('#tip');
+function attachTip(node, html){
+  const show = (x, y) => { tip.innerHTML = html(); tip.classList.add('on'); place(x, y); };
+  const place = (x, y) => { const r = tip.getBoundingClientRect(); let L = x + 14, T = y + 14; if (L + r.width > innerWidth - 8) L = x - r.width - 14; if (T + r.height > innerHeight - 8) T = y - r.height - 14; tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px'; };
+  node.addEventListener('pointerenter', e => show(e.clientX, e.clientY));
+  node.addEventListener('pointermove', e => place(e.clientX, e.clientY));
+  node.addEventListener('pointerleave', () => tip.classList.remove('on'));
+  node.addEventListener('focus', () => { const b = node.getBoundingClientRect(); show(b.right, b.top); });
+  node.addEventListener('blur', () => tip.classList.remove('on'));
+}
+function range(o){
+  const id = 'r_' + o.id;
+  const out = el('output', {for: id});
+  const inp = el('input', {type: 'range', id, min: o.min, max: o.max, step: o.step, value: o.value});
+  const paint = () => { inp.style.setProperty('--p', ((inp.value - o.min) / (o.max - o.min) * 100) + '%'); out.textContent = o.fmt(+inp.value); };
+  inp.addEventListener('input', () => { paint(); o.on(+inp.value); });
+  paint();
+  const f = el('div', {class: 'field'}, el('label', {for: id, text: o.label}), out, inp);
+  f.set = v => { inp.value = v; paint(); };
+  f.input = inp;
+  return f;
+}
+function seg(node, items, cur, on){
+  clear(node);
+  items.forEach(([v, label]) => {
+    const b = el('button', {type: 'button', 'aria-pressed': String(v === cur), text: label});
+    b.addEventListener('click', () => { node.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); on(v); });
+    node.append(b);
+  });
+}
+function vglyph(kind, size){
+  const c = {go:'#1E9A5C', less:'#E19A0C', skip:'#DC3B2E', ask:'#2539A6'}[kind];
+  let p;
+  if (kind === 'go') p = [sv('circle', {cx:16, cy:16, r:14, fill:c}), sv('path', {d:'M10 16.5l4 4 8-8.5', fill:'none', stroke:'#fff', 'stroke-width':3, 'stroke-linecap':'round', 'stroke-linejoin':'round'})];
+  else if (kind === 'less') p = [sv('rect', {x:5.5, y:5.5, width:21, height:21, rx:4, transform:'rotate(45 16 16)', fill:c}), sv('path', {d:'M10.5 16h11', stroke:'#fff', 'stroke-width':3.2, 'stroke-linecap':'round'})];
+  else p = [sv('path', {d:'M10.6 2h10.8L30 10.6v10.8L21.4 30H10.6L2 21.4V10.6z', fill:c}), sv('path', {d:'M11.5 11.5l9 9M20.5 11.5l-9 9', stroke:'#fff', 'stroke-width':3, 'stroke-linecap':'round'})];
+  return sv('svg', {width:size, height:size, viewBox:'0 0 32 32', 'aria-hidden':'true'}, p);
+}
+const VLAB = {go:'Go ahead', less:'Have less', skip:'Skip today'};
+const vpill = k => el('span', {class: 'v-pill v-' + k}, vglyph(k, 20), VLAB[k]);
+
+/* ---------- nav, present mode, print, download ---------- */
+const secs = [...document.querySelectorAll('.sec')];
+const nav = $('#nav');
+secs.forEach((s, i) => nav.append(el('a', {href: '#' + s.id}, el('span', {class:'n', text: String(i + 1).padStart(2, '0')}), s.dataset.title)));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) nav.querySelectorAll('a').forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id))); }), {rootMargin: '-45% 0px -50% 0px'});
+secs.forEach(s => io.observe(s));
+const go = d => { const y = scrollY + 4; let i = secs.findIndex(s => s.offsetTop > y) - 1; if (i < -1) i = secs.length - 1; if (i < 0) i = 0; const t = secs[Math.min(secs.length - 1, Math.max(0, d > 0 ? i + 1 : (secs[i].offsetTop < y - 8 ? i : i - 1)))]; t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,select,textarea')) return;
+  if (!document.body.classList.contains('present')) return;
+  if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); go(1); }
+  if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); go(-1); }
+  if (e.key === 'Escape') document.body.classList.remove('present');
+});
+$('#presentBtn').addEventListener('click', () => { document.body.classList.add('present'); secs[0].scrollIntoView(); });
+$('#exitPresent').addEventListener('click', () => document.body.classList.remove('present'));
+$('#printBtn').addEventListener('click', () => { let framed = true; try { framed = window.self !== window.top; } catch (e) {} if (framed) { $('#dlNote').hidden = false; return; } try { print(); } catch (e) {} });
+$('#dlBtn').addEventListener('click', () => {
+  try {
+    const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+    const a = el('a', {href: URL.createObjectURL(new Blob([html], {type: 'text/html'})), download: 'VeenaAI-pitch-dashboard.html'});
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => { $('#dlNote').hidden = false; }, 1200);
+  } catch (e) { $('#dlNote').hidden = false; }
+});
+
+/* ---------- 01 the raise on a plate ---------- */
+(function(){
+  const host = $('#plate'), det = $('#plateDetail');
+  const S = 330, cx = 170, cy = 170;
+  const svg = sv('svg', {viewBox:'0 0 340 340', width:'100%', style:'max-width:' + S + 'px', role:'group', 'aria-label':'Use of funds as a plate'});
+  svg.append(sv('circle', {cx, cy, r:166, fill:'#F6F7F6', stroke:'#C3C9C5', 'stroke-width':1.5}), sv('circle', {cx, cy, r:150, fill:'#FBFCFB', stroke:'#D9DDDA'}));
+  const L = 2 * Math.PI * 158, buf = FUNDS[FUNDS.length - 1];
+  svg.append(sv('circle', {cx, cy, r:158, fill:'none', stroke:'#E2E5E2', 'stroke-width':10}));
+  const rim = sv('circle', {cx, cy, r:158, fill:'none', stroke:'#8A9490', 'stroke-width':10, 'stroke-linecap':'round', 'stroke-dasharray': (L * buf.pct / 100) + ' ' + L, transform:'rotate(90 170 170)', class:'katori', tabindex:0, role:'button', 'aria-label':'Buffer, $35K'});
+  svg.append(rim);
+  const angs = [-172, -131, -90, -49, -8], NB = FUNDS.length - 1;
+  const nodes = [];
+  FUNDS.slice(0, NB).forEach((f, i) => {
+    const a = angs[i] * Math.PI / 180, x = cx + 112 * Math.cos(a), y = cy + 112 * Math.sin(a), r = 36;
+    const frac = f.pct / 35, h = 2 * (r - 4) * frac, id = 'kc' + i;
+    const g = sv('g', {class:'katori', tabindex:0, role:'button', 'aria-label': f.name + ', ' + K(f.amt) + ', ' + f.pct + '%'});
+    g.append(sv('clipPath', {id}, sv('circle', {cx:x, cy:y, r:r - 4})),
+      sv('circle', {cx:x, cy:y, r, fill:'#fff', stroke:'#BFC5C1', 'stroke-width':1.5, class:'k-rim'}),
+      sv('circle', {cx:x, cy:y, r:r - 4, fill:'#F1F3F1'}),
+      sv('rect', {x:x - r, y:y + r - 4 - h, width:2 * r, height:h, fill:f.color, opacity:.18, 'clip-path':'url(#' + id + ')'}),
+      sv('text', {x, y:y - 3, 'text-anchor':'middle', 'font-family':'Hind,sans-serif', 'font-size':12, 'font-weight':500, fill:'#555C59', text:f.short}),
+      sv('text', {x, y:y + 14, 'text-anchor':'middle', 'font-family':'Anek Latin,sans-serif', 'font-size':15, 'font-weight':600, fill:'#17191A', text:K(f.amt)}));
+    svg.append(g); nodes.push(g);
+  });
+  nodes.push(rim);
+  svg.append(sv('text', {x:170, y:252, 'text-anchor':'middle', 'font-family':'Anek Latin,sans-serif', 'font-size':54, 'font-weight':600, fill:'#17191A', style:'font-stretch:87.5%', text:'$500K'}),
+    sv('text', {x:170, y:278, 'text-anchor':'middle', 'font-family':'Hind,sans-serif', 'font-size':15, fill:'#555C59', text:'over 12 months'}));
+  host.append(svg);
+  function pick(i){
+    const f = FUNDS[i];
+    nodes.forEach((n, j) => n.setAttribute('aria-pressed', String(i === j)));
+    nodes.forEach((n, j) => { if (j < FUNDS.length - 1) { n.querySelector('.k-rim').setAttribute('stroke', i === j ? '#2539A6' : '#BFC5C1'); n.querySelector('.k-rim').setAttribute('stroke-width', i === j ? 3 : 1.5); } });
+    clear(det).append(el('div', {style:'display:flex;justify-content:space-between;gap:12px;align-items:baseline'}, el('b', {text: f.name}), el('span', {class:'num', style:'font-size:20px', text: K(f.amt) + ', ' + f.pct + '%'})),
+      el('p', {class:'mt8', style:'font-size:16px', text: f.buys}),
+      el('p', {class:'fn mt8', text: 'About ' + (f.amt / 38800).toFixed(1) + ' months of the plan’s total monthly spend.'}));
+  }
+  nodes.forEach((n, i) => { n.addEventListener('click', () => pick(i)); n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } }); });
+  pick(0);
+})();
+
+/* ---------- 02 conflict demo ---------- */
+(function(){
+  let food = 'lite'; const on = {d:true, k:true, b:true};
+  const fh = $('#foods'), th = $('#condToggles'), ch = $('#charts3'), ans = $('#answer');
+  FOODS.forEach(f => { const b = el('button', {type:'button', class:'chip', 'aria-pressed': String(f.id === food), text: f.name}); b.addEventListener('click', () => { food = f.id; fh.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); }); fh.append(b); });
+  CONDS.forEach(([k, n]) => { const c = el('input', {type:'checkbox', checked:''}); c.addEventListener('change', () => { on[k] = c.checked; draw(); }); th.append(el('label', {class:'check'}, c, n.replace(' chart', ''))); });
+  const rank = {go:0, less:1, skip:2};
+  function draw(){
+    const f = FOODS.find(x => x.id === food);
+    clear(ch); CONDS.forEach(([k, n]) => ch.append(el('div', {class:'dchart' + (on[k] ? '' : ' off')}, el('h4', {text:n}), vpill(f[k][0]), el('p', {class:'fn', style:'font-size:15px', text:f[k][1]}))));
+    const act = CONDS.filter(([k]) => on[k]);
+    clear(ans);
+    if (!act.length) { ans.append(el('p', {text:'Switch on at least one condition.'})); return; }
+    const worst = act.reduce((a, [k]) => Math.max(a, rank[f[k][0]]), 0);
+    const kind = ['go','less','skip'][worst];
+    const deciders = act.filter(([k]) => rank[f[k][0]] === worst).map(([k]) => ({d:'diabetes', k:'kidney health', b:'blood pressure'})[k]);
+    const disagree = new Set(act.map(([k]) => f[k][0])).size > 1;
+    ans.append(vglyph(kind, 52), el('div', {}, el('div', {class:'fn', text:'VeenaAI’s one answer for Kamla'}),
+      el('div', {style:'font-family:var(--disp);font-stretch:87.5%;font-weight:600;font-size:32px;line-height:1.1;color:' + {go:'var(--go)', less:'var(--less)', skip:'var(--skip)'}[kind], text: VLAB[kind]}),
+      el('p', {class:'mt8', text: (kind === 'go' ? 'Every active chart agrees. ' : 'Decided by ' + deciders.join(' and ') + '. ') + (disagree ? 'The charts disagree, so the strictest safe answer wins. ' : '') + (kind === 'go' ? '' : 'Instead: ' + f.swap)})));
+  }
+  draw();
+})();
+
+/* ---------- 03 product loop ---------- */
+(function(){
+  const host = $('#steps'), card = $('#stepCard');
+  function vis(kind){
+    const box = el('div', {style:'background:var(--steel);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:15px'});
+    const row = (a, b, c) => el('div', {style:'background:#fff;border-radius:8px;padding:8px 12px;min-height:44px;display:flex;justify-content:space-between;gap:8px;align-items:center'}, el('span', {text:a}), c || el('span', {class:'num', text:b}));
+    if (kind === 'lab') box.append(row('Potassium', '5.2 mmol/L'), row('eGFR', '38'), el('p', {class:'fn', text:'Above the lab range of 3.5 to 5.1. Confirm to use.'}));
+    if (kind === 'plate') box.append(row('Potassium', '780 of 1,800 mg'), row('Carbs', '60 of 180 g'), row('Sodium', '600 of 2,000 mg'), el('p', {class:'fn', text:'Potassium range set by Dr Rao, 14 Nov.'}));
+    if (kind === 'portion') box.append(row('Rajma curry', '1 katori'), row('Steamed rice', '1½ katori'), el('p', {class:'fn', text:'Rice portion is a guess. Adjust it.'}));
+    if (kind === 'verdict') box.append(el('div', {style:'display:flex;gap:12px;align-items:center'}, vglyph('less', 40), el('b', {style:'font-family:var(--disp);font-weight:600;font-size:28px;color:var(--less)', text:'Have less'})), el('p', {text:'Keep the rajma. Halve the rice.'}), el('p', {class:'fn', text:'Decided by diabetes and kidney health.'}));
+    if (kind === 'swap') box.append(row('Rajma, ¾ katori rice', '', vpill('go')), row('Rajma, 1 phulka', '', vpill('go')), el('p', {class:'fn', text:'Potassium left today: 420 mg.'}));
+    if (kind === 'kitchen') box.append(row('Rajma chawal, for Kamla', '', vpill('less')), row('Lines rewritten', '5 of 6'), el('p', {class:'fn', text:'Original recipe: Skip today.'}));
+    if (kind === 'family') box.append(row('Maa, lunch', '', vpill('go')), row('Next medicines', '8:30 PM'), el('p', {class:'fn', text:'Report for Dr Rao ready for Friday.'}));
+    return box;
+  }
+  function show(i){
+    const [t, d, scr, kind] = STEPS[i];
+    host.querySelectorAll('button').forEach((b, j) => { b.setAttribute('aria-selected', String(i === j)); b.setAttribute('aria-pressed', String(i === j)); });
+    clear(card).append(el('div', {}, el('div', {class:'fn', text:'Step ' + (i + 1) + ' of ' + STEPS.length}), el('h3', {class:'ph mt8', style:'font-size:26px', text:t}), el('p', {class:'mt8', style:'font-size:18px', text:d}), el('p', {class:'fn mt12', text:scr})), vis(kind));
+  }
+  STEPS.forEach(([t], i) => { const b = el('button', {type:'button', role:'tab', text:(i + 1) + '. ' + t}); b.addEventListener('click', () => show(i)); host.append(b); });
+  show(3);
+  ENGINE.forEach(([v, l]) => $('#engine').append(el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:v}), el('div', {class:'l', text:l}))));
+})();
+
+
+/* ---------- recipe kitchen ---------- */
+(function(){
+  const order = ['k', 'd', 'b'], rank = {go:0, less:1, skip:2};
+  const on = {d:true, k:true, b:true};
+  let cur = 0;
+  const V = (v, l) => v <= l.go ? 'go' : v <= l.less ? 'less' : 'skip';
+  const total = (r, adapted) => { const n = Object.assign({}, r.base); if (adapted) r.lines.forEach(l => { if (l.d && on[l.by]) for (const k in l.d) n[k] += l.d[k]; }); return n; };
+  function judge(n){
+    const per = {};
+    for (const key in KLIM) { const L = KLIM[key]; if (!on[L.c]) continue; const v = V(n[key], L); if (!per[L.c] || rank[v] > rank[per[L.c]]) per[L.c] = v; }
+    let worst = 'go'; order.forEach(c => { if (per[c] && rank[per[c]] > rank[worst]) worst = per[c]; });
+    const by = order.filter(c => per[c] === worst && worst !== 'go');
+    return {per, worst, by};
+  }
+  const tone = {go:'var(--go)', less:'var(--less)', skip:'var(--skip)'};
+  const fill = {go:'var(--go-g)', less:'var(--less-g)', skip:'var(--skip-g)'};
+  function draw(){
+    const r = RECIPES[cur], a = total(r, true), o = total(r, false), ja = judge(a), jo = judge(o);
+    const card = clear($('#kitCard'));
+    const edits = r.lines.filter(l => l.by && on[l.by]).length;
+    card.append(el('div', {class:'kit-head'}, el('div', {}, el('div', {class:'fn', text:r.c + ', ' + r.serves.toLowerCase()}), el('h3', {class:'kit-title', text:r.name})),
+      el('div', {class:'fn', style:'text-align:right', text: edits ? edits + ' of ' + r.lines.length + ' lines rewritten for Kamla' : 'The original recipe'})));
+    const ol = el('ol', {class:'kit-lines'});
+    r.lines.forEach(l => {
+      const live = l.by && on[l.by];
+      if (l.add && !live) return;
+      const li = el('li', {class: live ? 'edit' : ''});
+      if (l.add) li.append(el('span', {class:'now', text:'Add: ' + l.add}));
+      else if (live) li.append(el('s', {class:'was', text:l.t}), el('span', {class:'now', text:l.alt}));
+      else li.append(el('span', {text:l.t}));
+      if (live) li.append(el('span', {class:'by', text:'for ' + KCNAME[l.by]}));
+      ol.append(li);
+    });
+    card.append(ol);
+    const side = clear($('#kitSide'));
+    const any = order.some(c => on[c]);
+    if (!any) { side.append(el('p', {text:'Switch on at least one condition to see the kitchen at work.'})); return; }
+    const w = ja.worst;
+    side.append(el('div', {class:'kit-answer'}, vglyph(w, 48), el('div', {},
+      el('div', {class:'kit-verdict', style:'color:' + tone[w], text:VLAB[w]}),
+      el('div', {class:'fn', text: w === 'go' ? 'Inside every limit for Kamla' : 'Decided by ' + ja.by.map(c => KCNAME[c]).join(' and ')}))));
+    side.append(el('p', {class:'kit-was mt12'}, el('span', {class:'s2', text:'The original recipe: '}), vpill(jo.worst)));
+    const meters = el('div', {class:'kit-meters mt16'});
+    Object.keys(KLIM).forEach(key => {
+      const L = KLIM[key]; if (!on[L.c]) return;
+      const max = Math.max(o[key], a[key], L.less) * 1.12, pc = v => Math.min(100, v / max * 100);
+      const va = V(a[key], L), vo = V(o[key], L);
+      const bar = el('div', {class:'kit-bar-track'},
+        el('i', {class:'was-bar', style:'width:' + pc(o[key]) + '%;background:' + fill[vo]}),
+        el('i', {class:'now-bar', style:'width:' + pc(a[key]) + '%;background:' + fill[va]}),
+        el('b', {class:'lim', style:'left:' + pc(L.go) + '%'}), el('b', {class:'lim', style:'left:' + pc(L.less) + '%'}));
+      meters.append(el('div', {class:'kit-meter'},
+        el('div', {class:'kit-meter-top'}, el('span', {text:L.name}), el('span', {class:'num', text:a[key].toLocaleString('en-US') + ' ' + L.u}),
+          el('span', {class:'fn', text:'was ' + o[key].toLocaleString('en-US') + ', limit ' + L.go.toLocaleString('en-US')})), bar));
+    });
+    side.append(meters);
+    side.append(el('p', {class:'fn mt12', text:'Faded bar: the original recipe. Ticks: the Go ahead and Have less limits for one meal.'}));
+  }
+  seg($('#cuisineSeg'), RECIPES.map((r, i) => [i, r.c]), 0, i => { cur = i; draw(); });
+  KCONDS.forEach(([c, label]) => {
+    const id = 'kc_' + c, inp = el('input', {type:'checkbox', id, checked:''});
+    inp.addEventListener('change', () => { on[c] = inp.checked; draw(); });
+    $('#kitConds').append(el('label', {class:'check', for:id}, inp, label));
+  });
+  LIBS.forEach(([n, d]) => $('#libRows').append(el('tr', {}, el('td', {style:'font-weight:500;width:38%', text:n}), el('td', {class:'s2', text:d}))));
+  KITCHEN_BIZ.forEach(([k, d]) => $('#kitBiz').append(el('li', {}, el('span', {style:'font-weight:500;width:72px;flex:none', text:k}), el('span', {text:d}))));
+  draw();
+})();
+
+/* ---------- 04 why now ---------- */
+WHY.forEach(([t, d]) => $('#whyNow').append(el('div', {class:'row2'}, el('h3', {class:'ph', text:t}), el('p', {class:'s2', text:d}))));
+
+/* ---------- 05 market ---------- */
+(function(){
+  const svg = $('#mktChart'), list = $('#mktList');
+  function draw(k){
+    const m = MARKET[k]; clear(svg); clear(list);
+    const W = 380, H = 380; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    const max = m.layers[0][1], side = v => Math.max(6, Math.sqrt(v / max) * (H - 20));
+    const fills = ['#E5E8F6', '#C9D0EF', '#A8B3E6', '#7F90E0', '#2539A6'];
+    m.layers.forEach(([n, v, d], i) => {
+      const s = side(v), r = sv('rect', {x:10, y:H - 10 - s, width:s, height:s, rx:Math.min(14, s / 4), fill:fills[i], tabindex:0, 'aria-label': n + ' ' + fmtB(v)});
+      attachTip(r, () => '<b>' + n + ': ' + fmtB(v) + '</b><br>' + d); svg.append(r);
+      if (s > 120) svg.append(sv('text', {x:22, y:H - 10 - s + 24, 'font-family':'Hind', 'font-size':14, 'font-weight':600, fill: i > 2 ? '#fff' : '#17191A', 'pointer-events':'none', text:n + ', ' + fmtB(v)}));
+    });
+    const last = m.layers[m.layers.length - 1];
+    svg.append(sv('text', {x:10 + side(last[1]) + 8, y:H - 14, 'font-family':'Hind', 'font-size':14, fill:'#2539A6', 'font-weight':600, text:last[0] + ', ' + fmtB(last[1])}));
+    m.layers.forEach(([n, v, d], i) => list.append(el('div', {style:'display:flex;gap:12px;padding:12px 0;border-bottom:' + (i < m.layers.length - 1 ? '1px solid var(--rule)' : '0')},
+      el('span', {style:'flex:none;width:14px;height:14px;border-radius:4px;margin-top:5px;background:' + fills[i]}),
+      el('div', {}, el('div', {style:'display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap'}, el('b', {text:n}), el('span', {class:'num', style:'font-size:22px', text:fmtB(v)})), el('p', {class:'fn', text:d})))));
+  }
+  function fmtB(v){ return v >= 1 ? '$' + v.toFixed(v >= 10 ? 1 : 2) + 'B' : v >= 0.1 ? '$' + (v * 1000).toFixed(0) + 'M' : '$' + (v * 1000).toFixed(1) + 'M'; }
+  seg($('#mktSeg'), [['india','India'], ['global','Global expansion']], 'india', draw);
+  draw('india');
+})();
+
+/* ---------- 06 pricing and unit economics ---------- */
+(function(){
+  const tb = $('#priceTable tbody');
+  PRICES.forEach(r => tb.append(el('tr', {}, el('td', {style:'font-weight:500', text:r[0]}), el('td', {style:'font-variant-numeric:tabular-nums;white-space:nowrap', text:r[1]}), el('td', {text:r[2]}), el('td', {class:'s2', text:r[3]}))));
+  let st = Object.assign({}, UE.plus), key = 'plus';
+  const fields = $('#ueFields'), out = $('#ueOut');
+  const F = {
+    price: range({id:'uePrice', label:'Annual price per payer', min:5, max:200, step:0.01, value:st.price, fmt:v => usd(v, 2), on:v => { st.price = v; calc(); }}),
+    gm: range({id:'ueGm', label:'Gross margin', min:20, max:90, step:1, value:st.gm, fmt:v => v + '%', on:v => { st.gm = v; calc(); }}),
+    ren: range({id:'ueRen', label:'Annual renewal rate', min:10, max:90, step:1, value:st.ren, fmt:v => v + '%', on:v => { st.ren = v; calc(); }}),
+    cac: range({id:'ueCac', label:'Cost to acquire one payer (CAC)', min:2, max:80, step:0.1, value:st.cac, fmt:v => usd(v, 2), on:v => { st.cac = v; calc(); }})};
+  Object.values(F).forEach(f => fields.append(f));
+  seg($('#ueSeg'), [['plus','India Plus'], ['care','India Care']], 'plus', k => { key = k; st = Object.assign({}, UE[k]); F.price.set(st.price); F.gm.set(st.gm); F.ren.set(st.ren); F.cac.set(st.cac); calc(); });
+  function calc(){
+    const gp = st.price * st.gm / 100, r = st.ren / 100, ltv = gp * (1 + r + r * r), ratio = ltv / st.cac, pay = st.cac / (gp / 12);
+    const good = ratio >= 3, ok = ratio >= 1.5;
+    clear(out).append(el('h3', {class:'ph', text:UE[key].label + ', with your inputs'}),
+      el('div', {class:'grid g2 mt16'},
+        el('div', {class:'stat'}, el('div', {class:'v', text:usd(gp, 2)}), el('div', {class:'l', text:'gross profit per payer a year'})),
+        el('div', {class:'stat'}, el('div', {class:'v', text:usd(ltv, 2)}), el('div', {class:'l', text:'3-year lifetime value'})),
+        el('div', {class:'stat'}, el('div', {class:'v', style:'color:' + (good ? 'var(--go)' : ok ? 'var(--less)' : 'var(--skip)'), text:ratio.toFixed(1) + '×'}), el('div', {class:'l', text:'LTV to CAC'})),
+        el('div', {class:'stat'}, el('div', {class:'v', text:pay.toFixed(1) + ' mo'}), el('div', {class:'l', text:'to pay back CAC'}))),
+      bar(ltv, st.cac),
+      el('p', {class:'fn mt12', text:UE[key].note + ' Lifetime value = yearly gross profit × (1 + renewal + renewal²). A common rule of thumb asks for 3× or more.'}));
+  }
+  function bar(ltv, cac){
+    const m = Math.max(ltv, cac) * 1.05, w = v => (v / m * 100) + '%';
+    const line = (lab, v, c) => el('div', {style:'display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:8px'}, el('span', {class:'fn', text:lab}), el('div', {style:'height:14px;border-radius:7px;background:var(--track);overflow:hidden'}, el('div', {style:'height:100%;width:' + w(v) + ';background:' + c + ';border-radius:7px'})));
+    return el('div', {class:'mt16'}, line('LTV', ltv, 'var(--blue)'), line('CAC', cac, 'var(--ink2)'));
+  }
+  calc();
+})();
+
+/* ---------- 07 competition map ---------- */
+(function(){
+  const svg = $('#compChart'), det = $('#compDetail'); const W = 560, H = 420, P = 44;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.append(sv('rect', {x:P, y:10, width:W - P - 10, height:H - P - 10, rx:16, fill:'#F6F7F6'}),
+    sv('rect', {x:P + (W - P - 10) / 2, y:10, width:(W - P - 10) / 2, height:(H - P - 10) / 2, rx:16, fill:'#E5E8F6'}),
+    sv('text', {x:P, y:H - 14, class:'ax', 'font-family':'Hind', 'font-size':13, fill:'#555C59', text:'Tracks calories and macros'}),
+    sv('text', {x:W - 10, y:H - 14, 'text-anchor':'end', 'font-family':'Hind', 'font-size':13, fill:'#555C59', text:'Tracks budgets set by your own labs'}),
+    sv('text', {x:16, y:H - P, transform:'rotate(-90 16 ' + (H - P) + ')', 'font-family':'Hind', 'font-size':13, fill:'#555C59', text:'Generic advice'}),
+    sv('text', {x:16, y:20, transform:'rotate(-90 16 20)', 'text-anchor':'end', 'font-family':'Hind', 'font-size':13, fill:'#555C59', text:'Resolves conflicts between conditions'}));
+  const X = v => P + 16 + v * (W - P - 42), Y = v => H - P - 16 - v * (H - P - 42);
+  const dots = [];
+  function pick(i){ const c = COMP[i]; dots.forEach((d, j) => d.setAttribute('stroke-width', i === j ? 4 : 0)); clear(det).append(el('h3', {class:'ph', text:c.n}), el('p', {class:'mt8', text:c.d})); }
+  COMP.forEach((c, i) => {
+    const g = sv('g', {tabindex:0, role:'button', 'aria-label':c.n, style:'cursor:pointer'});
+    const d = sv('circle', {cx:X(c.x), cy:Y(c.y), r:c.me ? 14 : 9, fill:c.me ? '#2539A6' : '#8A9490', stroke:'#17191A', 'stroke-width':0});
+    const right = X(c.x) > W - 150;
+    g.append(d, sv('text', {x:X(c.x) + (right ? (c.me ? -24 : -16) : 16), y:Y(c.y) + 5, 'text-anchor':right ? 'end' : 'start', 'font-family':'Hind', 'font-size':c.me ? 16 : 14, 'font-weight':c.me ? 700 : 500, fill:c.me ? '#2539A6' : '#17191A', text:c.n}));
+    g.addEventListener('click', () => pick(i)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+    svg.append(g); dots.push(d);
+  });
+  pick(COMP.length - 1);
+  MOAT.forEach(m => $('#moat').append(el('li', {text:m})));
+})();
+
+/* ---------- 08 proof ---------- */
+PROOF.forEach(([h, items], i) => $('#proofCols').append(el('div', {class:'col'}, el('h3', {class:'ph', text:h}),
+  el('ul', {class:'mlist mt8'}, items.map(t => el('li', {}, i === 0 ? vglyph('go', 22) : el('span', {style:'flex:none;width:22px;height:22px;border-radius:50%;border:2px solid ' + (i === 1 ? 'var(--blue)' : 'var(--less-g)')}), el('span', {text:t})))))));
+
+/* ---------- 09 financials ---------- */
+let scen = 'base', fx = 94;
+(function(){
+  seg($('#scSeg'), [['bear','Bear'], ['base','Base'], ['bull','Bull']], 'base', v => { scen = v; draw(); drawPath(); });
+  seg($('#fxSeg'), [[94,'₹94 = $1'], [100,'₹100 = $1']], 94, v => { fx = v; draw(); });
+  STREAMS.forEach(([, n, c]) => $('#finLegend').append(el('span', {}, el('i', {style:'background:' + c}), n)));
+  $('#finLegend').append(el('span', {}, el('i', {style:'background:#17191A;border-radius:50%'}), 'EBITDA'));
+  draw();
+})();
+function data(){ return scen === 'base' && fx === 100 ? SC.base100 : SC[scen]; }
+function draw(){
+  const d = data(), svg = $('#finChart'); clear(svg);
+  const W = 900, H = 340, P = {l:52, r:16, t:16, b:34};
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const maxV = Math.max(...d.rev) * 1.08, minV = Math.min(0, ...d.ebitda) * 1.15;
+  const y = v => P.t + (maxV - v) / (maxV - minV) * (H - P.t - P.b);
+  const bw = (W - P.l - P.r) / YRS.length;
+  const ax = sv('g', {class:'axis'});
+  const step = maxV > 20 ? 5 : maxV > 8 ? 2 : maxV > 3 ? 1 : 0.5;
+  for (let v = Math.ceil(minV / step) * step; v <= maxV; v += step) ax.append(sv('line', {x1:P.l, x2:W - P.r, y1:y(v), y2:y(v), 'stroke-dasharray': v === 0 ? '' : '3 4', stroke: v === 0 ? '#9AA19E' : '#DCE0DD'}), sv('text', {x:P.l - 8, y:y(v) + 4, 'text-anchor':'end', text:(v < 0 ? '−' : '') + '$' + Math.abs(v) + 'M'}));
+  svg.append(ax);
+  YRS.forEach((yr, i) => {
+    let base = 0; const x = P.l + i * bw + bw * 0.22, w = bw * 0.56;
+    const g = sv('g', {tabindex:0, 'aria-label':yr + ' revenue ' + Mn(d.rev[i], 2)});
+    STREAMS.forEach(([k, , c]) => { const v = d[k][i]; if (v <= 0) return; g.append(sv('rect', {x, y:y(base + v), width:w, height:Math.max(0.5, y(base) - y(base + v)), fill:c})); base += v; });
+    g.append(sv('text', {x:x + w / 2, y:y(d.rev[i]) - 8, 'text-anchor':'middle', 'font-family':'Anek Latin', 'font-weight':650, 'font-size':15, fill:'#17191A', text:Mn(d.rev[i], d.rev[i] < 1 ? 2 : 1)}));
+    svg.append(sv('text', {x:x + w / 2, y:H - 10, 'text-anchor':'middle', 'font-family':'Hind', 'font-size':14, fill:'#555C59', text:yr}));
+    attachTip(g, () => '<b>' + yr + '</b><br>' + STREAMS.map(([k, n]) => n + ': ' + Mn(d[k][i], 2)).join('<br>') + '<br><b>Revenue ' + Mn(d.rev[i], 2) + ', EBITDA ' + Mn(d.ebitda[i], 2) + '</b>');
+    svg.append(g);
+  });
+  const pts = d.ebitda.map((v, i) => [P.l + i * bw + bw / 2, y(v)]);
+  svg.append(sv('polyline', {points:pts.map(p => p.join(',')).join(' '), fill:'none', stroke:'#17191A', 'stroke-width':2.5}));
+  pts.forEach((p, i) => svg.append(sv('circle', {cx:p[0], cy:p[1], r:5, fill: d.ebitda[i] >= 0 ? '#1E9A5C' : '#DC3B2E', stroke:'#fff', 'stroke-width':2})));
+  const last = d.rev.length - 1, peak = Math.min(...d.cum);
+  $('#finTitle').textContent = {
+    base: Mn(d.rev[last]) + ' revenue and profit by 2031, on ' + Mn(-peak) + ' of peak burn',
+    bear: 'The bear case is a tripwire, not a destination: ' + Mn(d.rev[last]) + ' revenue in 2031 and no profit unless costs are cut',
+    bull: Mn(d.rev[last]) + ' revenue in 2031 and profitable from 2029 in the bull case'}[scen];
+  clear($('#finStats'));
+  [[Mn(d.rev[last]), '2031 revenue'], [Mn(d.ebitda[last]) + ' (' + Math.round(d.ebitda[last] / d.rev[last] * 100) + '%)', '2031 EBITDA and margin'], [Mn(-peak, 2), 'peak cumulative burn'], [Math.round(d.gp[last] / d.rev[last] * 100) + '%', '2031 blended gross margin']]
+    .forEach(([v, l]) => $('#finStats').append(el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:v}), el('div', {class:'l', text:l}))));
+  const t = clear($('#plTable'));
+  t.append(el('thead', {}, el('tr', {}, el('th', {text:'USD millions'}), YRS.map(y => el('th', {class:'r', text:y})))));
+  const tb = el('tbody'); t.append(tb);
+  const rows = STREAMS.map(([k, n]) => [n, d[k]]).concat([['Total revenue', d.rev, 1], ['Gross profit', d.gp], ['People', d.people.map(v => -v)], ['Marketing and acquisition', d.mkt.map(v => -v)], ['Clinical, regulatory, compliance', d.clin.map(v => -v)], ['Tech and G&A', d.tech.map(v => -v)], ['EBITDA', d.ebitda, 1], ['Cumulative EBITDA', d.cum]]);
+  rows.forEach(([n, vs, b]) => tb.append(el('tr', {class: b ? 'total' : ''}, el('td', {text:n}), vs.map(v => el('td', {class:'r', text:(v < 0 ? '−' : '') + Math.abs(v).toFixed(2)})))));
+  $('#finNote').textContent = {
+    base: 'Base case from the VeenaAI financial model. Partner-funded members and dollar markets are more than half of 2031 revenue, which is why gross margin climbs from 40% to 68%.' + (fx === 100 ? ' Shown at ₹100 = $1.' : ''),
+    bear: 'Bear: volumes ×0.45, partner and US revenue a year late, gross margin −5 points. Without two paid partner contracts by mid-2028, the plan defers the US and the Series A and runs India lean.',
+    bull: 'Bull: volumes ×1.8, gross margin +3 points, more spend on people and marketing.'}[scen] + (scen !== 'base' ? ' Scenarios use ₹94 = $1.' : '');
+  $('#fxSeg').querySelectorAll('button').forEach(b => b.disabled = scen !== 'base');
+}
+
+/* ---------- 10 raise builder ---------- */
+const R = {prod:14600, mkt:12500, clin:5850, gtm:3350, legal:2500, months:12, buf:7, grants:false};
+(function(){
+  const host = $('#raiseFields');
+  [['prod','Product and engineering', 6000, 24000, 50], ['mkt','Marketing, advertising and sales', 0, 25000, 50], ['clin','Clinical and safety', 1000, 10000, 50], ['gtm','Partner pilots', 0, 9000, 50], ['legal','Privacy, legal and compliance', 500, 4000, 50]]
+    .forEach(([k, l, mn, mx, s]) => host.append(range({id:'r' + k, label:l + ', per month', min:mn, max:mx, step:s, value:R[k], fmt:v => usd(v), on:v => { R[k] = v; raise(); }})));
+  host.append(range({id:'rmonths', label:'Months to seed milestones', min:6, max:24, step:1, value:R.months, fmt:v => v + ' months', on:v => { R.months = v; raise(); }}));
+  host.append(range({id:'rbuf', label:'Buffer, share of the raise', min:0, max:20, step:1, value:R.buf, fmt:v => v + '%', on:v => { R.buf = v; raise(); }}));
+  $('#grantToggle').addEventListener('change', e => { R.grants = e.target.checked; raise(); });
+  raise();
+})();
+function burn(){ return R.prod + R.mkt + R.clin + R.gtm + R.legal; }
+function raise(){
+  const b = burn(), need = b * R.months / (1 - R.buf / 100), grants = R.grants ? 63500 : 0;
+  const runway350 = (500000 * (1 - R.buf / 100) + grants) / b;
+  const done = MIL.filter(m => m.m <= R.months).length;
+  const warn = [];
+  if (R.months < 10) warn.push(['skip', 'Ends before 3,000 paying subscribers (September 2027). A seed raise without revenue proof.']);
+  if (R.mkt < 8000) warn.push(['less', 'Too little for paid ads and a sales lead. The 3,000-payer milestone and the first partner contract slip.']);
+  if (R.clin < 3000) warn.push(['skip', 'Too thin for two dietitians and a pharmacist. The false-safe gate cannot be audited.']);
+  if (R.legal < 1200) warn.push(['less', 'DPDP readiness by May 2027 is at risk.']);
+  if (R.prod < 12000) warn.push(['less', 'Below the cost of a CTO and three engineers. The February 2027 launch slips.']);
+  if (R.gtm < 2000) warn.push(['less', 'No budget to onboard the dialysis centre and clinics for the January beta.']);
+  if (R.months > 15) warn.push(['less', 'More runway than the milestones need. Each extra month is equity sold before the launch has proved anything.']);
+  const diff = need - 500000;
+  const out = clear($('#raiseOut'));
+  out.append(el('div', {class:'fn', text:'The raise these inputs imply'}),
+    el('div', {class:'num', style:'font-size:64px;line-height:1;font-weight:600;font-stretch:87.5%;margin-top:4px', text:Math.abs(need - 500000) < 2500 ? '$500K' : K(need)}),
+    el('p', {class:'mt8', style:'font-size:16px', text: Math.abs(diff) < 2500 ? 'Matches the $500K ask.' : (diff > 0 ? K(diff) + ' more than the ask.' : K(-diff) + ' less than the ask.')}),
+    el('div', {class:'grid g2 mt16'},
+      el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:usd(b)}), el('div', {class:'l', text:'spend a month'})),
+      el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:runway350.toFixed(1) + ' mo'}), el('div', {class:'l', text:'runway that $500K buys' + (R.grants ? ', with grants' : '')})),
+      el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:done + ' of 7'}), el('div', {class:'l', text:'seed milestones inside ' + R.months + ' months'})),
+      el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:monthName(Math.max(1, Math.round(runway350) - 5))}), el('div', {class:'l', text:'seed raise has to start (rounds take about 6 months)'}))),
+    el('div', {class:'mt16', style:'display:flex;flex-direction:column;gap:8px'}, warn.length ? warn.map(([k, t]) => el('div', {style:'display:flex;gap:8px;align-items:flex-start'}, vglyph(k, 22), el('span', {style:'font-size:15px', text:t}))) : el('div', {style:'display:flex;gap:8px;align-items:flex-start'}, vglyph('go', 22), el('span', {style:'font-size:15px', text:'Every bucket can do its job and all seven milestones land before the money runs out.'}))));
+  drawRunway(b, grants);
+}
+function drawRunway(b, grants){
+  const svg = $('#runwayChart'); clear(svg);
+  const W = 1000, H = 260, P = {l:58, r:16, t:40, b:36}, N = 24;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const x = m => P.l + (m - 0.5) / N * (W - P.l - P.r), maxC = 540000;
+  const y = v => P.t + (1 - v / maxC) * (H - P.t - P.b);
+  const ax = sv('g', {class:'axis'});
+  [0, 100000, 200000, 300000, 400000, 500000].forEach(v => ax.append(sv('line', {x1:P.l, x2:W - P.r, y1:y(v), y2:y(v), stroke:'#DCE0DD', 'stroke-dasharray':v ? '3 4' : ''}), sv('text', {x:P.l - 8, y:y(v) + 4, 'text-anchor':'end', text:'$' + v / 1000 + 'K'})));
+  for (let m = 1; m <= N; m += 3) ax.append(sv('text', {x:x(m), y:H - 12, 'text-anchor':'middle', text:monthName(m)}));
+  svg.append(ax);
+  let cash = 0, pts = [], out = null;
+  for (let m = 1; m <= N; m++) {
+    if (m === 1) cash += 300000; if (m === 4) cash += 200000; if (m === 2 && grants) cash += grants;
+    cash -= b; pts.push([x(m), y(Math.max(0, cash))]);
+    if (cash < 0 && out == null) out = m;
+    if (cash < 0) break;
+  }
+  const end = out ? out - 1 + (cash + b) / b : N;
+  const sr = Math.max(1, end - 6);
+  svg.append(sv('rect', {x:x(sr) , y:P.t, width:Math.max(0, x(end) - x(sr)), height:H - P.t - P.b, fill:'#E5E8F6'}),
+    sv('text', {x:x(sr) + 6, y:P.t + 16, 'font-family':'Hind', 'font-size':13, fill:'#2539A6', 'font-weight':600, text:'Seed raise window'}));
+  svg.append(sv('polyline', {points:pts.map(p => p.join(',')).join(' '), fill:'none', stroke:'#2539A6', 'stroke-width':3, 'stroke-linejoin':'round'}));
+  MIL.forEach((m, i) => {
+    const ok = m.m <= end, cy = P.t - 18 + (i % 2) * 0;
+    const c = sv('g', {tabindex:0, 'aria-label':m.when + ': ' + m.t});
+    c.append(sv('line', {x1:x(m.m), x2:x(m.m), y1:P.t - 10, y2:H - P.b, stroke: ok ? '#1E9A5C' : '#DC3B2E', 'stroke-dasharray':'2 3'}), sv('circle', {cx:x(m.m), cy:P.t - 14 + (i % 3) * -0, r:7, fill: ok ? '#1E9A5C' : '#DC3B2E', stroke:'#fff', 'stroke-width':2}));
+    attachTip(c, () => '<b>' + m.when + '</b><br>' + m.t + '<br>' + (ok ? 'Inside the runway' : 'After the money runs out'));
+    svg.append(c);
+  });
+  [[1, '$300K, Dec'], [4, '$200K on beta results, Mar']].forEach(([m, t]) => svg.append(sv('text', {x:x(m) + 4, y:y(m === 1 ? 300000 - b : 500000 - 4 * b) - 10, 'font-family':'Hind', 'font-size':13, fill:'#17191A', text:t})));
+  svg.append(sv('text', {x:Math.min(x(end) + 6, W - 150), y:H - P.b - 8, 'font-family':'Hind', 'font-size':13, 'font-weight':600, fill:'#B3261E', text:'Cash runs out, ' + monthName(Math.floor(end))}));
+}
+
+/* ---------- 11 three raise sizes ---------- */
+(function(){
+  const SIZES = [
+    {v:350000, t:'$350K', s:'The plan without marketing money'},
+    {v:500000, t:'$500K', s:'The ask'},
+    {v:800000, t:'$800K', s:'Over-funded'}];
+  let cur = 500000;
+  const host = $('#sizeOpts');
+  SIZES.forEach(o => { const b = el('button', {type:'button', class:'opt', 'aria-pressed':String(o.v === cur)}, el('span', {class:'fn', text:o.s}), el('span', {class:'v', text:o.t})); b.addEventListener('click', () => { cur = o.v; host.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(); }); host.append(b); });
+  function show(){
+    const b = burn(), runway = Math.round(cur * (1 - R.buf / 100) / b * 10) / 10, pre = 500000 / 0.125 - 500000, dil = cur / (pre + cur) * 100;
+    $('#sizeHead').textContent = K(cur) + ' lasts ' + runway.toFixed(1) + ' months, to ' + monthName(Math.floor(runway));
+    const list = clear($('#sizeList'));
+    MIL.forEach(m => list.append(el('li', {}, vglyph(m.m <= runway ? 'go' : 'skip', 22), el('span', {text:m.t}), el('span', {class:'when', text:m.when}))));
+    const n = MIL.filter(m => m.m <= runway).length;
+    const v = clear($('#sizeVerdict'));
+    const text = cur === 350000 ? ['skip', 'Stops before the growth proof', 'At the full spend plan, cash runs out in ' + monthName(Math.floor(runway)) + ', before 3,000 paying users and the second partner contract. Cutting marketing instead keeps the runway but stalls the growth the seed is priced on.']
+      : cur === 500000 ? ['go', 'Buys launch, growth and the seed milestones', 'All seven land before the money runs out. The seed raise starts around ' + monthName(Math.floor(runway) - 5) + ' with the launch, paying users and the first partner contract in hand.']
+      : ['less', 'Pays for proof that doesn’t exist yet', 'Every milestone lands with about seven months to spare, but at the same valuation it sells about ' + Math.round(dil) + '% of the company before the beta has produced any data. If the beta says pivot, that capital was priced on the wrong plan.'];
+    v.append(el('div', {style:'display:flex;gap:12px;align-items:center'}, vglyph(text[0], 44), el('h3', {class:'ph', style:'font-size:24px', text:text[1]})),
+      el('p', {class:'mt12', style:'font-size:17px', text:text[2]}),
+      el('div', {class:'grid g2 mt16'},
+        el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:n + ' of 7'}), el('div', {class:'l', text:'milestones before cash runs out'})),
+        el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:dil.toFixed(1) + '%'}), el('div', {class:'l', text:'dilution at the same $3.5M pre-money'}))),
+      el('p', {class:'fn mt12', text:'Runway uses the spend you set in section 10 (' + usd(b) + ' a month, ' + R.buf + '% buffer). Raising a round takes about six months, so the seed has to start well before cash runs out.'}));
+  }
+  show();
+  window.__showSizes = show;
+})();
+const _raise = raise; raise = function(){ _raise(); if (window.__showSizes) window.__showSizes(); };
+
+/* ---------- 12 dilution and capital path ---------- */
+const C = {cap:4.0, seedPost:15, aPost:60, pool:10};
+(function(){
+  const host = $('#capFields');
+  host.append(range({id:'cap', label:'Pre-seed post-money valuation', min:3.0, max:6.0, step:0.1, value:C.cap, fmt:v => '$' + v.toFixed(1) + 'M', on:v => { C.cap = v; cap(); }}));
+  host.append(range({id:'seedPost', label:'Seed, $3M at post-money', min:10, max:24, step:0.5, value:C.seedPost, fmt:v => '$' + v + 'M', on:v => { C.seedPost = v; cap(); }}));
+  host.append(range({id:'aPost', label:'Series A, $13.5M at post-money', min:40, max:110, step:1, value:C.aPost, fmt:v => '$' + v + 'M', on:v => { C.aPost = v; cap(); }}));
+  host.append(range({id:'pool', label:'Option pool created at seed', min:0, max:15, step:1, value:C.pool, fmt:v => v + '%', on:v => { C.pool = v; cap(); }}));
+  cap();
+  seg($('#pathSeg'), [['bear','Bear'], ['base','Base'], ['bull','Bull']], 'base', v => { scen = v; document.querySelectorAll('#scSeg button').forEach((b, i) => b.setAttribute('aria-pressed', String(['bear','base','bull'][i] === v))); draw(); drawPath(); });
+  drawPath();
+})();
+function cap(){
+  const p = 0.5 / C.cap, s = 3 / C.seedPost, a = 13.5 / C.aPost, pool = C.pool / 100;
+  const st = [];
+  let f = 1, pre = 0, sd = 0, op = 0, sa = 0;
+  st.push(['Today', {f, pre, op, sd, sa}]);
+  f *= 1 - p; pre = p; st.push(['After pre-seed', {f, pre, op, sd, sa}]);
+  const k = 1 - s - pool; f *= k; pre *= k; op = pool; sd = s; st.push(['After seed', {f, pre, op, sd, sa}]);
+  f *= 1 - a; pre *= 1 - a; op *= 1 - a; sd *= 1 - a; sa = a; st.push(['After Series A', {f, pre, op, sd, sa}]);
+  const parts = [['f', 'Founders', '#2539A6'], ['pre', 'Pre-seed investors', '#E19A0C'], ['op', 'Option pool', '#8A9490'], ['sd', 'Seed investors', '#17804C'], ['sa', 'Series A investors', '#7F90E0']];
+  const svg = clear($('#capChart')); const W = 560, H = 230, L = 120;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  st.forEach(([n, o], i) => {
+    const yy = 10 + i * 54; let x0 = L;
+    svg.append(sv('text', {x:0, y:yy + 24, 'font-family':'Hind', 'font-size':14, fill:'#555C59', text:n}));
+    parts.forEach(([k, lab, c]) => { const w = o[k] * (W - L); if (w <= 0) return; const r = sv('rect', {x:x0, y:yy, width:w, height:36, fill:c, tabindex:0, 'aria-label':n + ', ' + lab + ' ' + (o[k] * 100).toFixed(1) + '%'}); attachTip(r, () => '<b>' + lab + '</b><br>' + n + ': ' + (o[k] * 100).toFixed(1) + '%'); svg.append(r); if (w > 44) svg.append(sv('text', {x:x0 + w / 2, y:yy + 23, 'text-anchor':'middle', 'font-family':'Anek Latin', 'font-weight':650, 'font-size':14, fill:'#fff', 'pointer-events':'none', text:Math.round(o[k] * 100) + '%'})); x0 += w; });
+  });
+  const lg = clear($('#capLegend')); parts.forEach(([, n, c]) => lg.append(el('span', {}, el('i', {style:'background:' + c}), n)));
+  const fin = st[3][1], val = fin.pre * C.aPost;
+  clear($('#capOut')).append(
+    el('div', {class:'grid g2'},
+      el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:(p * 100).toFixed(1) + '%'}), el('div', {class:'l', text:'sold at pre-seed'})),
+      el('div', {class:'stat'}, el('div', {class:'v', style:'font-size:32px', text:(fin.f * 100).toFixed(0) + '%'}), el('div', {class:'l', text:'founders after Series A'}))),
+    el('p', {class:'mt12', text:'At a $' + C.aPost + 'M Series A post-money, the $500K pre-seed stake (' + (fin.pre * 100).toFixed(1) + '%) is worth about ' + Mn(val) + ' on paper, ' + (val / 0.5).toFixed(0) + '× the cheque.'}),
+    el('p', {class:'fn mt8', text:'Illustrative: later valuations are inputs, not forecasts. The plan targets 10–15% dilution, a $3.3–5M post-money.'}));
+}
+function drawPath(){
+  const d = SC[scen], svg = clear($('#pathChart'));
+  const W = 1000, H = 300, P = {l:58, r:20, t:20, b:36};
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const years = [2026].concat(YRS), burnc = [0].concat(d.cum.map(v => Math.max(0, -v)));
+  const raised = scen === 'bear' ? [0.5, 3.5, 3.5, 3.5, 3.5, 3.5] : [0.5, 3.5, 3.5, 17, 17, 17];
+  const maxV = Math.max(9, ...burnc) * 1.1, maxR = 17.5, top = Math.max(maxV, scen === 'bear' ? 9 : maxR);
+  const x = i => P.l + i / (years.length - 1) * (W - P.l - P.r), y = v => P.t + (1 - v / top) * (H - P.t - P.b);
+  const ax = sv('g', {class:'axis'});
+  const step = top > 12 ? 4 : 2;
+  for (let v = 0; v <= top; v += step) ax.append(sv('line', {x1:P.l, x2:W - P.r, y1:y(v), y2:y(v), stroke:'#DCE0DD', 'stroke-dasharray':v ? '3 4' : ''}), sv('text', {x:P.l - 8, y:y(v) + 4, 'text-anchor':'end', text:'$' + v + 'M'}));
+  years.forEach((yr, i) => ax.append(sv('text', {x:x(i), y:H - 12, 'text-anchor':'middle', text:yr})));
+  svg.append(ax);
+  let path = 'M' + x(0) + ',' + y(raised[0]);
+  for (let i = 1; i < years.length; i++) path += ' H' + x(i) + ' V' + y(raised[i]);
+  svg.append(sv('path', {d:path, fill:'none', stroke:'#2539A6', 'stroke-width':3}));
+  svg.append(sv('polyline', {points:burnc.map((v, i) => x(i) + ',' + y(v)).join(' '), fill:'none', stroke:'#DC3B2E', 'stroke-width':3}));
+  burnc.forEach((v, i) => { const c = sv('circle', {cx:x(i), cy:y(v), r:5, fill:'#DC3B2E', stroke:'#fff', 'stroke-width':2, tabindex:0}); attachTip(c, () => '<b>' + years[i] + '</b><br>Cumulative burn ' + Mn(v, 2) + '<br>Raised to date ' + Mn(raised[i], 2)); svg.append(c); });
+  [['Pre-seed $0.5M, Dec 2026', 0, 0.5], ['Seed $3M, Q4 2027', 1, 3.5]].concat(scen === 'bear' ? [] : [['Series A $13.5M, 2029', 3, 17]]).forEach(([t, i, v]) => svg.append(sv('text', {x:x(i) + 6, y:y(v) - 8, 'font-family':'Hind', 'font-size':13, 'font-weight':600, fill:'#2539A6', text:t})));
+  svg.append(sv('text', {x:P.l + 4, y:P.t + 4, 'font-family':'Hind', 'font-size':13, fill:'#555C59', text:'Blue: money raised. Red: cumulative burn.'}));
+  $('#pathNote').textContent = {
+    base: 'Base case: pre-seed plus seed ($3.5M) covers the $2.30M peak burn at the end of 2029, so the Series A funds expansion, not survival.',
+    bear: 'Bear case: burn reaches $8.7M by 2031 if nothing changes. The tripwire (no two paid partner contracts by mid-2028) defers the US and the Series A and cuts costs instead.',
+    bull: 'Bull case: peak burn of $1.09M in 2028, EBITDA-positive from 2029. The seed is enough; the Series A becomes optional and is raised from strength.'}[scen];
+}
+
+/* ---------- 13 benchmarks ---------- */
+(function(){
+  const svg = $('#benchChart'); const W = 520, H = 300, L = 10, Rr = 20, max = 1300000;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const x = v => L + v / max * (W - L - Rr);
+  const ax = sv('g', {class:'axis'});
+  [0, 250000, 500000, 750000, 1000000, 1250000].forEach(v => ax.append(sv('line', {x1:x(v), x2:x(v), y1:6, y2:H - 26, stroke:'#DCE0DD', 'stroke-dasharray':v ? '3 4' : ''}), sv('text', {x:x(v), y:H - 8, 'text-anchor':v ? 'middle' : 'start', text:v >= 1e6 ? '$' + (v / 1e6) + 'M' : '$' + v / 1000 + 'K'})));
+  svg.append(ax);
+  svg.append(sv('line', {x1:x(500000), x2:x(500000), y1:6, y2:H - 26, stroke:'#2539A6', 'stroke-width':1.5, opacity:.5}));
+  BENCH.forEach((b, i) => {
+    const yy = 14 + i * 52, g = sv('g', {tabindex:0, 'aria-label':b.n});
+    g.append(sv('text', {x:L, y:yy, stroke:'#fff', 'stroke-width':5, 'paint-order':'stroke', 'stroke-linejoin':'round', 'font-family':'Hind', 'font-size':14, fill:b.me ? '#2539A6' : '#17191A', 'font-weight':b.me ? 700 : 500, text:b.n}));
+    if (b.lo != null) g.append(sv('rect', {x:x(b.lo), y:yy + 8, width:x(b.hi) - x(b.lo), height:14, rx:7, fill:'#C9D0EF'}));
+    else g.append(sv('circle', {cx:x(b.v), cy:yy + 15, r:b.me ? 9 : 7, fill:b.me ? '#2539A6' : '#8A9490', stroke:'#fff', 'stroke-width':2}));
+    attachTip(g, () => '<b>' + b.n + '</b><br>' + (b.lo != null ? K(b.lo) + ' to ' + K(b.hi) : (b.v >= 1e6 ? '$' + (b.v / 1e6).toFixed(1) + 'M' : K(b.v))) + (b.src ? '<br>Source: ' + b.src : ''));
+    svg.append(g);
+  });
+  const p = $('#peerChart'); const PW = 520, PH = 300, PL = 150;
+  p.setAttribute('viewBox', '0 0 ' + PW + ' ' + PH);
+  const lx = v => PL + (Math.log10(v) + 1) / 4 * (PW - PL - 30);
+  const pax = sv('g', {class:'axis'});
+  [0.1, 1, 10, 100].forEach(v => pax.append(sv('line', {x1:lx(v), x2:lx(v), y1:6, y2:PH - 26, stroke:'#DCE0DD', 'stroke-dasharray':'3 4'}), sv('text', {x:lx(v), y:PH - 8, 'text-anchor':'middle', text:'$' + v + 'M'})));
+  p.append(pax);
+  PEERS.forEach((q, i) => {
+    const yy = 12 + i * 44, g = sv('g', {tabindex:0, 'aria-label':q.n + ' $' + q.v + 'M'});
+    g.append(sv('text', {x:0, y:yy + 18, 'font-family':'Hind', 'font-size':14, fill:q.me ? '#2539A6' : '#17191A', 'font-weight':q.me ? 700 : 500, text:q.n}),
+      sv('rect', {x:lx(0.1), y:yy + 6, width:lx(q.v) - lx(0.1), height:18, rx:5, fill:q.me ? '#2539A6' : '#B8BFBC'}),
+      sv('text', {x:lx(q.v) + 6, y:yy + 20, 'font-family':'Anek Latin', 'font-weight':650, 'font-size':14, fill:'#17191A', text:'$' + q.v + 'M'}));
+    attachTip(g, () => '<b>' + q.n + '</b><br>$' + q.v + 'M' + (q.me ? '' : '<br>Log scale'));
+    p.append(g);
+  });
+})();
+
+/* ---------- 14 timeline ---------- */
+(function(){ const t = $('#timeline'); t.style.setProperty('--cols', 4); TIMELINE.forEach(([w, d, m]) => t.append(el('div', {class:'tl-item' + (m ? ' money' : '')}, el('div', {class:'when', text:w}), el('p', {text:d})))); })();
+
+/* ---------- 15 risks ---------- */
+(function(){
+  const grid = $('#riskGrid'), det = $('#riskDetail');
+  const rows = [['H', 'High'], ['M', 'Medium'], ['L', 'Low']], cols = [['medium', 'Medium impact'], ['high', 'High impact'], ['severe', 'Severe impact']];
+  grid.append(el('div'), ...cols.map(([, n]) => el('div', {class:'rlab', style:'justify-content:center', text:n})));
+  const btns = [];
+  rows.forEach(([lk, ln]) => {
+    grid.append(el('div', {class:'rlab', text:ln + ' likelihood'}));
+    cols.forEach(([ik], ci) => {
+      const heat = (lk === 'H' ? 2 : lk === 'M' ? 1 : 0) + ci;
+      const cell = el('div', {class:'rcell', 'data-k':ln + ' likelihood, ' + cols[ci][1].toLowerCase(), style:'background:' + ['#FFFFFF', '#FBF6EA', '#FBEDCF', '#FADFDB', '#F6CFC9'][heat]});
+      RISKS.forEach((r, i) => { if (r[1] === lk && r[2] === ik) { const b = el('button', {type:'button', class:'rdot', 'aria-pressed':'false', style:'background:#fff', text:r[0]}); b.addEventListener('click', () => pick(i)); btns[i] = b; cell.append(b); } });
+      grid.append(cell);
+    });
+  });
+  function pick(i){ btns.forEach((b, j) => b && b.setAttribute('aria-pressed', String(i === j))); const r = RISKS[i]; clear(det).append(el('div', {class:'fn', text:({H:'High', M:'Medium', L:'Low to medium'})[r[1]] + ' likelihood, ' + r[2] + ' impact'}), el('h3', {class:'ph mt8', style:'font-size:24px', text:r[0]}), el('p', {class:'mt12', style:'font-size:17px', text:r[3]})); }
+  pick(0);
+  TRIGGERS.forEach(([a, b]) => $('#triggers').append(el('li', {}, vglyph('less', 22), el('span', {}, el('b', {text:a + '. '}), b))));
+})();
+
+/* ---------- 16 team, 17 ask, 18 sources ---------- */
+(function(){
+  const t = $('#hireTable'); t.append(el('thead', {}, el('tr', {}, el('th', {text:'Role'}), el('th', {text:'Why'}))));
+  const tb = el('tbody'); HIRES.forEach(([a, b]) => tb.append(el('tr', {}, el('td', {}, el('b', {text:a})), el('td', {class:'s2', text:b})))); t.append(tb);
+  const mvp = [['Salaries for the team above, 10 weeks', 40000], ['External dietitian panel: 300 dishes and 50 recipes × 6 profiles', 3200], ['Privacy, legal, DPIA and DPDP groundwork', 4000], ['Clinical advisory honoraria', 1600], ['Cloud, WhatsApp API and model inference', 1200], ['Test devices: Android range, BP cuffs, glucometers', 2100]];
+  t.after(el('h3', {class:'ph mt24', text:'The first release: 10 weeks, about $52K'}), el('table', {class:'mt8'}, el('tbody', {}, mvp.map(([a, b]) => el('tr', {}, el('td', {text:a}), el('td', {class:'r num', text:usd(b)}))), el('tr', {class:'total'}, el('td', {text:'Total'}), el('td', {class:'r num', text:'$52,100'})))));
+  [['$500K', 'pre-seed, SAFE, iSAFE or CCPS'], ['$300K', 'first close, December 2026, to start the build'], ['12 months', 'to the seed milestones'], ['10–15%', 'target dilution, a $3.3–5M post-money']]
+    .forEach(([v, l]) => $('#askStats').append(el('div', {class:'stat'}, el('div', {class:'v', text:v}), el('div', {class:'l', text:l}))));
+  [['Instrument', 'SAFE or iSAFE, or CCPS for Indian investors'], ['Closes', '$300K in December 2026 to start building; $200K by March 2027, released on beta results'], ['Use of funds', '35% product, 30% marketing, ads and sales, 14% clinical and safety, 8% pilots, 6% compliance, 7% buffer'], ['Alongside', 'Up to $53–74K of non-dilutive grants, not counted in the plan'], ['Next round', '$3M seed in Q4 2027; Series A of $12–15M in 2029']]
+    .forEach(([a, b]) => $('#askTerms').append(el('li', {}, el('b', {style:'min-width:110px', text:a}), el('span', {text:b}))));
+  MIL.forEach(m => $('#askChecks').append(el('li', {}, el('span', {class:'num', style:'min-width:74px', text:m.when}), el('span', {text:m.t}))));
+  ASSUMPTIONS.forEach(a => $('#assumptions').append(el('li', {text:a})));
+  SOURCES.forEach(([n, u]) => $('#srcList').append(el('li', {}, el('a', {href:u, target:'_blank', rel:'noopener', text:n}))));
+})();
+})();
+</script>
+</body>
+</html>

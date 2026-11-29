@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(11,59,64,.05),0 14px 34px -12px rgba(11,59,64,.32)}
+.r{animation:r .5s cubic-bezier(.23,1,.32,1) both}@keyframes r{from{opacity:0;transform:translateY(12px) scale(.98);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.ln{stroke-dasharray:200;stroke-dashoffset:200;animation:ln 1.2s .3s cubic-bezier(.23,1,.32,1) forwards}@keyframes ln{to{stroke-dashoffset:0}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.96)}
+.ind{transition:transform .42s cubic-bezier(.34,1.3,.64,1)}
+@media (prefers-reduced-motion:reduce){.r{animation:none!important}.ln{animation:none;stroke-dashoffset:0}.ind{transition:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C">
+  <div style="position:absolute;inset:0;padding:58px 16px 0;display:flex;flex-direction:column;gap:12px">
+    <header class="r" style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px">
+      <div><span style="font-size:13px;font-weight:600;letter-spacing:.3px;color:#5C6F73">5 CONDITIONS · 4 REPORTS</span><h1 style="margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.6px">Reports</h1></div>
+      <a href="S06-Scan-prescription.dc.html" class="g p" aria-label="Add a report" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F5E63" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    </header>
+    <div role="tablist" aria-label="View" style="position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#E3EAE9;border-radius:12px;padding:3px">
+      <span aria-hidden="true" class="ind" style="{{ind}}"></span>
+      <button type="button" role="tab" aria-selected="{{t0}}" onClick="{{f0}}" style="position:relative;height:36px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:600;color:#0B1A1C;cursor:pointer">Markers</button>
+      <button type="button" role="tab" aria-selected="{{t1}}" onClick="{{f1}}" style="position:relative;height:36px;border:0;background:transparent;font:inherit;font-size:14.5px;font-weight:600;color:#0B1A1C;cursor:pointer">Documents</button>
+    </div>
+    <sc-if value="{{markers}}" hint-placeholder-val="{{true}}">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+          <a href="S26-Potassium.dc.html" class="r p" style="background:#FFFFFF;border-radius:22px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#0B1A1C;box-shadow:0 1px 2px rgba(11,59,64,.06);animation-delay:{{t.delay}}">
+            <span style="font-size:13px;font-weight:600;color:#4B5F64">{{t.name}}</span>
+            <span style="display:flex;align-items:baseline;gap:4px"><b style="font-size:26px;font-weight:700;letter-spacing:-.5px;font-variant-numeric:tabular-nums">{{t.val}}</b><span style="font-size:12.5px;color:#5C6F73">{{t.unit}}</span></span>
+            <svg width="100%" height="34" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true"><polyline class="ln" points="{{t.pts}}" fill="none" stroke="{{t.color}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+            <span style="align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:9px;background:{{t.bg}};color:{{t.fg}}">{{t.flag}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{docs}}" hint-placeholder-val="{{false}}">
+      <div style="background:#FFFFFF;border-radius:22px;overflow:hidden;box-shadow:0 1px 2px rgba(11,59,64,.06)">
+        <sc-for list="{{docList}}" as="d" hint-placeholder-count="4">
+          <div class="r" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:.5px solid #E1E8E7;animation-delay:{{d.delay}}">
+            <span style="width:38px;height:46px;border-radius:7px;background:#F4F1EA;border:1px solid #E1DACB;flex:none;display:grid;place-items:center;font-size:10px;font-weight:700;color:#7A6A50">{{d.kind}}</span>
+            <span style="flex:1;display:flex;flex-direction:column;gap:1px"><b style="font-size:15.5px;font-weight:600">{{d.name}}</b><span style="font-size:13px;color:#5C6F73">{{d.meta}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <div class="r" style="display:flex;align-items:center;gap:12px;background:#EAF5F3;border-radius:20px;padding:12px 14px;animation-delay:.4s">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F5E63" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+      <span style="flex:1;font-size:14.5px;line-height:1.35"><b style="font-weight:600">Kidney tests due 1 Dec.</b> Dr Rao asked for them in 4 weeks.</span>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(180deg,rgba(242,245,244,0),rgba(242,245,244,.85) 70%)"></div>
+  <nav aria-label="Tabs" style="position:absolute;left:14px;right:14px;bottom:28px;display:flex;gap:10px;align-items:center">
+    <div class="g" style="flex:1;height:64px;border-radius:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;box-sizing:border-box">
+      <a href="S12-Today.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Today</a>
+      <a href="S21-Plan.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 7.5c0-1.4 1-1.8 1-3.2M12.5 7.5c0-1.4 1-1.8 1-3.2"/></svg>Plan</a>
+      <a href="S25-Reports.dc.html" aria-current="page" style="border-radius:28px;background:rgba(15,94,99,.13);color:#0F5E63;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M7.5 15l3.5-4 3 3 5-6.5"/></svg>Reports</a>
+      <a href="S29-Family.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c2.8-.4 5.2 1.2 5.9 4.9"/></svg>Family</a>
+    </div>
+    <a href="S13-Scan-food.dc.html" class="p" aria-label="Scan food" style="width:64px;height:64px;border-radius:32px;display:grid;place-items:center;background:rgba(15,94,99,.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:.5px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -10px rgba(15,94,99,.9)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg></a>
+  </nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { view: 0 }; }
+  renderVals() {
+    const H = ['#F9E1DA', '#8A2616'], G = ['#DFF2E6', '#14563A'], C = ['#FCEBC8', '#6B3F00'];
+    const T = [
+      ['HbA1c', '7.4', '%', 'Improving ↓', G, '#2F8C8C', '4,6 44,12 84,20 116,26'],
+      ['Home BP', '134/84', 'avg', 'Above goal', C, '#B86E00', '4,10 30,16 56,12 82,20 116,18'],
+      ['LDL', '96', 'mg/dL', 'On target', G, '#2F8C8C', '4,8 44,16 84,22 116,24'],
+      ['Potassium', '5.8', 'mmol/L', 'High ↑', H, '#B3361F', '4,28 44,22 84,14 116,4'],
+      ['eGFR', '52', 'mL/min', 'Stable', C, '#B86E00', '4,14 44,16 84,15 116,17'],
+      ['Uric acid', '7.9', 'mg/dL', 'High', H, '#B3361F', '4,20 44,16 84,14 116,12']
+    ];
+    const tiles = T.map((t, i) => ({ name: t[0], val: t[1], unit: t[2], flag: t[3], bg: t[4][0], fg: t[4][1], color: t[5], pts: t[6], delay: (60 + i * 50) + 'ms' }));
+    const docList = [['Lab report', 'City Diagnostics · 3 Nov 2026', 'PDF'], ['Prescription', 'Dr A. Rao · 3 Nov 2026', 'Rx'], ['Lab report', 'City Diagnostics · 4 Oct 2026', 'PDF'], ['Discharge note', 'City Hospital · 12 Aug 2026', 'PDF']]
+      .map((d, i) => ({ name: d[0], meta: d[1], kind: d[2], delay: (40 + i * 45) + 'ms' }));
+    const v = this.state.view;
+    return {
+      tiles, docList, markers: v === 0, docs: v === 1,
+      t0: v === 0 ? 'true' : 'false', t1: v === 1 ? 'true' : 'false',
+      f0: () => this.setState({ view: 0 }), f1: () => this.setState({ view: 1 }),
+      ind: 'position:absolute;left:3px;top:3px;width:calc(50% - 3px);height:36px;border-radius:10px;background:#FFFFFF;box-shadow:0 3px 10px rgba(11,59,64,.14);transform:translateX(' + (v ? '100%' : '0') + ')'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skip today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lgd{background:rgba(40,40,44,.42);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),inset 0 0 0 .5px rgba(255,255,255,.12)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.row:active{background:#E5E5EA;transition:none}
+.sheet{animation:up .5s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) both}
+@keyframes up{from{transform:translateY(100%)}}
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1)}
+.acc.open{grid-template-rows:1fr}.acc>div{overflow:hidden}
+.cta{transition:background-color .25s ease}
+.lbl{animation:sw .3s ease both}@keyframes sw{from{opacity:0;filter:blur(3px)}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:fd .2s ease both}.acc{transition:none}.lbl{animation:none}.tap:active{transform:none;opacity:.75}}
+@keyframes fd{from{opacity:0}}
+@media (prefers-reduced-transparency:reduce){.lgd{background:#2C2C2E;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#000000;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 30%,#4B6B3A 0%,#2A3D22 55%,#111A0E 100%)">
+    <div style="position:absolute;left:120px;top:110px;width:150px;height:170px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 38% 34%,#B9D27A 0%,#7E9E3F 45%,#4E6A22 100%)"><div style="position:absolute;left:58px;top:-14px;width:34px;height:40px;border-radius:40% 40% 10% 10%;background:#E9E3C8"></div><div style="position:absolute;left:72px;top:-58px;width:6px;height:60px;border-radius:3px;background:#F08AA0"></div></div>
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.42)"></div>
+  </div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:space-between">
+    <a href="S1-Camera.dc.html" class="lgd tap" aria-label="Retake photo" style="width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="lgd" style="height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-size:14px;font-weight:600;color:#FFFFFF">Tender coconut water · 1 glass</span>
+    <span style="width:44px"></span>
+  </div>
+  <section class="sheet" aria-labelledby="t" style="position:absolute;left:6px;right:6px;bottom:6px;border-radius:34px;background:#FFFFFF;padding:10px 20px 18px;box-shadow:0 -6px 30px rgba(0,0,0,.3)">
+    <span aria-hidden="true" style="display:block;margin:0 auto;width:38px;height:5px;border-radius:3px;background:#C4C4C9"></span>
+    <div style="display:flex;align-items:flex-start;gap:12px;margin-top:14px">
+      <div style="flex:1">
+        <span style="height:32px;padding:0 12px 0 6px;border-radius:16px;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;background:#F9E1DA;color:#8A2616"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#8A2616"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>Skip today</span>
+        <h1 id="t" style="margin:10px 0 0;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-.3px">Not today, Amma</h1>
+      </div>
+      <span style="width:64px;height:64px;border-radius:32px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/113df4fcd792f8888460acdae30ae625" alt="" style="width:70px;height:76px;margin-top:6px"></span>
+    </div>
+    <p style="margin:10px 0 0;font-size:17px;line-height:23px">One glass has about 600 mg of potassium. Her last level was 5.8, and telmisartan keeps potassium in the body. Together that is a real risk, not a small one.</p>
+    <button type="button" class="row" onClick="{{toggleWhy}}" aria-expanded="{{whyExp}}" style="margin:8px -8px 0;padding:8px;border:0;border-radius:12px;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#0F5E63;cursor:pointer;display:flex;align-items:center;gap:6px">What this is based on<svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true" style="transition:transform .3s ease;transform:{{whyRot}}"><path d="M2 4l4 4 4-4" fill="none" stroke="#0F5E63" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div class="{{whyCls}}"><div><div style="padding:4px 0 6px;font-size:14px;line-height:20px;color:#3A3F42">Potassium 5.8 mmol/L on 3 Nov (normal 3.5 to 5.0). eGFR 52. Telmisartan 40 mg daily. KDIGO advises limiting high-potassium foods when levels are raised. If her next report is under 5.0, Veena will look again.</div></div></div>
+    <h2 style="margin:12px 0 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">Something cool instead</h2>
+    <div role="radiogroup" aria-label="Alternatives" style="background:#F2F2F7;border-radius:20px;overflow:hidden">
+      <sc-for list="{{alts}}" as="a" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{a.checked}}" class="row" onClick="{{a.pick}}" style="width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;color:#111416">
+          <span style="flex:1;display:flex;flex-direction:column;border-bottom:{{a.rule}};padding-bottom:1px"><span style="font-size:16px;font-weight:600">{{a.name}}</span><span style="font-size:13px;color:#5E6266">{{a.sub}}</span></span>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="opacity:{{a.tick}};transition:opacity .15s ease"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="#0F5E63" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </sc-for>
+    </div>
+    <a href="S5-Logged.dc.html" class="tap cta" style="margin-top:14px;height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;color:#FFFFFF;background:#0F5E63;text-decoration:none"><span class="lbl" data-k="{{pickKey}}">{{ctaLabel}}</span></a>
+    <a href="T1-Today.dc.html" style="margin-top:4px;height:44px;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none">Log that she skipped it</a>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pick: 0, why: false }; }
+  renderVals() {
+    const A = [['Nimbu pani, no salt', 'About 30 mg potassium'], ['Chilled jeera water', 'Almost none'], ['Thin chaas, half glass', 'About 150 mg; fits today']];
+    const p = this.state.pick, w = this.state.why;
+    return {
+      alts: A.map((a, i) => ({ name: a[0], sub: a[1], checked: p === i ? 'true' : 'false', tick: p === i ? '1' : '0', rule: i < A.length - 1 ? '.5px solid rgba(60,60,67,.18)' : '0', pick: () => this.setState({ pick: i }) })),
+      ctaLabel: 'Log ' + A[p][0].split(',')[0].toLowerCase() + ' instead', pickKey: String(p),
+      whyExp: w ? 'true' : 'false', whyCls: w ? 'acc open' : 'acc', whyRot: w ? 'rotate(180deg)' : 'rotate(0deg)',
+      toggleWhy: () => this.setState({ why: !w })
+    };
+  }
+}
+</script>
+</body>
+</html>

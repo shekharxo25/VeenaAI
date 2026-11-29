@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly meal plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.g{background:rgba(255,255,255,.56);-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);border:.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(11,59,64,.05),0 14px 34px -12px rgba(11,59,64,.32)}
+.r{animation:r .5s cubic-bezier(.23,1,.32,1) both}@keyframes r{from{opacity:0;transform:translateY(12px) scale(.985);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.p{transition:transform .16s cubic-bezier(.23,1,.32,1)}.p:active{transform:scale(.96)}
+.day{transition:background-color .25s ease,color .25s ease}
+@media (prefers-reduced-motion:reduce){.r{animation:none!important}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F5F4;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#0B1A1C">
+  <div style="position:absolute;inset:0;padding:58px 16px 0;display:flex;flex-direction:column;gap:12px">
+    <header class="r" style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 4px">
+      <div><span style="font-size:13px;font-weight:600;letter-spacing:.3px;color:#5C6F73">16 – 22 NOVEMBER</span><h1 style="margin:0;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.6px">Plan</h1></div>
+      <button type="button" class="g p" style="height:44px;padding:0 14px;border-radius:22px;display:flex;align-items:center;gap:7px;font:inherit;font-size:15px;font-weight:600;color:#0F5E63;cursor:pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg>Shopping list</button>
+    </header>
+    <p class="r" style="margin:0 4px;font-size:14.5px;color:#4B5F64;animation-delay:.03s">Built around diabetes, BP, kidneys, cholesterol and gout. Low potassium this week, after the 3 Nov report.</p>
+    <div role="tablist" aria-label="Day" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button type="button" role="tab" aria-selected="{{d.sel}}" class="day p" onClick="{{d.pick}}" style="{{d.style}}">{{d.w}}</button>
+      </sc-for>
+    </div>
+    <sc-for list="{{meals}}" as="m" hint-placeholder-count="4">
+      <a href="S22-Recipe.dc.html" class="r p" style="display:flex;gap:12px;align-items:center;background:#FFFFFF;border-radius:22px;padding:10px;box-shadow:0 1px 2px rgba(11,59,64,.06);text-decoration:none;color:#0B1A1C;animation-delay:{{m.delay}}">
+        <span aria-hidden="true" style="width:70px;height:70px;border-radius:16px;flex:none;background:{{m.img}}"></span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:12.5px;font-weight:600;color:#5C6F73">{{m.when}}</span><b style="font-size:16px;font-weight:600;line-height:1.25">{{m.name}}</b><span style="font-size:13px;color:#0F5E63;font-weight:600">{{m.why}}</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9AAAAD" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(180deg,rgba(242,245,244,0),rgba(242,245,244,.85) 70%)"></div>
+  <nav aria-label="Tabs" style="position:absolute;left:14px;right:14px;bottom:28px;display:flex;gap:10px;align-items:center">
+    <div class="g" style="flex:1;height:64px;border-radius:32px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;box-sizing:border-box">
+      <a href="S12-Today.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Today</a>
+      <a href="S21-Plan.dc.html" aria-current="page" style="border-radius:28px;background:rgba(15,94,99,.13);color:#0F5E63;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8.5 7.5c0-1.4 1-1.8 1-3.2M12.5 7.5c0-1.4 1-1.8 1-3.2"/></svg>Plan</a>
+      <a href="S25-Reports.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M7.5 15l3.5-4 3 3 5-6.5"/></svg>Reports</a>
+      <a href="S29-Family.dc.html" style="border-radius:28px;color:#3E4F53;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14.5 14.6c2.8-.4 5.2 1.2 5.9 4.9"/></svg>Family</a>
+    </div>
+    <a href="S13-Scan-food.dc.html" class="p" aria-label="Scan food" style="width:64px;height:64px;border-radius:32px;display:grid;place-items:center;background:rgba(15,94,99,.9);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:.5px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -10px rgba(15,94,99,.9)">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.2"/></svg></a>
+  </nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 6 }; }
+  renderVals() {
+    const W = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const sel = this.state.day;
+    const days = W.map((w, i) => ({ w, sel: i === sel ? 'true' : 'false', pick: () => this.setState({ day: i }),
+      style: 'height:40px;border:0;border-radius:20px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;' + (i === sel ? 'background:#0B1A1C;color:#FFFFFF' : 'background:#FFFFFF;color:#0B1A1C') }));
+    const ragi = 'radial-gradient(circle at 38% 42%,#B9A38C 0 20%,#9E8670 21% 28%,transparent 29%),radial-gradient(circle at 64% 60%,#B9A38C 0 20%,#9E8670 21% 28%,transparent 29%),radial-gradient(circle at 70% 28%,#C6492E 0 12%,transparent 13%),#F3E7D3';
+    const thali = 'radial-gradient(circle at 30% 34%,#E8C766 0 14%,transparent 15%),radial-gradient(circle at 66% 34%,#7FA445 0 14%,transparent 15%),radial-gradient(circle at 48% 68%,#D7B98E 0 22%,#B8945F 23% 27%,transparent 28%),radial-gradient(circle,#E9ECEE 0 60%,#C4CACE 61%)';
+    const apple = 'radial-gradient(circle at 40% 45%,#E35B4C 0 26%,#B23A2F 27% 32%,transparent 33%),radial-gradient(circle at 68% 64%,#C9A15A 0 9%,transparent 10%),radial-gradient(circle at 58% 70%,#C9A15A 0 9%,transparent 10%),#F6EAD9';
+    const khich = 'radial-gradient(circle at 50% 50%,#E8C766 0 34%,#C9A23E 35% 40%,transparent 41%),radial-gradient(circle at 76% 30%,#7FA445 0 10%,transparent 11%),#F4ECD6';
+    const A = [
+      ['Breakfast · 8:00', 'Ragi idli, tomato chutney', 'Low potassium · slow carbs', ragi],
+      ['Lunch · 1:00', 'Lauki chana dal, 2 millet rotis, cucumber raita', 'Fits all 5 conditions', thali],
+      ['Snack · 4:30', 'Half an apple, roasted chana', 'Low purine · 12 g carbs', apple],
+      ['Dinner · 8:00', 'Moong dal khichdi with lauki', 'Light on salt and potassium', khich]
+    ];
+    const meals = A.map((m, i) => ({ when: m[0], name: m[1], why: m[2], img: m[3], delay: (80 + i * 55) + 'ms' }));
+    return { days, meals };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Recipe: Rajma masala</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 30px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(to bottom,transparent,var(--ground) 24px);z-index:30}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="kitchen.dc.html" aria-label="Back to Kitchen"><i class="i i-chev-l s20 b"></i></a>
+    <div class="hs g8">
+      <a class="gbtn" href="week-plan.dc.html" aria-label="Add to plan"><i class="i i-calendar s20"></i></a>
+      <button class="gbtn" aria-label="Share recipe"><i class="i i-share s20"></i></button>
+    </div>
+  </div>
+
+  <div class="px16" style="margin-top:6px">
+    <h1 class="t1">Rajma masala</h1>
+    <p class="sub c-ink2" style="margin-top:2px">North Indian, serves 4, 50 minutes, plus soaking overnight</p>
+    <p class="hs g8 sub" style="margin-top:10px"><i class="vg vg-go s20"></i><span><span class="vw vw-go">Go ahead</span> for you, with 4 kitchen edits</span></p>
+  </div>
+
+  <div class="px16" style="margin-top:16px">
+    <p class="fn c-ink2" style="margin-bottom:8px">Kitchen edits for</p>
+    <div class="hs g8 wrap" role="group" aria-label="Kitchen edits for each condition">
+      <a class="chip on" href="recipe-off.dc.html" aria-pressed="true"><i class="i i-check s16 b"></i>Kidney health</a>
+      <span class="chip on" aria-pressed="true"><i class="i i-check s16 b"></i>Diabetes</span>
+      <span class="chip on" aria-pressed="true"><i class="i i-check s16 b"></i>Blood pressure</span>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:16px;padding:14px 20px 6px" aria-label="Ingredients">
+    <div class="hs between" style="align-items:baseline;padding-bottom:4px">
+      <h2 class="hl">Ingredients</h2>
+      <span class="sub c-ink2">for 4 people</span>
+    </div>
+    <div class="ed edited">
+      <div class="q"><span class="old">1 cup</span><span class="new num">¾ cup</span></div>
+      <div><span class="old">rajma</span><span class="new">rajma, soaked overnight, boiled twice and drained</span><span class="edcap">for kidney health</span></div>
+    </div>
+    <div class="ed">
+      <div class="q">2</div>
+      <div>onions, finely chopped</div>
+    </div>
+    <div class="ed edited">
+      <div class="q"><span class="old">2</span><span class="new num">1</span></div>
+      <div><span class="old">tomatoes, puréed</span><span class="new">tomato, plus 1 tsp amchur for sourness</span><span class="edcap">for kidney health</span></div>
+    </div>
+    <div class="ed">
+      <div class="q">1 tbsp</div>
+      <div>ginger and garlic paste</div>
+    </div>
+    <div class="ed edited">
+      <div class="q"><span class="old">1½ tsp</span><span class="new num">¾ tsp</span></div>
+      <div><span class="old">salt</span><span class="new">salt, added at the end</span><span class="edcap">for blood pressure</span></div>
+    </div>
+  </section>
+</div>
+<div class="actionbar">
+  <a class="btn xl" href="cooking.dc.html"><i class="i i-pan s20 b"></i>Cook this</a>
+  <div class="hs" style="justify-content:space-around">
+    <a class="btnp" href="week-plan.dc.html">Add to plan</a>
+    <a class="btnp" href="logged.dc.html">Log after cooking</a>
+  </div>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

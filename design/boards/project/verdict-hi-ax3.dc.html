@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Hindi verdict at AX3 text size</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.scr .home{z-index:80}.vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.ax3 .vsheet .lt{font-size:52px;line-height:64px;letter-spacing:-.6px}.ax3 .vsheet .t2{font-size:48px;line-height:60px}.ax3 .vsheet .hl,.ax3 .vsheet .bd{font-size:40px;line-height:56px}.ax3 .vsheet .co{font-size:38px;line-height:54px}.ax3 .vsheet .sub{font-size:36px;line-height:50px}.ax3 .vsheet .fn{font-size:30px;line-height:42px}.ax3 .vsheet .btn,.ax3 .vsheet .btn2{height:auto;min-height:56px;padding:14px 20px;font-size:40px;line-height:54px;white-space:normal;text-align:center}.ax3 .vbar .mid{position:absolute;left:76px;right:150px;top:8px;height:44px;display:flex;align-items:center;justify-content:center;font:600 17px/22px var(--text);white-space:nowrap}.ax3 .vstack{display:flex;flex-direction:column;align-items:flex-start}.ax3 .axbar{position:absolute;left:0;right:0;bottom:0;padding:14px 16px 30px;background:var(--surface);box-shadow:0 -1px 0 var(--rule);z-index:6}</style>
+</helmet>
+<main class="scr hi ax3 {{theme}}" style="background:#000">
+<div class="sb light" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="behind" style="background:var(--ground);top:12px"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="दोपहर के खाने की जाँच, राजमा चावल">
+  <div class="grabber"></div>
+  <div class="vbar hs between" style="padding:8px 16px 0;height:52px;position:relative">
+    <a class="gbtn" href="today.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <span class="mid">राजमा चावल</span>
+    <button class="gcap" aria-label="पढ़कर सुनाएँ"><i class="i i-speaker s20"></i>सुनाएँ</button>
+  </div>
+
+  <div class="px16" style="margin-top:6px">
+    <div class="vstack reveal">
+      <svg class="vgh less" width="80" height="80" viewBox="0 0 64 64" aria-hidden="true"><g class="shg"><rect class="sh" x="10.2" y="10.2" width="43.6" height="43.6" rx="5.6" transform="rotate(45 32 32)"/><path class="sy" d="M21 32h22" stroke-width="7"/></g></svg>
+      <p class="lt c-less" style="margin-top:10px">कम खाइए</p>
+      <p class="hl" style="margin-top:4px">किडनी की सेहत के आधार पर</p>
+    </div>
+    <p class="co reveal d1" style="margin-top:12px">राजमा में पोटैशियम ज़्यादा होता है, और 9&nbsp;नवंबर को आपका पोटैशियम 5.2 था, जो आपकी सीमा से ऊपर है।</p>
+
+    <div class="vs g12" style="margin-top:26px">
+      <a class="btn2" href="logged.dc.html">जैसा है वैसा दर्ज करें</a>
+    </div>
+
+    <div style="margin-top:20px">
+      <p class="fn c-ink2">दोपहर के खाने की जाँच, 1:12 PM</p>
+      <p class="sub">1&nbsp;कटोरी राजमा, 1&nbsp;कटोरी चावल</p>
+      <a class="sub w5" href="portion.dc.html">मात्रा बदलें</a>
+    </div>
+
+    <div class="well" style="margin-top:16px;padding:12px 14px">
+      <p class="fn c-ink2">इसकी जगह</p>
+      <p class="hl">आधी कटोरी राजमा, भिगोकर और दो बार उबालकर, 1&nbsp;कटोरी चावल के साथ</p>
+      <p class="sub" style="margin-top:6px"><i class="vg vg-go s48" style="vertical-align:-6px;margin-right:8px"></i><span class="vw vw-go">खाइए</span>, आपकी हर स्थिति के लिए</p>
+    </div>
+  </div>
+  <div class="axbar"><a class="btn" href="logged.dc.html">बदलाव के साथ दर्ज करें</a></div>
+</section>
+<div class="home" aria-hidden="true"></div>
+</main>
+
+<!-- Hindi copy needs native review -->
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

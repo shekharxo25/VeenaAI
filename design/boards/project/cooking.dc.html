@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cooking mode</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.ck-step{font:500 30px/38px var(--disp);font-stretch:90%;letter-spacing:-.2px;color:var(--ink)}.ck-prog{display:flex;gap:4px}.ck-prog i{flex:1;height:4px;border-radius:2px;background:var(--rule)}.ck-prog i.d{background:var(--ink2)}.ck-prog i.c{background:var(--ink)}.ck-note{position:relative;padding:12px 14px 12px 22px}.ck-note::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:2px;border-radius:1px;background:var(--pen)}.ck-bar{position:absolute;left:0;right:0;bottom:0;padding:0 16px 34px;display:flex;flex-direction:column;gap:14px;z-index:30}.ck-hf{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:18px;background:var(--surface)}.ck-mic{width:26px;height:26px;border-radius:13px;background:var(--penWash);color:var(--pen);display:flex;align-items:center;justify-content:center}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="recipe.dc.html" aria-label="Close cooking mode"><i class="i i-x s18 b"></i></a>
+    <button class="gcap" aria-label="Read this step aloud"><i class="i i-speaker s20"></i>Read aloud</button>
+  </div>
+
+  <div class="px16" style="margin-top:14px">
+    <p class="sub c-ink2">Rajma masala</p>
+    <p class="t2" style="margin-top:2px">Step 4 of 7</p>
+    <div class="ck-prog" style="margin-top:12px" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="4" aria-label="Step 4 of 7"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+
+    <p class="ck-step" style="margin-top:32px">Drain the rajma. Add fresh water and boil again for 10 minutes.</p>
+
+    <div class="well ck-note" style="margin-top:24px">
+      <p class="fn c-pen">Kitchen edit for kidney health</p>
+      <p class="co c-pen w5" style="margin-top:2px">The second boil removes more potassium.</p>
+    </div>
+
+    <a class="btn2 xl" href="live-activity.dc.html" style="margin-top:24px"><i class="i i-timer s24 b"></i>Start 10-minute timer</a>
+  </div>
+</div>
+
+<div class="ck-bar">
+  <div class="ck-next" style="padding:14px 0 6px;border-top:1px solid var(--rule)">
+    <p class="fn c-ink2">Next, step 5</p>
+    <p class="co c-ink2" style="margin-top:2px">Heat 2 tbsp oil, add 1 tsp jeera, then the onions. Cook until golden.</p>
+  </div>
+  <div class="vs" style="align-items:center;gap:8px">
+    <span class="ck-hf" role="status" aria-label="Hands-free is on. Say next to go on."><span class="ck-mic"><i class="i i-mic s16 b"></i></span><span class="sub">Say “next” to go on</span></span>
+    <p class="fn c-ink2">Screen stays on while you cook</p>
+  </div>
+  <div class="hs g12">
+    <button class="btn2 xl grow"><i class="i i-chev-l s20 b"></i>Back</button>
+    <button class="btn xl grow">Next step<i class="i i-chev-r s20 b"></i></button>
+  </div>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

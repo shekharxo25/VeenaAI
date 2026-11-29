@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meal verdict screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E6B5C}a:hover{color:#14493F}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F5F7F3; color: #17201D; font-family: 'Noto Sans', system-ui, sans-serif; padding: 52px 20px 24px; display: flex; flex-direction: column; gap: 12px; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; height: 44px">
+    <a href="Scan.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; border: 1px solid #DCE3DE; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17201D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <div style="display: flex; flex-direction: column; margin-left: 4px"><span style="font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.1">Your thali</span><span style="font-size: 13px; color: #46534E">Dinner · 8:10 pm · Kamla Iyer</span></div>
+  </div>
+
+  <div style="background: #FFF1D6; border-radius: 20px; padding: 16px; display: flex; gap: 12px; align-items: flex-start">
+    <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9" fill="none" stroke="#B57A10" stroke-width="2.4"></circle><path d="M12 3 A9 9 0 0 1 12 21 Z" fill="#B57A10"></path></svg>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; color: #5E3D00">Limit this thali</div>
+      <div style="font-size: 15px; line-height: 1.45; color: #5E3D00">As served it takes potassium over today's limit. Skip the aloo and keep dal to half a katori, and it fits.</div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+      <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #E3E9E5; border-radius: 16px; padding: 8px 10px 8px 14px; height: 56px; box-sizing: border-box">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 600">{{it.name}}</span><span style="font-size: 13px; color: #46534E">{{it.note}}</span></div>
+        <span style="font-size: 13px; color: #4A3A8C; font-weight: 600; font-variant-numeric: tabular-nums">{{it.k}}</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 7px; border-radius: 999px; background: {{it.bg}}; color: {{it.fg}}; font-weight: 700; font-size: 13px">
+          <span style="width: 14px; height: 14px; border-radius: {{it.shape}}; background: {{it.icon}}"></span>{{it.verdict}}
+        </span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px"><span style="min-width: 28px; height: 26px; border-radius: 7px; background: #E8E4F6; color: #4A3A8C; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">K</span><span style="font-size: 15px; font-weight: 600; flex: 1">Potassium after this meal</span><span style="font-size: 13px; color: #46534E">limit 2,000 mg</span></div>
+    <div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 13px">
+      <span style="color: #46534E">As served</span>
+      <div style="height: 10px; border-radius: 999px; background: #EEF2EF; overflow: hidden; display: flex"><div style="width: 62%; background: #4A3A8C"></div><div style="width: 38%; background: repeating-linear-gradient(135deg, #B3261E 0 4px, #E5A39E 4px 8px)"></div></div>
+      <span style="font-weight: 700; color: #8C1D17; text-align: right; font-variant-numeric: tabular-nums">2,320</span>
+      <span style="color: #46534E">With the swap</span>
+      <div style="height: 10px; border-radius: 999px; background: #EEF2EF; overflow: hidden; display: flex"><div style="width: 62%; background: #4A3A8C"></div><div style="width: 26%; background: #8B7CC8"></div></div>
+      <span style="font-weight: 700; color: #1F5F36; text-align: right; font-variant-numeric: tabular-nums">1,765</span>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 10px; align-items: center; background: #FFFFFF; border: 1px solid #DCE3DE; border-radius: 20px; padding: 10px 14px 10px 8px">
+    <div style="width: 56px; height: 56px; border-radius: 50%; background: #FFF1D6; overflow: hidden; flex: none; display: flex; justify-content: center; align-items: flex-start"><dc-import name="Veena" mood="caution" size="{{av}}" hint-size="82px,89px"></dc-import></div>
+    <div style="font-size: 15px; line-height: 1.4">Lauki sabzi has a quarter of the potassium. There is some in your fridge from lunch.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px; margin-top: auto">
+    <button type="button" style="height: 56px; border: 0; border-radius: 999px; background: #1E6B5C; color: #FFFFFF; font-family: 'Noto Sans', sans-serif; font-size: 18px; font-weight: 600">Log with the swap</button>
+    <button type="button" style="height: 44px; border: 0; background: transparent; color: #1E6B5C; font-family: 'Noto Sans', sans-serif; font-size: 16px; font-weight: 600">Log as served</button>
+    <div style="font-size: 12px; color: #5E6B66; text-align: center">Values from IFCT 2017 · portions estimated, tap a dish to adjust</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const safe = { verdict: 'Safe', bg: '#E3F2E7', fg: '#1F5F36', icon: '#2F7D4A', shape: '50%' };
+    const limit = { verdict: 'Limit', bg: '#FFF1D6', fg: '#7A4F00', icon: '#B57A10', shape: '7px 0 0 7px' };
+    const avoid = { verdict: 'Parhez', bg: '#FBE5E3', fg: '#8C1D17', icon: '#B3261E', shape: '3px' };
+    return {
+      av: 82,
+      items: [
+        Object.assign({ name: 'Aloo sabzi', note: '1 katori · swap for lauki', k: 'K 540' }, avoid),
+        Object.assign({ name: 'Toor dal', note: 'Half katori, not a full one', k: 'K 300' }, limit),
+        Object.assign({ name: 'Roti', note: '2 medium', k: 'K 200' }, safe),
+        Object.assign({ name: 'Jeera rice', note: '1 katori', k: 'K 40' }, safe)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

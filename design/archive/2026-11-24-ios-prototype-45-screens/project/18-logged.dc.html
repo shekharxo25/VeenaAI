@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logged</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Anek+Devanagari:wght@400..700&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--steel:#ECEEEB;--paper:#FFFFFF;--ink:#17191A;--ink2:#555C59;--rule:#DCE0DD;--track:#E3E6E3;
+--blue:#2539A6;--blue-t:#E5E8F6;--go:#17804C;--go-g:#1E9A5C;--go-t:#DDF1E5;--less:#8F5300;--less-g:#E19A0C;--less-t:#FBEDCF;
+--skip:#B3261E;--skip-g:#DC3B2E;--skip-t:#FADFDB;--ask:#2539A6;--ask-t:#E5E8F6;
+--disp:'Anek Latin','Anek Devanagari',system-ui,sans-serif;--text:'Hind','Anek Devanagari',system-ui,sans-serif}
+html,body{margin:0;background:#C9CDCA;overflow-x:clip}
+*{box-sizing:border-box}
+.scr{width:390px;height:844px;overflow:hidden;position:relative;background:var(--steel);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.42;font-weight:400;-webkit-font-smoothing:antialiased}
+.scr.white{background:var(--paper)}
+.wrap{position:absolute;inset:0;padding:56px 16px 0;display:flex;flex-direction:column}
+h1,h2,h3,p{margin:0}
+.t1{font-family:var(--disp);font-stretch:87.5%;font-weight:700;font-size:34px;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+.t2{font-family:var(--disp);font-stretch:87.5%;font-weight:650;font-size:26px;line-height:1.12;letter-spacing:-.008em;text-wrap:balance}
+.t3{font-family:var(--disp);font-stretch:90%;font-weight:650;font-size:20px;line-height:1.2}
+.num{font-family:var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;font-weight:600}
+.hd{font-weight:600}
+.sub{font-size:15px;line-height:1.4;color:var(--ink2)}
+.fn{font-size:13px;line-height:1.38;color:var(--ink2)}
+.s2{color:var(--ink2)}
+.b{color:var(--blue)}
+p{text-wrap:pretty}
+.card{background:var(--paper);border-radius:20px}
+.grp{background:var(--paper);border-radius:16px;overflow:hidden}
+.gh{font-size:15px;font-weight:600;color:var(--ink2);margin:0 4px 6px}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;color:var(--ink);text-decoration:none}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--rule)}
+.row.i+.row::before,.row.i+.row.i::before{left:64px}
+.grow{flex:1;min-width:0}
+.wrap>*{flex-shrink:0}
+.tile{flex:none;width:36px;height:36px;border-radius:10px;background:var(--steel);display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--blue);color:#fff;font:600 17px/1 var(--text);text-decoration:none;border:0;padding:0 22px}
+.btn2{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:26px;background:var(--blue-t);color:var(--blue);font:600 17px/1 var(--text);text-decoration:none;border:0;padding:0 22px}
+.btn3{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;color:var(--blue);font:500 17px/1 var(--text);text-decoration:none;background:none;border:0}
+.sm{height:40px;border-radius:20px;font-size:15px;padding:0 16px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--steel);font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap}
+.nav{display:flex;align-items:center;justify-content:space-between;height:44px;margin:0 -8px}
+.nav .back{display:flex;align-items:center;gap:2px;min-width:44px;height:44px;color:var(--blue);text-decoration:none;font-size:17px;padding-right:8px}
+.nav .nt{position:absolute;left:96px;right:96px;text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circ{width:44px;height:44px;border-radius:22px;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;border:0}
+.seg{display:flex;background:#E0E3E0;border-radius:10px;padding:2px;gap:2px}
+.seg span{flex:1;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:15px;font-weight:500}
+.seg .on{background:var(--paper);box-shadow:0 1px 3px rgba(23,25,26,.14);font-weight:600}
+.sw{flex:none;width:51px;height:31px;border-radius:16px;background:#D5D9D6;position:relative}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.sw.on{background:var(--go-g)}.sw.on::after{left:22px}
+.bar{height:8px;border-radius:4px;background:var(--track);position:relative;overflow:hidden}
+.bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.dv{font-family:'Anek Devanagari','Hind',sans-serif}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabbar{position:absolute;left:16px;right:16px;bottom:22px;display:flex;gap:10px;align-items:center}
+.mat{background:rgba(252,253,252,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px rgba(23,25,26,.14),0 0 0 .5px rgba(23,25,26,.10)}
+@media (prefers-reduced-transparency:reduce){.mat{background:#fff;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</helmet>
+<main class="scr">
+
+<div class="wrap">
+  <header class="nav"><a class="back" href="09-today.dc.html"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Today</span></a><span style="width:44px"></span></header>
+  <div style="margin-top:10px"><svg width="56" height="56" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="var(--go-g)"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1 class="t1" style="margin-top:12px">Logged, with less rice</h1>
+  <p class="s2" style="margin-top:6px">One plate never decides the day. Here’s where today stands.</p>
+  <section class="card" style="margin-top:16px;padding:16px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>Carbs</span><span><span class="num" style="font-size:19px">118</span> <span class="s2" style="font-size:15px">of 180 g</span></span></div><div class="bar"><i style="width:66%;background:var(--go-g)"></i></div></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>Potassium</span><span><span class="num" style="font-size:19px">1,380</span> <span class="s2" style="font-size:15px">of 1,800 mg</span></span></div><div class="bar"><i style="width:77%;background:var(--less-g)"></i></div><span class="fn">420 mg left. Dinner from your plan fits.</span></div><div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span>Sodium</span><span><span class="num" style="font-size:19px">1,050</span> <span class="s2" style="font-size:15px">of 2,000 mg</span></span></div><div class="bar"><i style="width:52%;background:var(--go-g)"></i></div></div></section>
+  <section class="card" style="margin-top:12px;padding:16px;display:flex;gap:12px;align-items:center"><span class="tile" style="background:var(--go-t);color:var(--go)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M9.5 21l2.5-6 2.5 2.5V21M8 12l2.5-4.5 3 1 2.5 3.5M12 14.5l1-6"/></svg></span>
+    <p class="grow" style="font-size:16px">A 3-minute walk in the next hour helps after-meal sugar.</p><a href="18-logged.dc.html" class="btn2 sm" style="height:44px">Start</a></section>
+  <a href="10-diary.dc.html" class="btn" style="margin-top:auto;margin-bottom:34px">See today’s diary</a>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

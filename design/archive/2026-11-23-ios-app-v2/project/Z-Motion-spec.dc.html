@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion and materials spec</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.k{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:12px;color:#0B3B40;background:#E3F1EF;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.track{position:relative;height:14px;border-radius:7px;background:#EDEDF0}
+.ball{position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:5px;background:#0F5E63}
+.crit{animation:mv 2.4s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) infinite}
+.bnc{animation:mv 2.4s linear(0,0.0716,0.2274,0.4058,0.5728,0.7125,0.8203,0.8982,0.9508,0.9838,1.0026,1.0118,1.015,1.0147,1.0126,1.0099,1.0073,1.005,1.0032,1.0019,1) infinite;background:#C47A12}
+.press{animation:mv 2.4s cubic-bezier(.23,1,.32,1) infinite;background:#5B6BC0}
+@keyframes mv{0%,15%{transform:translateX(0)}55%,100%{transform:translateX(150px)}}
+th,td{text-align:left;padding:8px 10px;border-bottom:.5px solid rgba(60,60,67,.18);vertical-align:top}
+th{font-size:11px;font-weight:600;color:#5E6266;text-transform:uppercase;letter-spacing:.3px}
+@media (prefers-reduced-motion:reduce){.crit,.bnc,.press{animation:none;transform:translateX(150px)}}
+</style>
+</helmet>
+<main style="width:1280px;height:844px;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416;padding:36px 40px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto 1fr;gap:18px">
+  <header style="grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between">
+    <div><div style="font-size:13px;font-weight:600;color:#0F5E63;letter-spacing:.3px;text-transform:uppercase">VeenaAI for iOS 27 · v2</div><h1 style="margin:4px 0 0;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.4px">Motion, materials and accessibility</h1></div>
+    <p style="margin:0;max-width:430px;font-size:14px;line-height:20px;color:#5E6266">Every board in this canvas follows these rules. CSS values are the prototype; the SwiftUI column is what engineering ships.</p>
+  </header>
+
+  <section style="background:#FFFFFF;border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0">
+    <h2 style="margin:0;font-size:20px;font-weight:700">Springs</h2>
+    <table style="border-collapse:collapse;font-size:13px;line-height:18px">
+      <thead><tr><th>Name</th><th>SwiftUI</th><th>Used for</th><th style="width:170px">Feel</th></tr></thead>
+      <tbody>
+        <tr><td><b>Smooth</b><br><span style="color:#5E6266">no overshoot</span></td><td><span class="k">.smooth(duration: 0.35)</span></td><td>Navigation, sheets settling, segmented controls, accordions, meters, tab bar minimise</td><td><div class="track"><span class="ball crit"></span></div></td></tr>
+        <tr><td><b>Snappy</b><br><span style="color:#5E6266">damping 0.8</span></td><td><span class="k">.snappy(duration: 0.3)</span></td><td>Only where momentum exists: sheet release, detection boxes, swipe rows, check toggles, notification drop-in</td><td><div class="track"><span class="ball bnc"></span></div></td></tr>
+        <tr><td><b>Press</b><br><span style="color:#5E6266">100 ms</span></td><td><span class="k">.buttonStyle(.glass)</span></td><td>Scale 0.97 on touch-down, never on release</td><td><div class="track"><span class="ball press"></span></div></td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin:4px 0 0;font-size:15px;font-weight:700">Gesture rules</h3>
+    <ul style="margin:0;padding-left:18px;font-size:13px;line-height:19px;color:#3A3F42;display:flex;flex-direction:column;gap:4px">
+      <li>Sheets and swipe rows track the finger 1:1 with pointer capture; past an edge they rubber-band (<span class="k">0.55</span> constant).</li>
+      <li>On release, project velocity <span class="k">v/1000 × d/(1−d)</span>, d = 0.998, then pick the nearest detent and hand the velocity to the spring.</li>
+      <li>State changes use interruptible transitions, never keyframes. A second tap mid-animation reverses from where it is.</li>
+      <li>Serious screens (Skip, Urgent) use no bounce, no mascot motion and no celebration.</li>
+    </ul>
+  </section>
+
+  <section style="background:#FFFFFF;border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0">
+    <h2 style="margin:0;font-size:20px;font-weight:700">Materials</h2>
+    <div style="position:relative;height:200px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#E3F1EF,#FDEFD6)">
+      <div style="position:absolute;left:16px;right:16px;top:16px;height:82px;border-radius:18px;background:#FFFFFF;padding:10px 12px;box-sizing:border-box"><b style="font-size:13px">Content layer</b><div style="font-size:12px;color:#5E6266;margin-top:2px">Opaque white cards on #F2F2F7. Lists, charts, text. No blur.</div></div>
+      <div style="position:absolute;left:28px;right:28px;bottom:18px;height:70px;border-radius:35px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25);padding:12px 18px;box-sizing:border-box"><b style="font-size:13px">Glass layer</b><div style="font-size:12px;color:#3A3F42;margin-top:2px">Tab bar, accessory, toolbar buttons only.</div></div>
+    </div>
+    <ul style="margin:0;padding-left:18px;font-size:13px;line-height:19px;color:#3A3F42;display:flex;flex-direction:column;gap:4px">
+      <li>Glass is for controls that float over content: <span class="k">.glassEffect()</span>, <span class="k">GlassEffectContainer</span>.</li>
+      <li>Never glass on glass. Sheets over the camera are frosted opaque, not a second glass.</li>
+      <li>No dividers under bars: a scroll-edge blur appears only once content scrolls under (<span class="k">.scrollEdgeEffectStyle(.soft)</span>).</li>
+      <li>Entrances “materialise”: opacity, 0.9 scale and a 10 px blur resolve together.</li>
+      <li>Colour stays in content: peacock tint for actions, marigold only in the camera and Live Activity, verdict colours at 7:1 contrast.</li>
+    </ul>
+  </section>
+
+  <section style="background:#FFFFFF;border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0">
+    <h2 style="margin:0;font-size:20px;font-weight:700">Accessibility</h2>
+    <table style="border-collapse:collapse;font-size:13px;line-height:18px">
+      <tbody>
+        <tr><td style="width:118px"><b>Reduce Motion</b></td><td>Springs become 200 ms crossfades; sheets jump to detents; the cooking pager scrolls without easing; loops stop.</td></tr>
+        <tr><td><b>Reduce Transparency</b></td><td>Glass becomes solid #F9F9FB (light) or #2C2C2E (dark). Today has a toggle to preview it.</td></tr>
+        <tr><td><b>Dynamic Type</b></td><td>Every row reflows to Accessibility sizes. Today previews Default, Large and Accessibility.</td></tr>
+        <tr><td><b>VoiceOver</b></td><td>Verdict chips read as words, not colours. Charts carry a summary label; the scrub reads each result.</td></tr>
+        <tr><td><b>Language</b></td><td>Follows iPhone language; voice accepts mixed Hindi and English.</td></tr>
+      </tbody>
+    </table>
+    <h3 style="margin:4px 0 0;font-size:15px;font-weight:700">SwiftUI map</h3>
+    <table style="border-collapse:collapse;font-size:12.5px;line-height:17px">
+      <tbody>
+        <tr><td style="width:118px">Tabs and Scan</td><td><span class="k">TabView</span> + <span class="k">.tabViewBottomAccessory</span> + <span class="k">.tabBarMinimizeBehavior(.onScrollDown)</span></td></tr>
+        <tr><td>Verdict</td><td><span class="k">.sheet</span> with <span class="k">.presentationDetents([.medium, .large])</span></td></tr>
+        <tr><td>Camera, Urgent</td><td><span class="k">.fullScreenCover</span>; document scan via VisionKit</td></tr>
+        <tr><td>Settings, Review</td><td><span class="k">Form</span>, inset grouped</td></tr>
+        <tr><td>Lab result</td><td>Live Activity + Time Sensitive notification</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

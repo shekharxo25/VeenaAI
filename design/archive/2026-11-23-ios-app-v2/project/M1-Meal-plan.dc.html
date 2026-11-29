@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F5E63}a:hover{color:#0B3B40}
+.lg{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 .5px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(0,0,0,.07),0 8px 28px -10px rgba(0,0,0,.25)}
+.tap{transition:transform .1s ease-out}.tap:active{transform:scale(.97)}
+.row:active{background:#E5E5EA;transition:none}
+.sp{transition-duration:.5s;transition-timing-function:linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1)}
+.swap{animation:sw .4s ease both}@keyframes sw{from{opacity:0;filter:blur(5px);transform:scale(.98)}}
+.in{animation:in .5s linear(0,0.079,0.2365,0.4036,0.5516,0.6717,0.7644,0.8334,0.8836,0.9195,0.9447,0.9623,0.9745,0.9828,0.9884,0.9923,0.9948,0.9966,0.9977,0.9985,1) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.sp{transition-duration:0s}.swap{animation:none}.in{animation:fd .2s ease both}.tap:active{transform:none;opacity:.75}}
+@keyframes fd{from{opacity:0}}
+@media (prefers-reduced-transparency:reduce){.lg{background:#F9F9FB;-webkit-backdrop-filter:none;backdrop-filter:none}}
+</style>
+</helmet>
+<main style="width:390px;height:844px;position:relative;overflow:hidden;box-sizing:border-box;background:#F2F2F7;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;color:#111416">
+  <div onScroll="{{onScroll}}" style="position:absolute;inset:0;overflow-y:auto;padding:104px 16px 190px;box-sizing:border-box">
+    <h1 class="sp" style="margin:0 4px;font-size:34px;line-height:41px;font-weight:700;letter-spacing:.2px;transition-property:opacity;opacity:{{bigOp}}">Meals</h1>
+    <div role="tablist" aria-label="Day" style="margin-top:12px;position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0">
+      <span aria-hidden="true" class="sp" style="position:absolute;top:0;left:0;width:calc(100% / 7);height:64px;border-radius:18px;background:#0F5E63;transition-property:transform;transform:{{dayT}}"></span>
+      <sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+        <button type="button" role="tab" aria-selected="{{d.sel}}" aria-label="{{d.full}}" onClick="{{d.pick}}" style="position:relative;height:64px;border:0;background:transparent;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:{{d.c}};transition:color .2s ease"><span style="font-size:12px;font-weight:600;opacity:.8">{{d.w}}</span><span style="font-size:19px;font-weight:700;font-variant-numeric:tabular-nums">{{d.n}}</span></button>
+      </sc-for>
+    </div>
+    <div class="swap" data-d="{{day}}" style="margin-top:16px;background:#FFFFFF;border-radius:26px;padding:14px 16px;display:flex;gap:12px;align-items:center">
+      <span style="width:44px;height:44px;border-radius:22px;background:#FDEFD6;overflow:hidden;display:flex;justify-content:center;flex:none"><img src="/_blob/9e39437eddb807ee0963cfe13eb9b5a1" alt="" style="width:50px;height:54px;margin-top:3px"></span>
+      <span style="font-size:15px;line-height:21px">{{dayNote}}</span>
+    </div>
+    <sc-for list="{{meals}}" as="m" hint-placeholder-count="4">
+      <div>
+        <h2 style="margin:20px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px;display:flex;justify-content:space-between"><span>{{m.slot}}</span><span style="text-transform:none">{{m.time}}</span></h2>
+        <div style="background:#FFFFFF;border-radius:26px;overflow:hidden">
+          <a href="{{m.href}}" class="row" style="display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;color:#111416">
+            <span aria-hidden="true" style="width:52px;height:52px;border-radius:14px;flex:none;background:{{m.art}}"></span>
+            <span class="swap" data-k="{{m.key}}" style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">{{m.name}}</span><span style="font-size:13px;color:#5E6266">{{m.meta}}</span></span>
+            <span style="font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:10px;background:{{m.bg}};color:{{m.fg}}">{{m.tag}}</span>
+          </a>
+          <div style="display:flex;border-top:.5px solid rgba(60,60,67,.18)">
+            <button type="button" class="row" onClick="{{m.swap}}" style="flex:1;height:44px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:600;color:#0F5E63;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Swap</button>
+            <a href="{{m.href}}" class="row" style="flex:1;height:44px;border-left:.5px solid rgba(60,60,67,.18);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none">Recipe</a>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+    <h2 style="margin:20px 16px 7px;font-size:13px;font-weight:400;color:#5E6266;text-transform:uppercase;letter-spacing:.2px">This week</h2>
+    <div style="background:#FFFFFF;border-radius:26px;overflow:hidden">
+      <a href="M2-Diary.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;color:#111416;border-bottom:.5px solid rgba(60,60,67,.18)"><span style="width:30px;height:30px;border-radius:8px;background:#0F5E63;display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg></span><span style="flex:1;font-size:16px">Food diary</span><span style="font-size:15px;color:#5E6266">3 logged today</span><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="#B9BCC0" stroke-width="2" stroke-linecap="round"/></svg></a>
+      <a href="S6-Label.dc.html" class="row" style="display:flex;align-items:center;gap:12px;padding:12px 16px;text-decoration:none;color:#111416"><span style="width:30px;height:30px;border-radius:8px;background:#C47A12;display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2 11h10l2-8H7"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span><span style="flex:1;font-size:16px">Shopping list</span><span style="font-size:15px;color:#5E6266">9 items</span><svg width="8" height="13" viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="#B9BCC0" stroke-width="2" stroke-linecap="round"/></svg></a>
+    </div>
+  </div>
+  <div aria-hidden="true" class="sp" style="position:absolute;left:0;right:0;top:0;height:104px;pointer-events:none;background:linear-gradient(#F2F2F7 50%,rgba(242,242,247,0));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);transition-property:opacity;opacity:{{edge}}"></div>
+  <div style="position:absolute;left:16px;right:16px;top:52px;height:44px;display:flex;align-items:center;justify-content:center">
+    <span class="sp" style="font-size:17px;font-weight:600;transition-property:opacity;opacity:{{edge}}">Meals</span>
+    <a href="M2-Diary.dc.html" class="lg tap" aria-label="Food diary" style="position:absolute;right:0;top:0;width:44px;height:44px;border-radius:22px;display:grid;place-items:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#111416" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></a>
+  </div>
+  <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(180deg,rgba(242,242,247,0),rgba(242,242,247,.9) 70%)"></div>
+  <div class="lg" style="position:absolute;left:16px;right:16px;bottom:102px;height:54px;border-radius:27px;display:flex;align-items:center;gap:4px;padding:0 5px 0 6px;box-sizing:border-box">
+    <a href="S1-Camera.dc.html" class="tap" style="flex:1;height:44px;border-radius:22px;display:flex;align-items:center;gap:10px;padding:0 10px;text-decoration:none;color:#111416"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F5E63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="7.5" y="9" width="9" height="7" rx="1.6"/><circle cx="12" cy="12.5" r="1.8"/></svg><span style="font-size:17px;font-weight:600">Scan a meal</span></a>
+    <a href="V2-Voice.dc.html" class="tap" aria-label="Ask by voice" style="width:44px;height:44px;border-radius:22px;background:#0F5E63;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></a>
+  </div>
+  <nav aria-label="Tab bar" class="lg" style="position:absolute;left:16px;right:16px;bottom:30px;height:62px;border-radius:31px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;box-sizing:border-box">
+    <a href="T1-Today.dc.html" style="border-radius:27px;color:#3C3C43;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:600;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Today</a>
+    <a href="M1-Meal-plan.dc.html" aria-current="page" style="border-radius:27px;background:rgba(15,94,99,.12);color:#0F5E63;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:600;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>Meals</a>
+    <a href="H1-Health.dc.html" style="border-radius:27px;color:#3C3C43;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:600;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/><path d="M6.5 12h3l1.3-2.5 2 4.5 1.3-2h3"/></svg>Health</a>
+    <a href="F1-Family.dc.html" style="border-radius:27px;color:#3C3C43;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:600;text-decoration:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.5"/><path d="M16.2 14.4c2.6-.3 4.4 1.3 4.9 4.6"/></svg>Family</a>
+  </nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { day: 1, alt: {}, edge: 0 }; }
+  renderVals() {
+    const d = this.state.day, alt = this.state.alt;
+    const W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], N = [22, 23, 24, 25, 26, 27, 28];
+    const G = ['#DFF2E6', '#14563A'], C = ['#FCEBC8', '#6B3F00'];
+    const P = [
+      ['Breakfast', '8:00', [['Moong chilla, mint chutney', '22 g carbs · 14 g protein', 'Go', G, 'radial-gradient(circle at 40% 40%,#E8C46A,#B88A2E)'], ['Vegetable poha', '34 g carbs · 6 g protein', 'Go', G, 'radial-gradient(circle at 40% 40%,#F0D873,#C9A23A)']]],
+      ['Lunch', '13:00', [['Lauki chana dal, 2 phulka', '48 g carbs · leached lauki', 'Go', G, 'radial-gradient(circle at 40% 40%,#E3B35A,#A8742A)'], ['Rajma, half katori rice', 'Soak rajma overnight', 'Have less', C, 'radial-gradient(circle at 40% 40%,#B5532F,#7D3219)']]],
+      ['Snack', '16:30', [['Roasted chana, 20 g', 'Unsalted', 'Go', G, 'radial-gradient(circle at 40% 40%,#D9A65A,#9C6A28)'], ['Apple, half', 'Lower potassium fruit', 'Go', G, 'radial-gradient(circle at 40% 40%,#E06A5A,#A3382B)']]],
+      ['Dinner', '19:30', [['Tinda sabzi, 2 phulka, curd', '44 g carbs · light', 'Go', G, 'radial-gradient(circle at 40% 40%,#BFD27A,#7E9444)'], ['Paneer bhurji, 1 phulka', 'Paneer 60 g', 'Go', G, 'radial-gradient(circle at 40% 40%,#F2E6C8,#C9B27E)']]]
+    ];
+    const notes = ['Sunday is lighter. Arjun is cooking, so the plan uses what he picked.', 'Lunch is lower in potassium today while we wait for Thursday’s report.', 'Light day. Dinner before 8 helps her morning sugar.', 'Rajma night is moved to lunch so it can soak.', 'Report day. Fasting breakfast moves to 9:30.', 'Gathering at Meera’s. Veena will rank the menu when you are there.', 'Free day. Pick from her favourites.'];
+    const meals = P.map((m, i) => {
+      const a = alt[i] ? 1 : 0, x = m[2][(a + d) % 2];
+      return { slot: m[0], time: m[1], name: x[0], meta: x[1], tag: x[2], bg: x[3][0], fg: x[3][1], art: x[4], key: i + '-' + a + '-' + d, href: 'M3-Recipe.dc.html', swap: () => { const n = Object.assign({}, alt); n[i] = !n[i]; this.setState({ alt: n }); } };
+    });
+    return {
+      days: W.map((w, i) => ({ w, n: String(N[i]), full: w + ' ' + N[i] + ' November', sel: d === i ? 'true' : 'false', c: d === i ? '#FFFFFF' : '#111416', pick: () => this.setState({ day: i, alt: {} }) })),
+      dayT: 'translateX(' + (d * 100) + '%)', day: String(d), dayNote: notes[d], meals,
+      edge: String(this.state.edge), bigOp: this.state.edge ? '0' : '1',
+      onScroll: (e) => { const v = e.currentTarget.scrollTop > 36 ? 1 : 0; if (v !== this.state.edge) this.setState({ edge: v }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

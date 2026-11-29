@@ -1,0 +1,9 @@
+# Python and Node build leftovers from the design tools
+__pycache__/
+*.pyc
+node_modules/
+# Local renders (design/boards/tools/render.js writes here by default)
+shots/
+# OS
+.DS_Store
+Thumbs.db

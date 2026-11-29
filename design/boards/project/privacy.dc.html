@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Privacy and data</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.pv-where{padding:0;overflow:hidden}.pv-where .blk{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;color:var(--ink)!important}.pv-where .blk+.blk{border-top:1px solid var(--rule)}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="settings.dc.html" aria-label="Back to Settings"><i class="i i-chev-l s20 b"></i></a>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="lt">Privacy and data</h1>
+  </div>
+
+  <section class="card pv-where" style="margin-top:14px" aria-label="Where your information is kept">
+    <div class="blk">
+      <span class="tile"><i class="i i-lockshield s20"></i></span>
+      <span class="grow"><span class="hl" style="display:block">Stays on this iPhone</span><span class="sub c-ink2" style="display:block;margin-top:2px">Your meals, photos, lab results and medicines.</span></span>
+    </div>
+    <a class="blk" href="sharing.dc.html">
+      <span class="tile"><i class="i i-share s20"></i></span>
+      <span class="grow"><span class="hl" style="display:block">Leaves only when you share</span><span class="sub c-ink2" style="display:block;margin-top:2px">What Priya can see: meals, verdicts, alerts, lab results and medicines.</span></span>
+      <i class="i i-chev-r s16 chev" style="align-self:center"></i>
+    </a>
+  </section>
+
+  <h2 class="sh">Your data</h2>
+  <div class="grp">
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-export s20"></i></span>
+      <span class="t"><span class="bd">Export all data</span><span class="s">JSON and PDF, works offline</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+    <a class="r ti" href="sharing.dc.html">
+      <span class="tile"><i class="i i-clock s20"></i></span>
+      <span class="t"><span class="bd">Consent history</span><span class="s">Sharing with Priya since 2 November</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-person s20"></i></span>
+      <span class="t"><span class="bd">Grievance Officer</span><span class="s">Write from Help and feedback. Replies within 7 days, in English or Hindi.</span><span class="s">Under the DPDP Act, 2023</span></span>
+    </button>
+  </div>
+
+  <div class="grp" style="margin-top:24px">
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-trash s20"></i></span>
+      <span class="t bd">Delete account and data</span>
+    </button>
+  </div>
+  <p class="sf">VeenaAI counts which screens are used so the app can improve. These counts never include your meals, readings, lab values or medicines.</p>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>
