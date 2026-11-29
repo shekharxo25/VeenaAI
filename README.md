@@ -18,9 +18,9 @@ This repository holds the product design (stage 1 of the master prompt): the spe
 | `design/boards/renders/` | Every board rendered at 1x in light and dark (166 PNGs): reference images for the Swift build |
 | `design/boards/project/assets/` | The storyboard frames the capture board loads as uploaded images, with an id-to-frame manifest |
 | `design/fonts/` | Anek Latin and Anek Devanagari (variable TTFs) with their SIL Open Font License texts; the logo tools use them |
-| `design/archive/` | Earlier VeenaAI designs from before DESIGN.md v2: the first design system, iOS app v1 and v2, and the 45-screen prototype, exported from claude.ai with their images |
+| `design/archive/` | Earlier VeenaAI designs from before DESIGN.md v2, exported from claude.ai with their images: the first design system and its web page, iOS app v1 and v2, and the 45-screen prototype. See `design/archive/README.md` |
 | `docs/inputs/` | What the design was built from: the iOS master prompt, the FLOW, NOTIFY and STREAK briefs, the capture-transition reference video, and the two design skills used |
-| `docs/business/` | Business plan, investor concept document and the pre-seed page |
+| `docs/business/` | Business plan and investor concept document (Markdown and Word), and the pre-seed page. See `docs/README.md` |
 | `docs/research/` | Working analysis behind design decisions (the capture-transition frame study) |
 
 The interactive canvas (every board, press Play to click through) is at https://claude.ai/artifact/K3krDL6CwEvYGpfB3kBX3e. It is private until shared from its Share menu.
