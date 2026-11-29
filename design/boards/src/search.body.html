@@ -1,0 +1,49 @@
+<!--{"title":"Search dishes","w":390,"h":844,"style":".vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.se .home{z-index:90}.se .grp{background:var(--surface2)}.se .r{min-height:62px;padding:8px 16px}.se .vcol{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none}.se .vcol .fn{white-space:nowrap}.se .m{color:var(--ink);font-weight:500}.clr{width:28px;height:28px;margin-right:-6px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;position:relative}.clr::before{content:'';position:absolute;inset:5px;border-radius:9px;background:var(--ink3)}.clr i{position:relative;color:var(--surface)}.navttl{position:absolute;left:80px;right:80px;text-align:center;font:600 17px/22px var(--text)}"}-->
+<main class="scr se {{theme}}" style="background:#000">
+<!--sb:light-->
+<div class="behind" style="background:var(--ground);top:12px" aria-hidden="true"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Search dishes">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px;position:relative">
+    <a class="gbtn" href="log-sheet.dc.html" aria-label="Back to Check lunch"><i class="i i-chev-l s20 b"></i></a>
+    <h1 class="navttl">Search dishes</h1>
+    <span style="width:44px"></span>
+  </div>
+
+  <div class="px16" style="margin-top:10px">
+    <div class="field filled" role="search">
+      <i class="i i-search s18 c-ink2"></i>
+      <span class="grow">rajmah</span>
+      <button class="clr" aria-label="Clear search"><i class="i i-x s14 b"></i></button>
+    </div>
+    <p class="fn c-ink2" style="margin:8px 4px 0">Showing results for <span class="m">rajma</span></p>
+  </div>
+
+  <h2 class="sh" style="margin:20px 20px 8px">Dishes, at a typical portion</h2>
+  <div class="grp">
+    <a class="r" href="verdict-less.dc.html"><span class="t"><span class="bd">Rajma</span><span class="s">Also: <span class="m">rajmah</span>, <span lang="hi">राजमा</span>, kidney beans</span></span>
+      <span class="vcol"><span class="hs g4"><i class="vg vg-less s16"></i><span class="fn vw vw-less">Have less</span></span><span class="fn c-ink2">1 katori</span></span></a>
+    <a class="r" href="verdict-less.dc.html"><span class="t"><span class="bd">Rajma chawal</span><span class="s">Also: <span class="m">rajmah</span> chawal, <span lang="hi">राजमा चावल</span></span></span>
+      <span class="vcol"><span class="hs g4"><i class="vg vg-less s16"></i><span class="fn vw vw-less">Have less</span></span><span class="fn c-ink2">1 katori each</span></span></a>
+    <a class="r" href="verdict-less.dc.html"><span class="t"><span class="bd">Rajma masala</span><span class="s">Also: <span class="m">rajmah</span> curry, <span lang="hi">राजमा मसाला</span></span></span>
+      <span class="vcol"><span class="hs g4"><i class="vg vg-less s16"></i><span class="fn vw vw-less">Have less</span></span><span class="fn c-ink2">1 katori</span></span></a>
+    <button class="r" style="width:100%;text-align:left"><span class="t"><span class="bd">Rajma, boiled twice</span><span class="s">Also: <span lang="hi">दो बार उबला राजमा</span></span></span>
+      <span class="vcol"><span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span><span class="fn c-ink2">½ katori</span></span></button>
+  </div>
+
+  <h2 class="sh" style="margin:24px 20px 8px">Recent</h2>
+  <div class="grp">
+    <a class="r" href="verdict-go.dc.html"><i class="i i-clock s20 c-ink3"></i><span class="t"><span class="bd">Idli sambar</span><span class="s">2 idli, 1 katori sambar</span></span>
+      <span class="vcol"><span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span></span></a>
+    <button class="r" style="width:100%;text-align:left"><i class="i i-clock s20 c-ink3"></i><span class="t"><span class="bd">Roasted chana</span><span class="s">½ katori</span></span>
+      <span class="vcol"><span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span></span></button>
+  </div>
+
+  <div class="grp" style="margin-top:24px">
+    <button class="r" style="width:100%;text-align:left;min-height:52px"><i class="i i-plus s20 b c-pen"></i><span class="t bd c-pen">Add a new dish</span></button>
+  </div>
+  <p class="sf">Not listed? Add it once and VeenaAI checks it every time.</p>
+</section>
+<!--home-->
+</main>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicine: Telmisartan</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.sh{margin-top:20px}.vline{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:4px;font:400 15px/21px var(--text);color:var(--ink2)}.vline .vw{font-size:15px}.vline .vg{margin-left:2px}.r.fr{align-items:flex-start;padding:12px 16px}.r.fr .chev{align-self:center}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="medicines-list.dc.html" aria-label="Back to Medicines"><i class="i i-chev-l s20 b"></i></a>
+    <button class="gcap"><i class="i i-pencil s20"></i>Edit</button>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="t1">Telmisartan</h1>
+    <p class="sub c-ink2" style="margin-top:2px">Telma 40 mg, morning</p>
+  </div>
+
+  <h2 class="sh">What it's for</h2>
+  <section class="card" style="padding:14px 16px">
+    <!-- SAMPLE COPY: stands in for the clinically reviewed medicine file entry for telmisartan. Not clinical fact. -->
+    <p class="bd">Used for blood pressure and to protect the kidneys.</p>
+    <p class="fn c-ink2" style="margin-top:6px">From the VeenaAI medicine file. Clinically reviewed copy.</p>
+  </section>
+
+  <h2 class="sh">What to know about food</h2>
+  <div class="grp">
+    <a class="r fr" href="verdict-skip.dc.html" aria-label="Potassium salt substitutes, lite salt. VeenaAI shows Skip today.">
+      <span class="t">
+        <span class="bd">Potassium salt substitutes (lite salt)</span>
+        <span class="vline"><span>VeenaAI shows</span><i class="vg vg-skip s16"></i><span class="vw vw-skip">Skip today</span></span>
+      </span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <div class="r fr" aria-label="Very high-potassium meals, when your kidney budget is tight. VeenaAI shows Have less or Skip today.">
+      <span class="t">
+        <span class="bd">Very high-potassium meals, when your kidney budget is tight</span>
+        <span class="vline"><span>VeenaAI shows</span><i class="vg vg-less s16"></i><span class="vw vw-less">Have less</span><span>or</span><i class="vg vg-skip s16"></i><span class="vw vw-skip">Skip today</span></span>
+      </span>
+    </div>
+  </div>
+  <!-- SAMPLE COPY: reason line pending clinical review. -->
+  <p class="sf">Telmisartan can raise the potassium in your blood, so VeenaAI checks these on every meal.</p>
+
+  <h2 class="sh">Reminder</h2>
+  <div class="grp">
+    <div class="r">
+      <span class="t"><span class="num" style="font-size:20px;line-height:24px">8:00 AM</span><span class="s">Every morning</span></span>
+      <span class="tg on" role="switch" aria-checked="true" aria-label="Reminder at 8:00 AM"></span>
+    </div>
+    <div class="r ti">
+      <span class="tile"><i class="i i-check s20 b"></i></span>
+      <span class="t"><span class="bd">Taken today</span><span class="s">8:10 AM, marked from the reminder</span></span>
+    </div>
+  </div>
+  <p class="sf">Added by Priya on 2 November, from the prescription of 12 October.</p>
+  <p class="sf">VeenaAI never changes doses. Talk to your doctor before stopping or changing a medicine.</p>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

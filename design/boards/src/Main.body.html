@@ -1,0 +1,31 @@
+<!--{"title":"VeenaAI design v2","w":1440,"h":900,"style":".cv-left{position:absolute;left:64px;top:0;bottom:0;width:740px;display:flex;flex-direction:column;justify-content:center}.cv-lock{display:flex;align-items:center;gap:28px}.cv-lock svg{display:block;flex:none;border-radius:22px;box-shadow:0 0 0 1px var(--rule)}.cv-ai-l{display:block}.cv-ai-d{display:none}.scr.dark .cv-ai-l{display:none}.scr.dark .cv-ai-d{display:block}.cv-name{font:600 96px/96px var(--disp);font-stretch:90%;letter-spacing:-1.6px;margin-top:6px}.cv-sent{font:400 25px/36px var(--text);color:var(--ink);max-width:640px;margin-top:44px;text-wrap:pretty}.cv-sent span{color:var(--ink2)}.cv-verdicts{display:flex;gap:32px;margin-top:48px}.cv-verdicts li{display:flex;align-items:center;gap:12px;font:600 24px/28px var(--disp);font-stretch:90%;letter-spacing:-.2px;white-space:nowrap}.cv-ver{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);max-width:640px;display:flex;justify-content:space-between;font:500 17px/24px var(--text);color:var(--ink2)}.cv-ver a{font-weight:500}.cv-plate{position:absolute;right:64px;top:178px;width:560px;display:flex;flex-direction:column;align-items:center}.cv-pw{position:relative;width:520px;height:520px}.cv-pw svg{display:block}.cv-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}.cv-fig{font:600 72px/72px var(--disp);font-stretch:90%;letter-spacing:-1px;font-variant-numeric:tabular-nums}.cv-unit{font:500 22px/28px var(--text);color:var(--ink2);margin-top:4px}.cv-cap{font:400 19px/24px var(--text);color:var(--ink2)}.cv-pcap{font:400 15px/21px var(--text);color:var(--ink2);margin-top:22px;text-align:center}.cv-small{position:absolute;right:64px;bottom:40px;font:400 13px/18px var(--text);color:var(--ink3)}"}-->
+<main class="scr {{theme}}" style="width:1440px;height:900px">
+  <section class="cv-left" aria-label="VeenaAI">
+    <div class="cv-lock">
+      <span class="cv-ai-l"><!--gen:appicon {"size":96,"variant":"light","id":"cvai"}--></span><span class="cv-ai-d"><!--gen:appicon {"size":96,"variant":"dark","id":"cvad"}--></span>
+      <h1 class="cv-name">VeenaAI</h1>
+    </div>
+    <p class="cv-sent">The food tracker for people with more than one chronic illness. <span>Before you eat, it checks the meal against every condition and medicine you have, and gives one answer.</span></p>
+    <ul class="cv-verdicts" aria-label="The four answers">
+      <li><i class="vg vg-go s40"></i><span class="vw-go">Go ahead</span></li>
+      <li><i class="vg vg-less s40"></i><span class="vw-less">Have less</span></li>
+      <li><i class="vg vg-skip s40"></i><span class="vw-skip">Skip today</span></li>
+      <li><i class="vg vg-ask s40"></i><span class="vw-ask">Ask first</span></li>
+    </ul>
+    <p class="cv-ver"><span>iOS design v2, November 2026</span><a href="sys-colour.dc.html">The design system</a></p>
+  </section>
+
+  <figure class="cv-plate" aria-label="Kamla's plate before lunch">
+    <div class="cv-pw">
+      <!--gen:plate {"size":520,"id":"cvp","nameSize":16,"valSize":21,"label":"Kamla's plate before lunch. Carbs 74 of 180 grams. Sodium 640 of 1,500 milligrams. Fluid 0.7 of 1.5 litres. Protein 18 of 45 grams. Potassium 560 of 2,000 milligrams. 1,440 milligrams of potassium left today.","katoris":[{"name":"Carbs","val":"74 g","frac":0.41,"state":0},{"name":"Sodium","val":"640 mg","frac":0.43,"state":0},{"name":"Fluid","val":"0.7 L","frac":0.47,"state":0},{"name":"Protein","val":"18 g","frac":0.40,"state":0},{"name":"Potassium","val":"560 mg","frac":0.28,"state":0}]}-->
+      <div class="cv-mid" aria-hidden="true">
+        <span class="cv-fig">1,440</span>
+        <span class="cv-unit">mg potassium</span>
+        <span class="cv-cap">left today</span>
+      </div>
+    </div>
+    <figcaption class="cv-pcap">Kamla&rsquo;s plate before lunch: one katori for each nutrient her conditions watch.</figcaption>
+  </figure>
+
+  <p class="cv-small">All values are illustrative sample data.</p>
+</main>
