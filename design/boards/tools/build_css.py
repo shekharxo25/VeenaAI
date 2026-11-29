@@ -266,6 +266,11 @@ CSS = r"""
 .r .t{flex:1;min-width:0}
 .r .s{display:block;font:400 15px/21px var(--text);color:var(--ink2)}
 .r .v{color:var(--ink2);font:400 17px/22px var(--text);white-space:nowrap}
+.dish-t{width:40px;height:40px;border-radius:11px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:none}
+.dish .ds-food{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3;stroke-linejoin:round}
+.dish .ds-thin{fill:none;stroke:var(--ink2);stroke-width:.9;stroke-linecap:round;opacity:.85}
+.dish .ds-dot{fill:var(--ink2)}
+.dish .ds-line{fill:none;stroke:var(--ink2);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 .tile{width:32px;height:32px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
 .chev{color:var(--ink3);flex:none}
 
@@ -331,6 +336,7 @@ CSS = r"""
 @media (prefers-reduced-motion:reduce){
  .vgh .shg,.reveal{animation:fadeIn 200ms both}
  .vgh .sy{animation:none;stroke-dashoffset:0}
+ .rh-full{animation:fadeIn 200ms both}
  .scr *{transition-duration:0ms!important}
 }
 @media (prefers-reduced-transparency:reduce){
@@ -352,6 +358,10 @@ CSS = r"""
 .k-hi{fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round}.scr.dark .k-hi{stroke:rgba(255,255,255,.16)}
 .pl-lip{fill:none;stroke:#fff;stroke-width:1.2}.scr.dark .pl-lip{stroke:rgba(255,255,255,.07)}
 .pl-lathe{fill:none;stroke:var(--rule);stroke-width:.7;opacity:.8}
+.pl-spun{fill:none;stroke:var(--rule);stroke-width:.5;opacity:.55}
+.pl-glint{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;opacity:.95}.scr.dark .pl-glint{stroke:rgba(255,255,255,.22)}
+.pl-glint.warm{stroke:#FFF4E2}.scr.dark .pl-glint.warm{stroke:rgba(255,226,180,.24)}
+.pl-warm{fill:#F7E7CC;opacity:.32;filter:blur(10px)}.scr.dark .pl-warm{fill:#E8B56A;opacity:.07}
 .k-g{stroke-width:1.5;stroke-dasharray:2 2}.k-g.go,.k-g.ask{stroke:var(--ink2)}.k-g.less,.k-g.skip{stroke:var(--ink);stroke-width:2}
 .k-f0{fill:var(--broth)}.k-f1{fill:var(--brothNear)}.k-f2{fill:var(--brothOver)}
 .k-m0{stroke:none}.k-m1{stroke:var(--ink);stroke-width:2.5}.k-m2{stroke:var(--ink);stroke-width:2.5}
@@ -375,7 +385,8 @@ CSS = r"""
 @keyframes fillRise{from{transform:translateY(var(--from,0px))}to{transform:none}}
 
 /* rhythm bowls */
-.rh-full{fill:var(--ink2)}
+.rh-full{fill:var(--ink2);transform-box:fill-box;transform-origin:50% 0;animation:rhFill 420ms var(--ease) both}
+@keyframes rhFill{from{transform:scaleY(.05);opacity:.2}}
 .rh-empty{fill:none;stroke:var(--ruleStrong);stroke-width:1.5}
 .rh-rim{stroke:var(--ink2);stroke-width:1.5}
 .rh-rim-e{stroke:var(--ruleStrong);stroke-width:1.5}

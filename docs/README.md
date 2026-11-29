@@ -9,7 +9,7 @@
 | `NOTIFY.pdf` | Permissions and notifications brief (section 14) |
 | `STREAK.pdf` | Streak rules, rebuilt as Rhythm (section 15) |
 | `Scanning_and_Camera_Transition.mp4` | Reference for the capture-surface transition used for camera, photo, barcode and voice logging |
-| `skills/Frontend_Design.md`, `skills/Logo-Design-Skill.md` | The design skills supplied for the design and logo work |
+| `skills/Frontend_Design.md`, `skills/Logo-Design-Skill.md`, `skills/impeccable.md` | The design skills supplied for the design, logo and refinement passes |
 
 ## `business/`
 

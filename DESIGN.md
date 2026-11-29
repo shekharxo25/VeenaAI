@@ -384,6 +384,15 @@ The symbol is **व**, the first letter of वीणा, drawn as a katori hangi
 
 ---
 
+### 6.2 Dish sketches
+
+A food app that never shows food feels like a spreadsheet. Wherever a list row stands for something eaten, it carries a small sketch of the dish, drawn top-down like the plate and in the ballpoint world: graphite lines (`ink2`), the food's outline at 1.3 pt over a `surface` fill, details at 0.9 pt, on a 40 pt `surface2` tile (radius 11). Kamla recognises idli and sambar faster than she reads "2 idli, sambar, chai".
+
+- **Kinds (one per dish archetype):** idli with sambar; a katori of chana or other pulses (dots); rajma chawal (a rice mound beside a katori of beans); dal with rice; dal with roti; coconut water; a packet for anything scanned from a barcode or label. The engine maps each logged dish to its archetype. When it is unsure it shows the dal-with-rice sketch's katori alone, never a wrong dish.
+- **Where:** Logged today, Recent verdicts and Last check (Family and caregiver), Safer swaps, and "What used it" on a nutrient. The sketch is identification, not decoration. Verdict headers keep the photo the person took (or nothing).
+- **Never:** in serious mode headers (Skip today, Ask first, urgent help), and never coloured. Family and caregivers see the sketch, never the person's photo: photos stay on the iPhone.
+- **Drawing rules:** no faces. A curve inside a round shape reads as a smile at 40 pt, so highlights sit near the rim and liquids are shown with specks, not arcs.
+
 ## 7. Signature components
 
 ### 7.1 Verdict glyphs
@@ -443,6 +452,8 @@ Geometry (R = plate radius; plate diameter = min(available width − 32, 320)):
 - **Katoris:** up to five, spaced evenly around the plate starting at the top, the way katoris line the edge of a real thali: centres on a circle of 0.62R (0.56R for three or fewer), each of radius 0.24R (0.27R for three or fewer). Plate diameter 340 on a 390-point screen.
 - **Lathe ring:** one faint concentric circle at 0.37R in `rule`, like the spun lines on steel; it frames the centre.
 - **Centre:** the stamped figure (46, see `figure`), its unit and a caption that shows the sum ("1,440", "mg potassium", "left of 2,000 today"), centred as a block inside the clear area between the katoris. The katoris show what was eaten; the centre shows what is left of the deciding nutrient, and the caption makes the arithmetic visible. On an empty day the caption is just "left today".
+- **Spun lines:** two faint concentric hairlines at 0.80R and 0.845R (`rule`, 0.5 pt, 55 %), like lathe-turned steel.
+- **The light of the hour:** the thali catches the kitchen's light. A short glint (2.6 pt, 68° of arc) sits on the rim where the light falls, sweeping from the upper left at 7 am to the right by 7 pm. From 4 pm, evening tea, the glint warms and a soft warm reflection lies on the lit side of the bed. It is the only warm tone in the app, kept inside the steel, never on a katori, and plates under 200 pt omit it. It changes with the clock, not the theme: dark mode keeps it as a faint glint.
 - **Beaten rim:** a 1 pt white line at 0.962R, like the hammered edge of a steel thali; the bed takes a soft sheen from `surface` at its centre to `surface2` at the edge. Dark mode lowers both to a glint.
 
 Each katori:
@@ -840,6 +851,7 @@ Rules: quiet hours apply to everything except medicine reminders the person sche
 
 - **Where:** the evening Day summary (bottom group), the Week screen, a Rhythm detail screen, Settings (goal and reminder), and a caregiver's view only if the person shares it. **Never** on Today's plate, a verdict, a lab result, a medicine screen or urgent help.
 - **The row:** seven side-view katoris, Monday to Sunday (section 7.7). Counted days filled `ink2`, upcoming days outlined, paused days lidded.
+- **One quiet beat:** when the row appears, the counted katoris fill once, left to right (each 420 ms, 60 ms apart, all settled within 900 ms). It plays once per screen visit, never loops, and is the same whether the week is steady or quiet, so it rewards checking, not eating well. Reduce Motion: a 0.2 s fade.
 - **The words:** "Checked before eating on 4 of 5 days this week." Below: "Steady for 6 weeks." When the week's goal is met: "This week is steady." When a week is missed: "Last week was quieter. This week starts fresh." Never "You broke your streak", never "Don't lose it".
 - **Rhythm detail:** the current week, a 12-week history as rows of small katoris, the goal picker (3, 5, 7), Pause with dates, and the reminder switch. A footnote: "Rhythm counts checks, not what the verdict was. Checking a meal you then skip counts."
 - **Hindi:** नियम ("Checked before eating on 4 of 5 days" → "इस हफ़्ते 5 में से 4 दिन खाने से पहले जाँचा"), needs native review.

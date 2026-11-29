@@ -92,6 +92,22 @@ def plate(cfg):
     parts.append(f'<circle class="pl-bedline" cx="{c}" cy="{c}" r="{R*0.90:.1f}"/>')
     for lr in cfg.get('lathe', (0.37,)):
         parts.append(f'<circle class="pl-lathe" cx="{c}" cy="{c}" r="{R*lr:.1f}"/>')
+    for lr in (0.80, 0.845):   # spun lines near the rim, like lathe-turned steel
+        parts.append(f'<circle class="pl-spun" cx="{c}" cy="{c}" r="{R*lr:.1f}"/>')
+    # the thali catches the light of the hour: a glint on the rim where the light falls, warm at evening tea
+    hour = cfg.get('hour')
+    if hour is not None and size >= 200:
+        t = max(0.0, min(1.0, (hour - 7) / 12))          # 7 am .. 7 pm sweeps the light from upper left to the right
+        ang = math.radians(215 + t * 110)
+        span = math.radians(34)
+        rr = R * 0.962
+        x0, y0 = c + rr * math.cos(ang - span), c + rr * math.sin(ang - span)
+        x1, y1 = c + rr * math.cos(ang + span), c + rr * math.sin(ang + span)
+        warm = ' warm' if hour >= 16 else ''
+        parts.append(f'<path class="pl-glint{warm}" d="M{x0:.1f} {y0:.1f}A{rr:.1f} {rr:.1f} 0 0 1 {x1:.1f} {y1:.1f}"/>')
+        if warm:
+            gx, gy = c + R * 0.55 * math.cos(ang), c + R * 0.55 * math.sin(ang)
+            parts.append(f'<ellipse class="pl-warm" cx="{gx:.1f}" cy="{gy:.1f}" rx="{R*0.42:.1f}" ry="{R*0.30:.1f}" transform="rotate({math.degrees(ang)+90:.0f} {gx:.1f} {gy:.1f})"/>')
     start = -90.0
     for i, k in enumerate(ks):
         ang = math.radians(start + i * 360.0 / n)
@@ -171,7 +187,7 @@ def rhythm(cfg):
         top = 8
         bowl = f'M{x+1:.1f} {top:.1f}h{size-2:.1f}a{(size-2)/2:.1f} {bh:.1f} 0 0 1 -{size-2:.1f} 0z'
         if d == 'full':
-            parts.append(f'<path class="rh-full" d="{bowl}"/>')
+            parts.append(f'<path class="rh-full" d="{bowl}" style="animation-delay:{60 + i * 60}ms"/>')
         elif d == 'paused':
             parts.append(f'<path class="rh-empty" d="{bowl}"/>')
             parts.append(f'<path class="rh-lid" d="M{x+4:.1f} {top-4:.1f}h{size-8:.1f}M{x+size/2-3:.1f} {top-4:.1f}v-2.5h6v2.5"/>')
@@ -183,6 +199,57 @@ def rhythm(cfg):
         parts.append(f'<text x="{x+size/2:.1f}" y="{top+bh+18:.1f}" text-anchor="middle" style="fill:var(--ink2);font:{weight} 12px var(--text)">{labels[i]}</text>')
     parts.append('</svg>')
     return ''.join(parts)
+
+
+# ---- dish sketches: top-down, drawn in ballpoint graphite, the way a doctor sketches a plate on the prescription pad
+def _bowl(cx, cy, r, inner=True):
+    out = f'<circle class="ds-food" cx="{cx}" cy="{cy}" r="{r}"/>'
+    if inner:
+        out += f'<circle class="ds-thin" cx="{cx}" cy="{cy}" r="{r-2.6:.1f}"/>'
+    return out
+
+def _rice(x, y):
+    # an organic mound with a few grains
+    d = (f'M{x-9} {y+3}c-1-4 2-8 6-8.5c1.5-3 6-3.5 8.5-1c3-1 6.5 1.5 6 5c2.5 2 1.5 6.5-1.5 7.5'
+         f'c-2 2.5-6 3-8.5 1.5c-3 1.5-8 .5-10.5-4.5z')
+    grains = ''.join(f'<path class="ds-thin" d="M{x+a} {y+b}l{c} {e}"/>' for a, b, c, e in ((-4, -1, 1.6, -.8), (1, -4, 1.7, .5), (3, 1, 1.4, -1), (-1, 3, 1.6, .6)))
+    return f'<path class="ds-food" d="{d}"/>' + grains
+
+def dish(cfg):
+    """Dish sketch for meal rows. {"kind":"idli|chana|rajma|dalrice|dalroti|coconut|packet|katori","size":40}"""
+    k = cfg.get('kind', 'dalrice')
+    size = cfg.get('size', 40)
+    b = []
+    if k == 'idli':
+        b.append('<ellipse class="ds-food" cx="13.5" cy="15" rx="7.5" ry="7"/><path class="ds-thin" d="M8.6 13.2a5.6 5.6 0 0 1 3.4-3"/>')
+        b.append('<ellipse class="ds-food" cx="14.5" cy="27.5" rx="7.5" ry="7"/><path class="ds-thin" d="M9.6 25.7a5.6 5.6 0 0 1 3.4-3"/>')
+        b.append(_bowl(28, 21, 8.5) + '<circle class="ds-dot" cx="26.5" cy="20" r="1.1"/><circle class="ds-dot" cx="29.8" cy="22.6" r="1.1"/>')
+    elif k == 'chana':
+        b.append(_bowl(20, 20, 13))
+        for x, y in ((15.5, 16), (20.5, 14.5), (25, 17), (16.5, 21.5), (21.5, 20.5), (25.5, 22.5), (19, 25.5), (23.5, 26)):
+            b.append(f'<circle class="ds-dot" cx="{x}" cy="{y}" r="1.7"/>')
+    elif k == 'rajma':
+        b.append(_rice(14, 23))
+        b.append(_bowl(27.5, 16.5, 9))
+        for x, y, a in ((25.5, 15.5, -30), (29, 17.5, 20), (26.8, 19.2, 60)):
+            b.append(f'<ellipse class="ds-dot" cx="{x}" cy="{y}" rx="1.9" ry="1.1" transform="rotate({a} {x} {y})"/>')
+    elif k == 'dalrice':
+        b.append(_rice(14, 23))
+        b.append(_bowl(27.5, 16.5, 9) + '<circle class="ds-dot" cx="26" cy="15.5" r="1"/><circle class="ds-dot" cx="29.3" cy="17.8" r="1"/>')
+    elif k == 'dalroti':
+        b.append('<circle class="ds-food" cx="15" cy="22" r="10.5"/>')
+        for x, y in ((11.5, 19), (17.5, 25.5), (13, 26), (18.5, 18.5)):
+            b.append(f'<circle class="ds-dot" cx="{x}" cy="{y}" r=".9"/>')
+        b.append(_bowl(28.5, 15, 7.5) + '<circle class="ds-dot" cx="27.2" cy="14.2" r=".95"/><circle class="ds-dot" cx="30" cy="16.2" r=".95"/>')
+    elif k == 'coconut':
+        b.append('<circle class="ds-food" cx="19" cy="21" r="11.5"/><circle class="ds-thin" cx="19" cy="21" r="5.5"/>')
+        b.append('<path class="ds-line" d="M20.5 20l8-11.5l3.5 1"/>')
+    elif k == 'katori':   # the engine is unsure of the dish: a plain katori, never a wrong dish
+        b.append(_bowl(20, 20, 12.5) + '<circle class="ds-dot" cx="18" cy="19" r="1"/><circle class="ds-dot" cx="22" cy="21.5" r="1"/>')
+    elif k == 'packet':
+        b.append('<path class="ds-food" d="M11 12.5l2-2l2 2l2-2l2 2l2-2l2 2l2-2l2 2l2-2l1 1V31a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z"/>')
+        b.append('<rect class="ds-thin" x="15" y="18" width="10" height="8" rx="1.5"/>')
+    return (f'<svg class="dish" width="{size}" height="{size}" viewBox="0 0 40 40" aria-hidden="true">' + ''.join(b) + '</svg>')
 
 VA_MAIN = [('M22 42H234V66H22Z', 'nonzero'), ('M174 42H199V211H174Z', 'nonzero'), ('M22.00 86.00A82 128 0 0 0 186.00 86.00Z M47.29 107.00H160.71A58 100 0 0 1 148.57 150.00H59.43A58 100 0 0 1 47.29 107.00Z', 'evenodd')]
 VA_REV = [('M22 42H234V65H22Z', 'nonzero'), ('M174.5 42H198.5V211H174.5Z', 'nonzero'), ('M22.00 86.00A82 128 0 0 0 186.00 86.00Z M46.17 106.00H161.83A59 101 0 0 1 149.64 150.00H58.36A59 101 0 0 1 46.17 106.00Z', 'evenodd')]
@@ -207,5 +274,5 @@ def logo(cfg):
     return re.sub(r'<title>[^<]*</title>', '', svg)
 
 if __name__ == '__main__':
-    fn = {'plate': plate, 'glyph': glyph, 'ghost': ghost, 'rhythm': rhythm, 'appicon': appicon, 'logo': logo}[sys.argv[1]]
+    fn = {'plate': plate, 'glyph': glyph, 'ghost': ghost, 'rhythm': rhythm, 'appicon': appicon, 'logo': logo, 'dish': dish}[sys.argv[1]]
     print(fn(json.loads(sys.argv[2])))
