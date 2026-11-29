@@ -146,7 +146,7 @@ CSS = r"""
  --pen:#2539A6;--penDeep:#18246F;--onPen:#FFFFFF;--penWash:rgba(37,57,166,.10);
  --go:#16794A;--goFill:#1E9A5C;--less:#8F5300;--lessFill:#E19A0C;--skip:#B3261E;--skipFill:#DC3B2E;--ask:#555C59;
  --onGo:#FFFFFF;--onLess:#17191A;--onSkip:#FFFFFF;--onAsk:#FFFFFF;
- --broth:rgba(23,25,26,.12);--brothNear:rgba(23,25,26,.20);--brothOver:rgba(23,25,26,.30);--sos:#D70015;--recDot:#FF3B30;
+ --broth:rgba(23,25,26,.15);--brothNear:rgba(23,25,26,.20);--brothOver:rgba(23,25,26,.30);--sos:#D70015;--recDot:#FF3B30;
  --plateRim:#DADEDA;--plateHi:#FAFBFA;--plateEdge:#C4CAC6;--bowl:#EDEFEC;
  --fillSeg:rgba(118,124,121,.14);--fillTog:rgba(118,124,121,.22);--tabSel:rgba(118,124,121,.15);
  --glass:rgba(250,251,250,.80);--glassEdge:0 0 0 .5px rgba(23,25,26,.10),0 8px 28px rgba(23,25,26,.10);
@@ -340,7 +340,9 @@ CSS = r"""
 /* plate + katori (classes used by the generated inline SVG) */
 .pl-rim{fill:url(#plRim)}
 .pl-edge{fill:none;stroke:var(--plateEdge);stroke-width:1}
-.pl-bed{fill:var(--surface)}
+.pl-bed{fill:url(#plBed)}
+.stop-s{stop-color:var(--surface)}.stop-w{stop-color:var(--bowl)}
+.pl-beat{fill:none;stroke:#fff;stroke-width:1;opacity:.9}.scr.dark .pl-beat{stroke:rgba(255,255,255,.09)}
 .pl-bedline{fill:none;stroke:var(--rule);stroke-width:1}
 .k-rim{fill:var(--plateHi);stroke:var(--plateEdge);stroke-width:1.5}
 .k-rim.over{stroke:var(--ink);stroke-width:2.5}
@@ -352,10 +354,18 @@ CSS = r"""
 .pl-lathe{fill:none;stroke:var(--rule);stroke-width:.7;opacity:.8}
 .k-g{stroke-width:1.5;stroke-dasharray:2 2}.k-g.go,.k-g.ask{stroke:var(--ink2)}.k-g.less,.k-g.skip{stroke:var(--ink);stroke-width:2}
 .k-f0{fill:var(--broth)}.k-f1{fill:var(--brothNear)}.k-f2{fill:var(--brothOver)}
-.k-m0{stroke:var(--ink2);stroke-width:1.75}.k-m1{stroke:var(--ink);stroke-width:2.5}.k-m2{stroke:var(--ink);stroke-width:2.5}
-.k-name{fill:var(--ink2);font:500 12px var(--text)}
+.k-m0{stroke:none}.k-m1{stroke:var(--ink);stroke-width:2.5}.k-m2{stroke:var(--ink);stroke-width:2.5}
+.k-name{fill:var(--ink2);font:500 12px var(--text);paint-order:stroke;stroke:var(--bowl);stroke-width:3.5px;stroke-linejoin:round}
+.k-name.on{fill:var(--ink);stroke:none}.k-name.out{stroke:none}.k-name.dec{fill:var(--ink);font-weight:600}
+.k-tag{fill:var(--plateHi);stroke:var(--plateEdge);stroke-width:.75}
 .k-val{fill:var(--ink);font:600 15px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums}
-.p-fig{fill:var(--ink);font:600 40px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.p-fig{fill:var(--ink);font:650 46px var(--disp);font-stretch:75%;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.k-val.dec{font-weight:700}
+/* stamped figures: the one typographic signature, used only for hero numbers */
+.fig{font-family:var(--disp);font-weight:650;font-stretch:75%;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.2px;color:var(--ink)}
+.fig-u{font:500 15px/1.2 var(--text);color:var(--ink2)}
+.room{display:flex;align-items:baseline;gap:6px;margin-top:6px}.room .fig{font-size:44px}
+.room-rest{margin-top:6px;font-size:15px;line-height:1.35;color:var(--ink2)}
 .p-unit{fill:var(--ink2);font:500 15px var(--text)}
 .p-cap{fill:var(--ink2);font:400 13px var(--text)}
 .hatch line{stroke-width:1.25}

@@ -236,6 +236,7 @@ Every style maps to a `Font.TextStyle` with `relativeTo:` so it scales to AX5. N
 | `footnote` | 13 / 18 | Hind 400 | .footnote | 0 | Sources, edit captions |
 | `caption` | 12 / 16 | Hind 500 | .caption | +0.1 | The floor. Katori labels, chart axes |
 | `number` | inherits size | Anek 500, tnum | inherits | 0 | Every value with a unit |
+| `figure` | 40 to 52 | Anek 650, width 75 %, tnum | .largeTitle ×1.2 | −0.2 | The stamped figure: hero numbers only (plate centre, room left for the next meal, nutrient detail, a lab result). Unit beside it in Hind 500, 15, `ink2` |
 
 Hindi: Anek Devanagari and Hind at the same point sizes, line height ×1.2 (body 17 / 30). Test every screen in Hindi at AX3 and fix clipping; `Text` never gets `lineLimit(1)` on Hindi strings without a `minimumScaleFactor` floor of 0.9 and a tested fallback layout.
 
@@ -441,21 +442,23 @@ Geometry (R = plate radius; plate diameter = min(available width − 32, 320)):
 - **Bed:** circle 0.90R, `surface` fill, a 1 pt inner hairline at 0.90R in `rule`.
 - **Katoris:** up to five, spaced evenly around the plate starting at the top, the way katoris line the edge of a real thali: centres on a circle of 0.62R (0.56R for three or fewer), each of radius 0.24R (0.27R for three or fewer). Plate diameter 340 on a 390-point screen.
 - **Lathe ring:** one faint concentric circle at 0.37R in `rule`, like the spun lines on steel; it frames the centre.
-- **Centre:** the figure, its unit and a short caption ("900", "mg potassium", "left today"), centred as a block inside the clear area between the katoris.
+- **Centre:** the stamped figure (46, see `figure`), its unit and a caption that shows the sum ("1,440", "mg potassium", "left of 2,000 today"), centred as a block inside the clear area between the katoris. The katoris show what was eaten; the centre shows what is left of the deciding nutrient, and the caption makes the arithmetic visible. On an empty day the caption is just "left today".
+- **Beaten rim:** a 1 pt white line at 0.962R, like the hammered edge of a steel thali; the bed takes a soft sheen from `surface` at its centre to `surface2` at the edge. Dark mode lowers both to a glint.
 
 Each katori:
 - Rim: circle, `surface` fill, 1.5 pt edge in `rule`, a thin highlight on its upper left.
 - Bowl: circle at rim − 3 pt, `surface2` fill.
 - Fill: a rectangle clipped to the bowl, rising from the bottom to the share of today's budget used, capped visually at 100 % (over budget shows as a full bowl plus the over state).
-- Meniscus: a 1.75 pt line at the fill's top edge, broken around the labels so text never sits on a line.
-- Label: nutrient name (caption, `ink2`) above the centre, amount used (Anek 600, 15, `ink`) below it.
+- Surface: in the normal state the fill's own edge marks the level, with no line (a line at label height read as a strike-through). Near and over add the 2.5 pt `ink` line.
+- Label: nutrient name (caption, `ink2`, haloed in the bowl colour so the surface never cuts it; `ink` when the fill covers it) above the centre; amount used (Anek 600, 15, `ink`) on a steel tag below it, a pill in `plateHi` with a 0.75 pt `plateEdge` edge, so it reads at any fill level.
+- The deciding nutrient's name is set in `ink` 600, so the katori the centre figure talks about is the one that stands out.
 - Physicality: a soft contact shadow under each katori (ink at 7 %, 1.6 pt down), a white highlight arc on the upper-left of its lip, and a white inner lip line on the plate rim. Dark mode lowers each to a faint glint.
 
 **Near is judged against the meals still to come.** A katori turns near when what is left today is less than the allowances of the usual meals still ahead (so 85 % at 1 PM is near, while 90 % at 9:30 PM after dinner is simply a day that landed on target). After the last usual meal, only the over state shows. The engine owns this calculation; the plate only draws it.
 
 | State | Fill | Meniscus | Rim | Text cue (under the plate) |
 |---|---|---|---|---|
-| Not near (enough left for the meals ahead) | `broth` | `ink2` | `rule` | none |
+| Not near (enough left for the meals ahead) | `broth` | none (the fill edge) | `rule` | none |
 | Near (less left than the meals ahead need) | `brothNear` (darker grey) | `ink`, 2.5 pt | `rule` | "Potassium is near today's limit." |
 | Over 100 % | `brothOver` (darkest grey) | `ink`, 2.5 pt | `ink` 2.5 pt | "Potassium is over today's limit." |
 | No budget yet | empty bowl | none | `rule` dashed | "Add a lab report to set this." |
@@ -468,7 +471,7 @@ Performance: the plate redraws only when the day's totals change; katori fill an
 
 ### 7.3 Ghost portion
 
-On the verdict screen and in swaps, a row of mini katoris (one per tracked nutrient) shows today's fill plus what this meal would add, drawn as a **ballpoint hatch**: 45° lines, 1.25 pt, 5 pt apart, clipped to the band between the current level and the projected level, topped by a dashed line. The hatch is always grey: `ink2` for nutrients within 80 % of the meal allowance, and a heavier `ink` hatch (1.6 pt) for the nutrient that decides the verdict, so it stands out without any colour or legend. If the projection passes 100 %, the hatch continues to the rim and the rim takes the over state. When the person taps Log it, the hatch turns into solid fill with one `.smooth` spring (section 9.4). This makes "what will this do to my day" visible before eating, which no text can do as fast.
+On the verdict screen and in swaps, a row of mini katoris (one per tracked nutrient) shows today's fill plus what this meal would add, drawn as a **ballpoint hatch**: 45° lines, 1.25 pt, 5 pt apart, clipped to the band between the current level and the projected level, topped by a dashed line. The hatch is always grey: `ink2` for nutrients within 80 % of the meal allowance, and a heavier `ink` hatch (1.6 pt) for the nutrient that decides the verdict, so it stands out without any colour or legend. That nutrient also leads the row and its name and added amount are set in `ink` 600: order and weight say which number decides before the eye reads the labels. On a Go ahead verdict nothing decides, so the row keeps its standard order. If the projection passes 100 %, the hatch continues to the rim and the rim takes the over state. When the person taps Log it, the hatch turns into solid fill with one `.smooth` spring (section 9.4). This makes "what will this do to my day" visible before eating, which no text can do as fast.
 
 ### 7.4 Recipe card
 
@@ -897,7 +900,7 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 ### B. Today
 
-**B11. Today** (11). The home. Content, top to bottom: large title "Today" with the date beneath and the person avatar at the right of the title row (as Apple Health does); the plate card (plate, a one-line state cue when a katori is near or over, and a provenance row "Budgets set from your report of 9 November"); the next meal card ("Room for lunch", "around 1:15 PM", and the room left for that meal for the three nutrients that matter most, no button of its own); "Logged today" grouped list of meal rows with verdict glyphs; "Medicines" group with due doses and Mark taken; at most one insight row ("Potassium was 5.2 on 9 Nov. Today's budget comes from that report."); the Check a meal accessory and tab bar. Empty (first day): empty plate, "Nothing logged yet today. Check your first meal and the plate fills as you go." Offline: banner. Error: never blocks; a failed sync shows on Family, not here. A11y: plate as list; next-meal card's numbers read as a sentence; the accessory reads "Check a meal for Kamla".
+**B11. Today** (11). The home. Content, top to bottom: large title "Today" with the date beneath and the person avatar at the right of the title row (as Apple Health does); the plate card (plate, a one-line state cue when a katori is near or over, and a provenance row "Budgets set from your report of 9 November"); the next meal card ("Room for lunch", "around 1:15 PM"; the deciding nutrient's room as a stamped figure with its unit, "600 mg potassium", and the other two that matter on one quiet line beneath, "70 g carbs · 700 mg sodium"; no button of its own. Not three equal stat columns: the hierarchy says which number decides); "Logged today" grouped list of meal rows with verdict glyphs; "Medicines" group with due doses and Mark taken; at most one insight row ("Potassium was 5.2 on 9 Nov. Today's budget comes from that report."); the Check a meal accessory and tab bar. Empty (first day): empty plate, "Nothing logged yet today. Check your first meal and the plate fills as you go." Offline: banner. Error: never blocks; a failed sync shows on Family, not here. A11y: plate as list; next-meal card's numbers read as a sentence; the accessory reads "Check a meal for Kamla".
 
 **B12. Nutrient detail** (12). One katori opened: the large figure ("380 mg left") with "1,620 of 2,000 mg used"; the range band if a lab applies ("Blood potassium 5.2 on 9 Nov, range 3.5 to 5.0"); "What used it" list (meals with amounts); "Why 2,000 mg" with source and setter in pen; "Foods with room today" as gentle suggestions (from the same cuisine). Empty: "Nothing has used potassium yet today."
 
