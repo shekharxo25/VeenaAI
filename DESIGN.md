@@ -71,9 +71,10 @@ All nutrient values, lab values, limits and medicine rules shown in this file an
 1. **Contrast fixes.** Four tokens failed WCAG AA in the brief's palette. Changed values are in section 3.2 with before and after ratios: `ink3` light #7C8380 → #666D6A, `ink3` dark #7E8682 → #8B938F, `go` text light #17804C → #16794A, and a new `onPen` token (dark mode labels on pen are #121413 because white on #8DA0FF is 2.44:1).
 2. **Verdict glyph symbols.** White symbols fail 3:1 on the amber Have less fill, so the minus is drawn in ink and the glyph gets a 1.5-point edge in its text colour, the way amber road signs carry black symbols. In dark mode every symbol is #121413.
 3. **Onboarding order.** One screen added (a first check, screen A4) and HealthKit moved from onboarding to the moment someone opens Readings or taps Connect Apple Health. Reason: FLOW's "give before you ask" and NOTIFY's "ask when they need it". All ten briefed screens remain.
-4. **Plans placement.** FLOW says show the price right after the first win; the brief says never on clinical screens or during a check. Resolution: one plans screen at the end of first run, after the personalised budgets (a win that is not a verdict), with "Continue with Free" given equal weight. Never adjacent to a verdict.
-5. **Streaks.** The brief bans streaks; the STREAK carousel and your note ask for one. Resolution: Rhythm (section 15). It passes the STREAK filter, counts checking rather than eating well, never appears on a clinical screen, and ships behind `FeatureFlags.rhythm` for half of new users.
-6. **Check a meal button.** Implemented as the tab bar's bottom accessory on iOS 26 and later (a full-width labelled button above the tabs), with a floating labelled button as the iOS 17 to 25 fallback. Its label names the person being checked for ("Check a meal for Mummy" in caregiver mode).
+4. **Dark pen.** #8DA0FF read as lavender on the warm-black ground; it is now #86A8FF (hue 223°), with better contrast.
+5. **Plans placement.** FLOW says show the price right after the first win; the brief says never on clinical screens or during a check. Resolution: one plans screen at the end of first run, after the personalised budgets (a win that is not a verdict), with "Continue with Free" given equal weight. Never adjacent to a verdict.
+6. **Streaks.** The brief bans streaks; the STREAK carousel and your note ask for one. Resolution: Rhythm (section 15). It passes the STREAK filter, counts checking rather than eating well, never appears on a clinical screen, and ships behind `FeatureFlags.rhythm` for half of new users.
+7. **Check a meal button.** Implemented as the tab bar's bottom accessory on iOS 26 and later (a full-width labelled button above the tabs), with a floating labelled button as the iOS 17 to 25 fallback. Its label names the person being checked for ("Check a meal for Mummy" in caregiver mode).
 
 ---
 
@@ -128,8 +129,8 @@ Defined in `DesignSystem/Resources/Colors.xcassets` with Any and Dark appearance
 | `ink2` | #555C59 | #A7AEAA | Secondary text |
 | `ink3` | **#666D6A** | **#8B938F** | Tertiary text, placeholders, disabled labels |
 | `rule` | #DCE0DD | #2E3331 | Hairlines and separators (decorative) |
-| `pen` | #2539A6 | #8DA0FF | The one accent: primary actions, selection, links, kitchen edits, clinician targets |
-| `penDeep` | #18246F | #C9D2FF | Pressed state for pen, the deep band behind the Welcome plate |
+| `pen` | #2539A6 | #86A8FF | The one accent: primary actions, selection, links, kitchen edits, clinician targets |
+| `penDeep` | #18246F | #C9D6FF | Pressed state for pen, the deep band behind the Welcome plate |
 | `onPen` | #FFFFFF | **#121413** | Labels and symbols on a pen fill |
 | `penWash` | pen at 10 % | pen at 18 % | Selected row fill, focus ring halo, secondary button fill |
 | `go` | **#16794A** | #5FD39A | Go ahead text |
@@ -174,12 +175,12 @@ Dark mode, text on background:
 | ink | 16.62 | 14.92 | 13.23 |
 | ink2 | 8.17 | 7.34 | 6.50 |
 | ink3 (was #7E8682: 4.45 on surface, 3.94 on surface2, failed) | 5.87 | 5.27 | 4.67 |
-| pen | 7.58 | 6.81 | 6.03 |
+| pen (#86A8FF; was #8DA0FF, moved from hue 230° to 223° so it reads blue, not lavender) | 7.98 | 7.17 | 6.35 |
 | go | 9.93 | 8.92 | 7.90 |
 | less | 10.51 | 9.44 | 8.37 |
 | skip | 8.10 | 7.28 | 6.45 |
 | ask | 8.17 | 7.34 | 6.50 |
-| onPen (#121413) on pen (white was 2.44, failed) | 7.58 | | |
+| onPen (#121413) on pen (white was 2.44, failed) | 7.98 | | |
 
 Verdict glyphs (symbol on fill, fill against its background):
 
@@ -435,7 +436,7 @@ Performance: the plate redraws only when the day's totals change; katori fill an
 
 ### 7.3 Ghost portion
 
-On the verdict screen and in swaps, a row of mini katoris (one per tracked nutrient) shows today's fill plus what this meal would add, drawn as a **ballpoint hatch**: 45° lines, 1.25 pt, 5 pt apart, clipped to the band between the current level and the projected level, topped by a dashed line. The hatch is `ink2` for nutrients that stay under 80 % after the meal, `less` for those that land between 80 and 100 %, and `skip` for those that go over, so the deciding nutrient stands out without a legend. If the projection passes 100 %, the hatch continues to the rim and the rim takes the over state. When the person taps Log it, the hatch turns into solid fill with one `.smooth` spring (section 9.4). This makes "what will this do to my day" visible before eating, which no text can do as fast.
+On the verdict screen and in swaps, a row of mini katoris (one per tracked nutrient) shows today's fill plus what this meal would add, drawn as a **ballpoint hatch**: 45° lines, 1.25 pt, 5 pt apart, clipped to the band between the current level and the projected level, topped by a dashed line. The hatch takes the colour of that nutrient's result for this meal: `ink2` within 80 % of the meal allowance, `less` up to 100 %, `skip` above. So the nutrient that decided the verdict stands out without a legend, even when the day as a whole has room. If the projection passes 100 %, the hatch continues to the rim and the rim takes the over state. When the person taps Log it, the hatch turns into solid fill with one `.smooth` spring (section 9.4). This makes "what will this do to my day" visible before eating, which no text can do as fast.
 
 ### 7.4 Recipe card
 
@@ -487,7 +488,7 @@ Button labels are verbs first: "Check my lunch", "Log it", "Use this swap", "Ask
 - **Standard row:** 52 min height, 16 horizontal padding, optional 32-point leading symbol tile (`surface2`, radius 8, symbol in `ink`), title in `body`, secondary line in `subheadline` `ink2`, trailing value or chevron.
 - **Meal row:** time and meal name ("Lunch, 1:05 PM"), items in `subheadline`, trailing 16-point verdict glyph plus the verdict word in `footnote` in its text colour.
 - **Medicine row:** generic name with brand in `ink2` ("Telmisartan, Telma 40 mg"), schedule, trailing `Mark taken` button (44 high, bordered). Taken state shows a check and the time.
-- **Lab row:** analyte, value with unit (tnum), date, and a mini range band (60 × 8).
+- **Lab row:** analyte, value with unit (tnum), date. A mini range band (60 × 8) and a status word appear only for values that drive a budget or carry a clinician target, so a kidney patient is not shown four alarming "out of range" bands with nothing to act on.
 - Section headers: `subheadline` 600 `ink2`, sentence case, 8 above the group. Footers: `footnote` `ink2`.
 
 ### 8.3 Chips and toggles
@@ -868,7 +869,7 @@ Numbers follow the master prompt (1 to 50); letters give the group. Each spec li
 
 **C21. Search** (21). Search field with Hindi and English names and spelling variants ("rajma", "राजमा", "rajmah"). Rows show the dish, its other name, and a 16-point verdict glyph for a typical portion. Results within 50 ms. Empty query: recent and usual dishes. No results: "No dish called 'rajmha'. Did you mean rajma?" plus "Add it as a new dish".
 
-**C22. Verdict** (22). Content: dish header (thumbnail, name, portion, Change); the verdict block (glyph 64, word in largeTitle in its text colour, "Decided by kidney health"); the one-line reason; the swap well ("Try instead" with a Go ahead glyph, Use this swap); ghost portion row ("If you eat this"); per-condition breakdown (expandable grouped list: each condition with its glyph, the nutrient and the numbers); medicines ("No conflicts with your 6 medicines", or the conflict); confidence ("Portion from the photo: 1 to 1½ katori. Checked at the larger portion. Confidence: medium."); rule version in the footer ("Rules 2027.02.1"). Actions depend on the verdict, and the primary is always the safest sensible next step: Go ahead → Log it (primary, 56); Have less → Log the swap (primary) and Log as it is (secondary); Skip today → See safer options (primary) and I already ate it (plain); Ask first → Add to questions for Dr Mehta (primary). Read aloud sits in the sheet's toolbar as a labelled capsule; "Ask Dr Mehta about this" is the last row of the breakdown. "More options" in the swap well opens Swap suggestions. Serious mode for Skip today and Ask first: no Veena mark, no stagger, no celebration. A11y: verdict, decided by, reason and swap as the first four VoiceOver stops; Read aloud speaks the same order.
+**C22. Verdict** (22). Content: dish header (thumbnail, name, portion, Change); the verdict block (glyph 64, word in largeTitle in its text colour, "Decided by kidney health"); the one-line reason; the swap well ("Try instead" with a Go ahead glyph, Use this swap); ghost portion row ("If you eat this"); per-condition breakdown (expandable grouped list: each condition with its glyph, the nutrient and the numbers); medicines ("No conflicts with your 6 medicines", or the conflict); confidence ("Portion from the photo: 1 to 1½ katori. Checked at the larger portion. Confidence: medium."); rule version in the footer ("Rules 2026.11.2"). Actions depend on the verdict, and the primary is always the safest sensible next step: Go ahead → Log it (primary, 56); Have less → Log the swap (primary) and Log as it is (secondary); Skip today → See safer options (primary) and I already ate it (plain); Ask first → Add to questions for Dr Mehta (primary). Read aloud sits in the sheet's toolbar as a labelled capsule; "Ask Dr Mehta about this" is the last row of the breakdown. "More options" in the swap well opens Swap suggestions. Serious mode for Skip today and Ask first: no Veena mark, no stagger, no celebration. A11y: verdict, decided by, reason and swap as the first four VoiceOver stops; Read aloud speaks the same order.
 
 **C22b. Verdict, Skip today from a safety rule.** As C22 with an extra line "This is a safety rule. It applies whatever today's budgets say." The swap well offers a safe alternative. Actions: See safer options (primary), I already ate it (plain; logs the meal truthfully and, if sharing is on, alerts the caregiver; never shames).
 

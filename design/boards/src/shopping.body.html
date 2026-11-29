@@ -1,0 +1,48 @@
+<!--{"title":"Shopping list","w":390,"h":844,"style":".actionbar{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 30px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(to bottom,transparent,var(--ground) 24px);z-index:30}.sl .r{min-height:46px;padding-top:8px;padding-bottom:8px;cursor:pointer}.sl .r+.r::before{left:52px}.sl .cb{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ruleStrong);flex:none;display:flex;align-items:center;justify-content:center;color:var(--onPen)}.sl .cb.on{background:var(--pen);box-shadow:none}.sl .qty{font-family:var(--disp);font-weight:500;font-stretch:90%;font-variant-numeric:tabular-nums;font-size:17px;line-height:22px;color:var(--ink);white-space:nowrap}.sl .done .bd,.sl .done .qty{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--ink2);text-decoration-thickness:1px}.sl .sh{margin-top:18px}"}-->
+<main class="scr {{theme}}">
+<!--sb-->
+<div class="content sl">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="week-plan.dc.html" aria-label="Back to Week plan"><i class="i i-chev-l s20 b"></i></a>
+    <button class="gbtn" aria-label="Share list"><i class="i i-share s20"></i></button>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="lt">Shopping list</h1>
+    <p class="sub c-ink2" style="margin-top:2px">For 30 November to 6 December, 9 of 12 still to buy</p>
+  </div>
+
+  <h2 class="sh">Vegetables</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Lauki</span><span class="qty">1</span></div>
+    <div class="r done" role="checkbox" aria-checked="true"><span class="cb on"><i class="i i-check s16 b"></i></span><span class="t bd">Onions</span><span class="qty">6</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Tomatoes</span><span class="qty">2</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Cucumber</span><span class="qty">2</span></div>
+  </div>
+
+  <h2 class="sh">Dals and grains</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Rajma</span><span class="qty">250 g</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Chana dal</span><span class="qty">500 g</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Moong dal</span><span class="qty">500 g</span></div>
+    <div class="r done" role="checkbox" aria-checked="true"><span class="cb on"><i class="i i-check s16 b"></i></span><span class="t bd">Rice</span><span class="qty">2 kg</span></div>
+  </div>
+
+  <h2 class="sh">Dairy</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Curd</span><span class="qty">500 g</span></div>
+  </div>
+
+  <h2 class="sh">Spices and oil</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Amchur</span><span class="qty">1 packet</span></div>
+    <div class="r done" role="checkbox" aria-checked="true"><span class="cb on"><i class="i i-check s16 b"></i></span><span class="t bd">Jeera</span><span class="qty">1 packet</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Mustard oil</span><span class="qty">1 L</span></div>
+  </div>
+</div>
+<div class="actionbar">
+  <button class="btn xl"><i class="i i-share s20 b"></i>Share list</button>
+  <p class="fn c-ink2" style="text-align:center">Shares as plain text, ready for WhatsApp.</p>
+</div>
+<!--home-->
+</main>

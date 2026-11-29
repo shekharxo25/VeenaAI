@@ -1,0 +1,65 @@
+<!--{"title":"Mummy's today","w":390,"h":844,"style":".actionbar{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 34px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(to bottom,transparent,var(--ground) 24px);z-index:30}.cg-plate{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 10px}.cg-plate .plate{flex:none}.cg-plate line[mask]{mask:none}.cg-list{flex:1;min-width:0}.cg-list li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:3px 0;line-height:20px}.cg-list li+li{border-top:1px solid var(--rule)}.cg-cells{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}.cg-cells a{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:64px;color:var(--ink)!important}.cg-cells a+a{border-left:1px solid var(--rule)}"}-->
+<main class="scr {{theme}}">
+<!--sb-->
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="family.dc.html" aria-label="Back to Family"><i class="i i-chev-l s20 b"></i></a>
+    <button class="gbtn" aria-label="Call Mummy"><i class="i i-phone s20"></i></button>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="lt">Mummy's today</h1>
+  </div>
+
+  <section class="card" style="margin-top:14px;padding:0;overflow:hidden" aria-label="Mummy's plate">
+    <div class="cg-plate">
+      <!--gen:plate {"size":132,"id":"cg","label":"Mummy's plate. Carbs 120 of 180 grams. Sodium 1,020 of 1,500 milligrams. Fluid 0.9 of 1.5 litres. Protein 28 of 45 grams. Potassium 880 of 2,000 milligrams. 1,120 milligrams of potassium left today.","katoris":[{"name":"","val":"","frac":0.67,"state":0},{"name":"","val":"","frac":0.68,"state":0},{"name":"","val":"","frac":0.60,"state":0},{"name":"","val":"","frac":0.62,"state":0},{"name":"","val":"","frac":0.71,"state":0}],"fig":"1,120","figSize":24,"cap":"mg left","lathe":[0.43],"ring":0.66,"kr":0.22}-->
+      <div class="cg-list">
+        <p class="fn c-ink2" style="padding-bottom:2px">Used today</p>
+        <ul>
+          <li><span class="fn c-ink2">Potassium</span><span><span class="num6" style="font-size:15px">880</span><span class="fn c-ink2"> of 2,000 mg</span></span></li>
+          <li><span class="fn c-ink2">Carbs</span><span><span class="num6" style="font-size:15px">120</span><span class="fn c-ink2"> of 180 g</span></span></li>
+          <li><span class="fn c-ink2">Sodium</span><span><span class="num6" style="font-size:15px">1,020</span><span class="fn c-ink2"> of 1,500 mg</span></span></li>
+          <li><span class="fn c-ink2">Protein</span><span><span class="num6" style="font-size:15px">28</span><span class="fn c-ink2"> of 45 g</span></span></li>
+          <li><span class="fn c-ink2">Fluid</span><span><span class="num6" style="font-size:15px">0.9</span><span class="fn c-ink2"> of 1.5 L</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cg-cells">
+      <a href="medicines-list.dc.html">
+        <i class="i i-pills s20"></i>
+        <span class="vs"><span class="num6" style="font-size:17px;line-height:22px">3 of 3 taken</span><span class="fn c-ink2">medicines so far</span></span>
+      </a>
+      <a href="alerts.dc.html">
+        <i class="i i-bell s20"></i>
+        <span class="vs"><span class="num6" style="font-size:17px;line-height:22px">1 alert</span><span class="fn c-ink2">today, 11:40 AM</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="well mx16 hs g12" style="margin-top:12px;align-items:flex-start">
+    <i class="i i-eye s20 c-ink2" style="margin-top:1px"></i>
+    <p class="sub c-ink2">You can see Mummy's meals, verdicts and alerts. Editing her medicines is off.</p>
+  </div>
+
+  <h2 class="sh">Recent verdicts</h2>
+  <div class="grp">
+    <a class="r" href="logged.dc.html">
+      <span class="t"><span class="bd">Lunch, 1:14 PM</span><span class="s">Rajma chawal with the swap</span></span>
+      <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span>
+    </a>
+    <a class="r" href="alerts.dc.html">
+      <span class="t"><span class="bd">11:40 AM</span><span class="s">Lite salt, logged</span></span>
+      <span class="hs g4"><i class="vg vg-skip s16"></i><span class="fn vw vw-skip">Skip today</span></span>
+    </a>
+    <a class="r" href="logged.dc.html">
+      <span class="t"><span class="bd">Mid-morning, 11:05 AM</span><span class="s">Roasted chana, ½ katori</span></span>
+      <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span>
+    </a>
+  </div>
+</div>
+<div class="actionbar">
+  <a class="btn xl" href="log-sheet.dc.html"><i class="i i-viewfinder s20 b"></i>Check Mummy's lunch</a>
+</div>
+<!--home-->
+</main>

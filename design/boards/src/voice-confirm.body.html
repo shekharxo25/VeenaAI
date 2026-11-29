@@ -1,0 +1,49 @@
+<!--{"title":"Voice log: confirm","w":390,"h":844,"style":".vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.vc .home{z-index:90}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;background:linear-gradient(to bottom,transparent,var(--surface) 20px);z-index:5}.said{font:500 19px/34px var(--disp);color:var(--ink2);margin-top:2px}.said .u{white-space:nowrap;text-decoration:underline 2px var(--pen);text-underline-offset:6px;text-decoration-skip-ink:none}.items{background:var(--surface2);margin:0 16px}.items .it{padding:14px 16px 16px}.items .it+.it{border-top:1px solid var(--rule);margin-left:16px;padding-left:0}.it-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}.it .portion>span{background:var(--surface)}.it .portion>.on{background:var(--pen)}.addrow{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 16px;margin:16px 16px 0;border-radius:20px;background:var(--surface2);color:var(--pen)!important;font:500 17px/1 var(--text);width:calc(100% - 32px);text-align:left}"}-->
+<main class="scr vc {{theme}}" style="background:#000">
+<!--sb:light-->
+<div class="behind" style="background:var(--ground);top:12px" aria-hidden="true"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Check my lunch">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px">
+    <a class="gbtn" href="today.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <a class="gcap" href="voice.dc.html"><i class="i i-mic s20"></i>Say again</a>
+  </div>
+
+  <div class="px16" style="margin-top:8px">
+    <h1 class="t2">Check my lunch</h1>
+    <p class="fn c-ink2" style="margin-top:10px">You said</p>
+    <p class="said" lang="hi"><span class="u">एक कटोरी राजमा</span> और <span class="u">एक कटोरी चावल</span>, <span class="u">थोड़ा सलाद</span></p>
+  </div>
+
+  <h2 class="sh" style="margin:24px 20px 8px">We heard 3 things</h2>
+  <div class="grp items">
+    <div class="it reveal">
+      <div class="it-h"><span><span class="hl">Rajma</span><span class="sub c-ink2" lang="hi" style="margin-left:8px">राजमा</span></span><span class="fn c-ink2">katori</span></div>
+      <div class="portion" role="radiogroup" aria-label="Rajma, katoris">
+        <span role="radio" aria-checked="false">½</span><span class="on" role="radio" aria-checked="true">1</span><span role="radio" aria-checked="false">1½</span><span role="radio" aria-checked="false">2</span><span role="radio" aria-checked="false" style="font-family:var(--text);font-size:15px;padding-top:3px">Other</span>
+      </div>
+    </div>
+    <div class="it reveal d1">
+      <div class="it-h"><span><span class="hl">Rice</span><span class="sub c-ink2" lang="hi" style="margin-left:8px">चावल</span></span><span class="fn c-ink2">katori</span></div>
+      <div class="portion" role="radiogroup" aria-label="Rice, katoris">
+        <span role="radio" aria-checked="false">½</span><span class="on" role="radio" aria-checked="true">1</span><span role="radio" aria-checked="false">1½</span><span role="radio" aria-checked="false">2</span><span role="radio" aria-checked="false" style="font-family:var(--text);font-size:15px;padding-top:3px">Other</span>
+      </div>
+    </div>
+    <div class="it reveal d2">
+      <div class="it-h"><span><span class="hl">Salad</span><span class="sub c-ink2" lang="hi" style="margin-left:8px">सलाद</span></span><span class="fn c-ink2">a little</span></div>
+      <div class="portion" role="radiogroup" aria-label="Salad, how much">
+        <span class="on" role="radio" aria-checked="true" style="font-family:var(--text);font-size:16px;padding-top:3px">Small</span><span role="radio" aria-checked="false" style="font-family:var(--text);font-size:16px;padding-top:3px">Medium</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="addrow reveal d3" href="search.dc.html"><i class="i i-plus s20 b"></i>Add something we missed</a>
+  <p class="sf">Nothing is logged until you check this meal.</p>
+
+  <div class="actionbar">
+    <a class="btn xl" href="verdict-less.dc.html">Check this meal</a>
+  </div>
+</section>
+<!--home-->
+</main>

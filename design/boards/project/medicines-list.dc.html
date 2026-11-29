@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medicines</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.shr{display:flex;align-items:baseline;justify-content:space-between;margin:18px 20px 8px}.shr .sh{margin:0}.shr.first{margin-top:14px}.r.med{padding:9px 16px}.med .brand{color:var(--ink2)}.med .s{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:11px;background:var(--surface2);font:500 12px/1 var(--text);color:var(--ink);white-space:nowrap}.rem{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:400 15px/20px var(--text);color:var(--ink2);white-space:nowrap}.rem span{display:flex;align-items:center;gap:4px}.rem .num{font-size:16px;color:var(--ink)}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="health.dc.html" aria-label="Back to Health"><i class="i i-chev-l s20 b"></i></a>
+  </div>
+  <div class="ltwrap" style="margin-top:2px">
+    <h1 class="lt">Medicines</h1>
+  </div>
+
+  <div class="shr first"><h2 class="sh">Morning</h2><span class="fn c-ink2">Taken at 8:10 AM</span></div>
+  <div class="grp">
+    <a class="r med" href="medicine.dc.html">
+      <span class="t"><span class="bd">Linagliptin 5 mg <span class="brand">Trajenta</span></span><span class="s">Every morning</span></span>
+      <span class="rem"><span><i class="i i-bell s14"></i><span class="num">8:00 AM</span></span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <a class="r med" href="medicine.dc.html">
+      <span class="t"><span class="bd">Telmisartan 40 mg <span class="brand">Telma</span></span><span class="s">Every morning<span class="tag">1 food rule</span></span></span>
+      <span class="rem"><span><i class="i i-bell s14"></i><span class="num">8:00 AM</span></span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <div class="shr"><h2 class="sh">After breakfast and dinner</h2><span class="fn c-ink2">1 of 2 taken</span></div>
+  <div class="grp">
+    <a class="r med" href="medicine.dc.html">
+      <span class="t"><span class="bd">Metformin 500 mg <span class="brand">Glycomet</span></span><span class="s">Twice a day, after meals</span></span>
+      <span class="rem"><span><i class="i i-bell s14"></i><span class="num">8:30 AM</span></span><span class="num">9:00 PM</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <div class="shr"><h2 class="sh">Night</h2><span class="fn c-ink2">Due at 9:00 PM</span></div>
+  <div class="grp">
+    <a class="r med" href="medicine.dc.html">
+      <span class="t"><span class="bd">Amlodipine 5 mg <span class="brand">Amlong</span></span><span class="s">Every night</span></span>
+      <span class="rem"><span><i class="i i-bell s14"></i><span class="num">9:00 PM</span></span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <a class="r med" href="medicine.dc.html">
+      <span class="t"><span class="bd">Atorvastatin 10 mg <span class="brand">Atorva</span></span><span class="s">Every night</span></span>
+      <span class="rem"><span><i class="i i-bell s14"></i><span class="num">9:00 PM</span></span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <div class="shr"><h2 class="sh">Weekly</h2><span class="fn c-ink2">Next on Sunday</span></div>
+  <div class="grp">
+    <a class="r med" href="medicine.dc.html">
+      <span class="t"><span class="bd">Vitamin D3 60,000 IU</span><span class="s">1 sachet every Sunday</span></span>
+      <span class="rem"><span>Reminder off</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <div class="grp" style="margin-top:18px">
+    <a class="r tight" href="medicines.dc.html" style="color:var(--pen)!important"><i class="i i-plus s20 b"></i><span class="t bde">Add medicine</span></a>
+  </div>
+  <p class="sf">VeenaAI never changes doses. Talk to your doctor before stopping or changing a medicine.</p>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live Activity: cooking timer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.ls{background:#000}.ls .wall{position:absolute;inset:0;width:auto;height:auto;z-index:0}.ls .sb .time,.ls .sb .ic .s1{display:none}.ls-lock{position:absolute;top:56px;left:50%;margin-left:-8px;z-index:52;color:#fff}.ls-date{position:absolute;top:82px;left:0;right:0;text-align:center;color:#fff;font:600 20px/24px var(--sys);opacity:.9;z-index:2}.ls-time{position:absolute;top:104px;left:0;right:0;text-align:center;color:#fff;font:600 108px/1 var(--disp);font-stretch:100%;font-variant-numeric:tabular-nums;letter-spacing:-2px;z-index:2}.ls-btn{position:absolute;bottom:40px;width:50px;height:50px;border-radius:25px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;color:#fff;z-index:2}.di-la{position:absolute;top:11px;left:50%;width:196px;margin-left:-98px;height:36px;border-radius:18px;background:#000;z-index:97;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 9px;color:#fff}.di-la .ring{width:22px;height:22px;display:block}.di-la .t{font:600 16px/1 var(--disp);font-stretch:100%;font-variant-numeric:tabular-nums;letter-spacing:.2px}.la{position:absolute;left:14px;right:14px;bottom:110px;z-index:3;border-radius:24px;padding:14px 16px 16px;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);box-shadow:0 0 0 .5px rgba(255,255,255,.12);color:var(--ink)}.la .cd{font:600 46px/46px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;letter-spacing:-.5px}.la .bar{height:4px;border-radius:2px;background:var(--fillTog);overflow:hidden}.la .bar i{display:block;height:100%;width:13%;background:var(--ink);border-radius:2px}.la-b{flex:1;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:6px;font:600 15px/1 var(--text);white-space:nowrap}.la-b.n{background:var(--fillSeg);color:var(--ink)}.la-b.p{background:var(--pen);color:var(--onPen)}</style>
+</helmet>
+<main class="scr {{theme}} ls">
+<div class="scr dark wall" aria-hidden="true"></div>
+<div class="sb light" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<svg class="ls-lock" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M4 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="1.5" y="8.5" width="13" height="10" rx="2.5" fill="#fff"/></svg>
+<p class="ls-date">Thursday, 26 November</p>
+<p class="ls-time">9:41</p>
+
+<section class="la" aria-label="VeenaAI cooking timer. Rajma masala, step 4 of 7. Second boil. 8 minutes 42 seconds left.">
+  <div class="hs g8">
+    <span style="display:block;width:28px;height:28px;flex:none"><svg width="28" height="28" viewBox="0 0 1024 1024" role="img" aria-label="VeenaAI app icon"><rect width="1024" height="1024" rx="229" fill="#18246F"/><circle cx="512" cy="512" r="372" fill="#DDE1DD"/><circle cx="512" cy="512" r="352" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5"/><circle cx="512" cy="512" r="330" fill="#F6F7F6"/><clipPath id="la10"><circle cx="512" cy="312" r="92"/></clipPath><circle cx="512" cy="318" r="114" fill="#000" fill-opacity=".10"/><circle cx="512" cy="312" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="512" cy="312" r="92" fill="#E9ECE9"/><rect clip-path="url(#la10)" x="420" y="303" width="184" height="101" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#la10)" x1="420" x2="604" y1="303" y2="303" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/><clipPath id="la11"><circle cx="685" cy="612" r="92"/></clipPath><circle cx="685" cy="618" r="114" fill="#000" fill-opacity=".10"/><circle cx="685" cy="612" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="685" cy="612" r="92" fill="#E9ECE9"/><rect clip-path="url(#la11)" x="593" y="634" width="184" height="70" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#la11)" x1="593" x2="777" y1="634" y2="634" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/><clipPath id="la12"><circle cx="339" cy="612" r="92"/></clipPath><circle cx="339" cy="618" r="114" fill="#000" fill-opacity=".10"/><circle cx="339" cy="612" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="339" cy="612" r="92" fill="#E9ECE9"/><rect clip-path="url(#la12)" x="247" y="575" width="184" height="129" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#la12)" x1="247" x2="431" y1="575" y2="575" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/></svg></span>
+    <span class="fn c-ink2">Rajma masala, step 4 of 7</span>
+  </div>
+  <div class="hs between" style="align-items:flex-end;margin-top:6px">
+    <div>
+      <p class="t2">Second boil</p>
+      <p class="fn c-ink2" style="margin-top:2px">Boil again in fresh water</p>
+    </div>
+    <p class="cd" aria-label="8 minutes 42 seconds left">8:42</p>
+  </div>
+  <div class="bar" style="margin-top:12px" role="progressbar" aria-valuemin="0" aria-valuemax="600" aria-valuenow="78" aria-label="1 minute 18 seconds of 10 minutes"><i></i></div>
+  <div class="hs g8" style="margin-top:14px">
+    <button class="la-b n"><i class="i i-pause s18 b"></i>Pause</button>
+    <a class="la-b p" href="cooking.dc.html">Next step<i class="i i-chev-r s18 b"></i></a>
+  </div>
+</section>
+
+<button class="ls-btn" style="left:46px" aria-label="Flashlight"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5h9v3.5l-2 3.5V21a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1-.5-.5V9.5l-2-3.5z"/><path d="M12 13v2.5" stroke-linecap="round"/></svg></button>
+<a class="ls-btn" href="camera.dc.html" style="right:46px" aria-label="Camera"><i class="i i-camera s24"></i></a>
+<div class="home light" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

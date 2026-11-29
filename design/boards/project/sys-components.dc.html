@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.sy-head{position:absolute;left:64px;top:56px}.sy-k{font:500 15px/21px var(--text);color:var(--ink2)}.sy-h{font:600 52px/56px var(--disp);font-stretch:90%;letter-spacing:-.8px;margin-top:4px}.sy-foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font:400 13px/18px var(--text);color:var(--ink3)}.tn{font-family:var(--disp);font-weight:500;font-stretch:90%;font-variant-numeric:tabular-nums}.col{position:absolute;display:flex;flex-direction:column;gap:16px}.colA{left:64px;top:164px;width:470px}.colB{left:550px;top:64px;width:400px}.colC{left:966px;top:64px;width:410px}.cp{background:var(--surface);border-radius:20px;padding:12px 18px 14px}.cp.flat{background:none;padding:0}.cp-l{font:600 15px/21px var(--text);color:var(--ink2)}.cp-n{font:400 13px/18px var(--text);color:var(--ink2);margin-top:8px;text-wrap:pretty}.cp svg.ghost{overflow:visible}.gm{display:grid;grid-template-columns:92px repeat(4,1fr);align-items:center;row-gap:8px;margin-top:6px}.gm .w{font:600 17px/22px var(--disp);font-stretch:90%;text-align:center;white-space:nowrap}.gm .g{display:flex;justify-content:center}.gm-s{font:400 12px/15px var(--text);color:var(--ink2);display:flex;flex-direction:column}.gm-s .tn{font-size:15px;line-height:18px;color:var(--ink)}.sep{height:1px;background:var(--rule);margin:12px 0 10px}.bt{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:3px;margin-top:10px}.bt .full{grid-column:1/3}.bt .c{font:400 12px/16px var(--text);color:var(--ink2);margin-bottom:5px}.bt .btn,.bt .btn2,.bt .btnk,.bt .btnp{width:100%}.bt .acc{position:relative;left:0;right:0;bottom:0;z-index:1}.rbx{margin-top:6px}.rbx+.rbx{margin-top:12px;padding-top:8px;border-top:1px solid var(--rule)}.rbx .lab{display:flex;justify-content:space-between;align-items:baseline}.rbx .val{position:relative;height:25px}.rbx .val span{position:absolute;bottom:10px;transform:translateX(-50%);font:600 15px/18px var(--disp);font-stretch:90%;font-variant-numeric:tabular-nums;white-space:nowrap}.rbx .ends{position:relative;height:16px;margin-top:5px}.rbx .ends span{position:absolute;top:0;transform:translateX(-50%);font:500 12px/16px var(--text);color:var(--ink2)}.ctl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ctl .lbl{font:400 12px/16px var(--text);color:var(--ink2);margin-top:-3px}.pe{margin-top:2px;padding-left:12px}.vtile{color:var(--ink2)}.vtile .veena{width:22px;height:22px}</style>
+</helmet>
+<main class="scr {{theme}}" style="width:1440px;height:900px">
+  <header class="sy-head">
+    <p class="sy-k">VeenaAI design system</p>
+    <h1 class="sy-h">Components</h1>
+  </header>
+
+  <!-- column A: the signature pieces -->
+  <div class="col colA">
+    <section class="cp" aria-label="Verdict glyphs">
+      <h2 class="cp-l">Verdict glyphs, always with the word</h2>
+      <div class="gm">
+        <span></span>
+        <span class="w vw-go">Go ahead</span><span class="w vw-less">Have less</span><span class="w vw-skip">Skip today</span><span class="w vw-ask">Ask first</span>
+        <span class="gm-s"><span class="tn">64</span>verdict screen</span>
+        <span class="g"><i class="vg vg-go s64"></i></span><span class="g"><i class="vg vg-less s64"></i></span><span class="g"><i class="vg vg-skip s64"></i></span><span class="g"><i class="vg vg-ask s64"></i></span>
+        <span class="gm-s"><span class="tn">40</span>cards</span>
+        <span class="g"><i class="vg vg-go s40"></i></span><span class="g"><i class="vg vg-less s40"></i></span><span class="g"><i class="vg vg-skip s40"></i></span><span class="g"><i class="vg vg-ask s40"></i></span>
+        <span class="gm-s"><span class="tn">24</span>breakdown</span>
+        <span class="g"><i class="vg vg-go s24"></i></span><span class="g"><i class="vg vg-less s24"></i></span><span class="g"><i class="vg vg-skip s24"></i></span><span class="g"><i class="vg vg-ask s24"></i></span>
+        <span class="gm-s"><span class="tn">16</span>rows</span>
+        <span class="g"><i class="vg vg-go s16"></i></span><span class="g"><i class="vg vg-less s16"></i></span><span class="g"><i class="vg vg-skip s16"></i></span><span class="g"><i class="vg vg-ask s16"></i></span>
+      </div>
+      <p class="cp-n">A fill, a 1.5 pt edge in the text colour, a symbol.</p>
+    </section>
+
+    <section class="cp" aria-label="Katoris">
+      <h2 class="cp-l">Katori states, each with a text cue</h2>
+      <div class="hs center" style="margin-top:10px"><svg class="ghost" width="380" height="96" viewBox="0 0 380 96" aria-hidden="true"><defs><pattern id="kshgo" class="hatch go" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="kshless" class="hatch less" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="kshskip" class="hatch skip" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="kshask" class="hatch ask" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern></defs><clipPath id="ksk0"><circle cx="28.0" cy="28.0" r="23.2"/></clipPath><circle class="k-shadow" cx="28.0" cy="29.6" r="28.1"/><circle class="k-rim" cx="28.0" cy="28.0" r="27.2"/><path class="k-hi" d="M3.2 21.4A25.6 25.6 0 0 1 34.6 3.2"/><circle class="k-bowl" cx="28.0" cy="28.0" r="23.2"/><g clip-path="url(#ksk0)"><rect class="k-f0" x="4.8" y="38.2" width="46.5" height="14.0"/><line class="k-m0" x1="4.8" x2="51.2" y1="38.2" y2="38.2"/></g><text class="k-name" x="28.0" y="72.0" text-anchor="middle">Room left</text><text class="k-val" x="28.0" y="90.0" text-anchor="middle" style="font-size:14px">560 mg</text><clipPath id="ksk1"><circle cx="136.0" cy="28.0" r="23.2"/></clipPath><circle class="k-shadow" cx="136.0" cy="29.6" r="28.1"/><circle class="k-rim" cx="136.0" cy="28.0" r="27.2"/><path class="k-hi" d="M111.2 21.4A25.6 25.6 0 0 1 142.6 3.2"/><circle class="k-bowl" cx="136.0" cy="28.0" r="23.2"/><g clip-path="url(#ksk1)"><rect class="k-f1" x="112.8" y="12.7" width="46.5" height="39.6"/><line class="k-m1" x1="112.8" x2="159.2" y1="12.7" y2="12.7"/></g><text class="k-name" x="136.0" y="72.0" text-anchor="middle">Near</text><text class="k-val" x="136.0" y="90.0" text-anchor="middle" style="font-size:14px">1,660 mg</text><clipPath id="ksk2"><circle cx="244.0" cy="28.0" r="23.2"/></clipPath><circle class="k-shadow" cx="244.0" cy="29.6" r="28.1"/><circle class="k-rim over" cx="244.0" cy="28.0" r="27.2"/><path class="k-hi" d="M219.2 21.4A25.6 25.6 0 0 1 250.6 3.2"/><circle class="k-bowl" cx="244.0" cy="28.0" r="23.2"/><g clip-path="url(#ksk2)"><rect class="k-f2" x="220.8" y="4.8" width="46.5" height="47.5"/><line class="k-m2" x1="220.8" x2="267.2" y1="4.8" y2="4.8"/></g><text class="k-name" x="244.0" y="72.0" text-anchor="middle">Over 100 %</text><text class="k-val" x="244.0" y="90.0" text-anchor="middle" style="font-size:14px">2,140 mg</text><clipPath id="ksk3"><circle cx="352.0" cy="28.0" r="23.2"/></clipPath><circle class="k-shadow" cx="352.0" cy="29.6" r="28.1"/><circle class="k-rim nobudget" cx="352.0" cy="28.0" r="27.2"/><path class="k-hi" d="M327.2 21.4A25.6 25.6 0 0 1 358.6 3.2"/><circle class="k-bowl" cx="352.0" cy="28.0" r="23.2"/><text class="k-name" x="352.0" y="72.0" text-anchor="middle">No budget yet</text><text class="k-val" x="352.0" y="90.0" text-anchor="middle" style="font-size:14px">Add a report</text></svg></div>
+      <p class="cp-n">Near means less is left than the meals still ahead need.</p>
+      <div class="sep"></div>
+      <h2 class="cp-l">Ghost portion: if you eat this</h2>
+      <div class="hs center" style="margin-top:10px"><svg class="ghost" width="370" height="90" viewBox="0 0 370 90" aria-hidden="true"><defs><pattern id="gphgo" class="hatch go" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="gphless" class="hatch less" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="gphskip" class="hatch skip" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern><pattern id="gphask" class="hatch ask" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5"/></pattern></defs><clipPath id="gpk0"><circle cx="25.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="25.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="25.0" cy="25.0" r="24.2"/><path class="k-hi" d="M3.1 19.1A22.6 22.6 0 0 1 30.9 3.1"/><circle class="k-bowl" cx="25.0" cy="25.0" r="20.2"/><g clip-path="url(#gpk0)"><rect class="k-f0" x="4.8" y="28.6" width="40.5" height="17.6"/><line class="k-m0" x1="4.8" x2="45.2" y1="28.6" y2="28.6"/></g><g clip-path="url(#gpk0)"><rect fill="url(#gphask)" x="4.8" y="16.9" width="40.5" height="11.7"/><line class="k-g ask" x1="4.8" x2="45.2" y1="16.9" y2="16.9"/></g><text class="k-name" x="25.0" y="66.0" text-anchor="middle">Carbs</text><text class="k-val" x="25.0" y="84.0" text-anchor="middle" style="font-size:14px">+52 g</text><clipPath id="gpk1"><circle cx="105.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="105.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="105.0" cy="25.0" r="24.2"/><path class="k-hi" d="M83.1 19.1A22.6 22.6 0 0 1 110.9 3.1"/><circle class="k-bowl" cx="105.0" cy="25.0" r="20.2"/><g clip-path="url(#gpk1)"><rect class="k-f0" x="84.8" y="27.8" width="40.5" height="18.4"/><line class="k-m0" x1="84.8" x2="125.2" y1="27.8" y2="27.8"/></g><g clip-path="url(#gpk1)"><rect fill="url(#gphask)" x="84.8" y="16.9" width="40.5" height="10.9"/><line class="k-g ask" x1="84.8" x2="125.2" y1="16.9" y2="16.9"/></g><text class="k-name" x="105.0" y="66.0" text-anchor="middle">Sodium</text><text class="k-val" x="105.0" y="84.0" text-anchor="middle" style="font-size:14px">+410 mg</text><clipPath id="gpk2"><circle cx="185.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="185.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="185.0" cy="25.0" r="24.2"/><path class="k-hi" d="M163.1 19.1A22.6 22.6 0 0 1 190.9 3.1"/><circle class="k-bowl" cx="185.0" cy="25.0" r="20.2"/><g clip-path="url(#gpk2)"><rect class="k-f0" x="164.8" y="26.2" width="40.5" height="20.0"/><line class="k-m0" x1="164.8" x2="205.2" y1="26.2" y2="26.2"/></g><g clip-path="url(#gpk2)"><rect fill="url(#gphask)" x="164.8" y="20.9" width="40.5" height="5.3"/><line class="k-g ask" x1="164.8" x2="205.2" y1="20.9" y2="20.9"/></g><text class="k-name" x="185.0" y="66.0" text-anchor="middle">Fluid</text><text class="k-val" x="185.0" y="84.0" text-anchor="middle" style="font-size:14px">+0.2 L</text><clipPath id="gpk3"><circle cx="265.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="265.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="265.0" cy="25.0" r="24.2"/><path class="k-hi" d="M243.1 19.1A22.6 22.6 0 0 1 270.9 3.1"/><circle class="k-bowl" cx="265.0" cy="25.0" r="20.2"/><g clip-path="url(#gpk3)"><rect class="k-f0" x="244.8" y="29.1" width="40.5" height="17.2"/><line class="k-m0" x1="244.8" x2="285.2" y1="29.1" y2="29.1"/></g><g clip-path="url(#gpk3)"><rect fill="url(#gphask)" x="244.8" y="16.5" width="40.5" height="12.6"/><line class="k-g ask" x1="244.8" x2="285.2" y1="16.5" y2="16.5"/></g><text class="k-name" x="265.0" y="66.0" text-anchor="middle">Protein</text><text class="k-val" x="265.0" y="84.0" text-anchor="middle" style="font-size:14px">+14 g</text><clipPath id="gpk4"><circle cx="345.0" cy="25.0" r="20.2"/></clipPath><circle class="k-shadow" cx="345.0" cy="26.6" r="25.1"/><circle class="k-rim" cx="345.0" cy="25.0" r="24.2"/><path class="k-hi" d="M323.1 19.1A22.6 22.6 0 0 1 350.9 3.1"/><circle class="k-bowl" cx="345.0" cy="25.0" r="20.2"/><g clip-path="url(#gpk4)"><rect class="k-f0" x="324.8" y="23.0" width="40.5" height="23.3"/><line class="k-m0" x1="324.8" x2="365.2" y1="23.0" y2="23.0"/></g><g clip-path="url(#gpk4)"><rect fill="url(#gphless)" x="324.8" y="11.6" width="40.5" height="11.3"/><line class="k-g less" x1="324.8" x2="365.2" y1="11.6" y2="11.6"/></g><text class="k-name" x="345.0" y="66.0" text-anchor="middle">Potassium</text><text class="k-val" x="345.0" y="84.0" text-anchor="middle" style="font-size:14px">+560 mg</text></svg></div>
+      <p class="cp-n">A ballpoint hatch up to where this meal would land.</p>
+    </section>
+  </div>
+
+  <!-- column B: actions and measures -->
+  <div class="col colB">
+    <section class="cp" aria-label="Buttons">
+      <h2 class="cp-l">Buttons and the Check a meal accessory</h2>
+      <div class="bt">
+        <button type="button" class="btn xl full">Log the swap</button>
+        <p class="c full">Primary: pen, one per screen, 56 tall on Today and the verdict</p>
+        <button type="button" class="btn2">Log as it is</button>
+        <button type="button" class="btnp">Not now</button>
+        <p class="c">Secondary</p><p class="c">Plain, 44 tall</p>
+        <button type="button" class="btn dis" disabled>Confirm 4 values</button>
+        <button type="button" class="btnk"><i class="i i-phone s20 b"></i>Call 112</button>
+        <p class="c">Disabled, never invisible</p><p class="c">Serious: urgent help only</p>
+        <div class="acc full"><a href="log-sheet.dc.html"><i class="i i-viewfinder s20 b"></i>Check my lunch</a></div>
+      </div>
+    </section>
+
+    <section class="cp" aria-label="Range band">
+      <h2 class="cp-l">Range band</h2>
+      <div class="rbx">
+        <div class="lab"><span class="sub">Blood potassium, 9 November</span><span class="fn c-ink2">Above range</span></div>
+        <div class="val"><span style="left:77%">5.2</span></div>
+        <div class="rb"><div class="z" style="left:28.6%;width:42.9%"></div><div class="m" style="left:77%"></div></div>
+        <div class="ends"><span style="left:28.6%">3.5</span><span style="left:71.5%">5.0</span></div>
+      </div>
+      <div class="rbx">
+        <div class="lab"><span class="sub">Potassium today, mg</span><span class="fn c-pen">Set by Dr Mehta, 12 October</span></div>
+        <div class="val"><span style="left:22%">560</span></div>
+        <div class="rb"><div class="z dr" style="left:0;width:80%"></div><div class="m" style="left:22%"></div></div>
+        <div class="ends"><span style="left:0;transform:none">0</span><span style="left:80%">2,000</span></div>
+      </div>
+    </section>
+
+    <section class="cp" aria-label="Rhythm row">
+      <h2 class="cp-l">Rhythm row</h2>
+      <div style="margin-top:10px"><svg class="rhythm" width="330" height="45.0" viewBox="0 0 330 45.0" aria-hidden="true"><path class="rh-full" d="M1.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="15.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">M</text><path class="rh-full" d="M51.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="65.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">T</text><path class="rh-empty" d="M101.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="115.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">W</text><path class="rh-full" d="M151.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="165.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">T</text><path class="rh-empty" d="M201.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="215.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">F</text><path class="rh-empty" d="M251.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="265.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">S</text><path class="rh-empty" d="M301.0 8.0h28.0a14.0 15.0 0 0 1 -28.0 0z"/><text x="315.0" y="41.0" text-anchor="middle" style="fill:var(--ink2);font:500 12px var(--text)">S</text></svg></div>
+      <p class="hl" style="margin-top:0">Checked before eating on 3 of 5 days this week</p>
+      <p class="sub c-ink2">Steady for 6 weeks</p>
+    </section>
+  </div>
+
+  <!-- column C: native pieces -->
+  <div class="col colC">
+    <section class="cp flat" aria-label="Grouped list">
+      <h2 class="cp-l" style="margin:0 4px 8px">Rows in a grouped list</h2>
+      <div class="grp" style="margin:0">
+        <a class="r" href="verdict-less.dc.html">
+          <span class="t"><span class="bd">Breakfast, 8:20 AM</span><span class="s">2 idli, sambar, chai</span></span>
+          <span class="hs g4"><i class="vg vg-go s16"></i><span class="fn vw vw-go">Go ahead</span></span>
+        </a>
+        <div class="r">
+          <span class="t"><span class="bd">Amlodipine <span class="c-ink2">Amlong 5 mg</span></span><span class="s">Night, after dinner</span></span>
+          <button type="button" class="bordered">Mark taken</button>
+        </div>
+        <a class="r" href="lab-result.dc.html">
+          <span class="t"><span class="bd">Potassium</span><span class="s">9 November</span></span>
+          <span class="vs g4" style="align-items:flex-end"><span class="num" style="font-size:17px">5.2 mmol/L</span><span class="rb mini" style="width:60px"><span class="z" style="left:28.6%;width:42.9%;display:block"></span><span class="m" style="left:77%;display:block"></span></span></span>
+          <i class="i i-chev-r s16 chev"></i>
+        </a>
+        <a class="r ti" href="evidence.dc.html">
+          <span class="tile vtile"><i class="veena" aria-hidden="true"></i></span>
+          <span class="t"><span class="bd">Why this answer</span><span class="s">Veena explains, in plain words</span></span>
+          <i class="i i-chev-r s16 chev"></i>
+        </a>
+      </div>
+      <p class="cp-n" style="margin:8px 4px 0">Veena&rsquo;s mark: never on Skip today, Ask first or urgent help.</p>
+    </section>
+
+    <section class="cp" aria-label="Chips and controls">
+      <h2 class="cp-l">Chips, controls and portions</h2>
+      <div class="ctl">
+        <div class="hs g8">
+          <span class="chip">Kidney disease</span>
+          <span class="chip on"><i class="i i-check s16 b"></i>Diabetes</span>
+          <span class="chip out">Gout</span>
+        </div>
+        <p class="lbl">Tag, toggle on (the check carries it), toggle off</p>
+        <div class="hs g16">
+          <div class="seg grow"><span class="on">English</span><span lang="hi">हिन्दी</span></div>
+          <span class="tg on" role="switch" aria-checked="true" aria-label="Reminders"></span>
+        </div>
+        <p class="lbl">Segmented control; toggles tint pen, never green</p>
+        <div class="portion"><span>½</span><span class="on">1</span><span>1½</span><span>2</span><span style="font-family:var(--text);font-size:15px">Other</span></div>
+      </div>
+    </section>
+
+    <section class="cp" aria-label="Pen edits">
+      <h2 class="cp-l">Pen edits on the recipe card</h2>
+      <div class="pe">
+        <div class="ed">
+          <div class="q">2</div>
+          <div>onions, finely chopped</div>
+        </div>
+        <div class="ed edited">
+          <div class="q"><span class="old">2</span><span class="new num">1</span></div>
+          <div><span class="old">tomatoes, puréed</span><span class="new">tomato, plus 1 tsp amchur</span><span class="edcap">for kidney health</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="sy-foot"><span>VeenaAI iOS design v2, November 2026</span><span>Native first; custom drawing only for the plate, verdict, recipe card, range band and Rhythm. Source: DESIGN.md, sections 7 and 8</span></footer>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

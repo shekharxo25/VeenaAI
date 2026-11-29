@@ -1,0 +1,95 @@
+<!--{"title":"Camera","w":390,"h":844,"style":".cam{background:#000!important;color:#fff}.cam .scene{position:absolute;inset:0;display:block;transform:scale(1.025);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);box-shadow:0 0 0 .5px rgba(255,255,255,.16);color:#fff}.cam .guide{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none}.cam .guide g{transform-origin:195px 404px;animation:camGuide 420ms cubic-bezier(.23,1,.32,1) both}.cam .hint{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;color:#fff;border-radius:20px;animation:fadeIn 300ms 160ms both}.cam .hint.h1{top:188px;height:40px;padding:0 18px;font:500 16px/1 var(--text)}.cam .hint.h2{top:584px;height:32px;padding:0 14px;font:400 14px/1 var(--text);color:rgba(255,255,255,.92)}.cam .band{position:absolute;left:0;right:0;top:648px;bottom:0;background:rgba(0,0,0,.62)}.cam .modes{position:absolute;top:660px;left:0;right:0;display:flex;justify-content:center;gap:6px}.cam .modes a,.cam .modes span{height:32px;padding:0 14px;border-radius:16px;display:flex;align-items:center;font:500 15px/1 var(--text);color:rgba(255,255,255,.72)!important}.cam .modes .on{background:rgba(255,255,255,.18);color:#fff!important;font-weight:600}.cam .shutter{position:absolute;left:159px;top:716px;width:72px;height:72px;border-radius:36px;box-shadow:inset 0 0 0 4px #fff;display:flex;align-items:center;justify-content:center;transition:transform 160ms var(--ease)}.cam .shutter::after{content:'';width:58px;height:58px;border-radius:29px;background:#fff}.cam .shutter:active{transform:scale(.94)}.cam .lib{position:absolute;left:40px;top:728px;width:48px;height:48px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}.cam .flash{position:absolute;right:40px;top:728px;width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center}@keyframes camGuide{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.cam .guide g{animation:fadeIn 200ms both}.cam .scene{animation:none}}"}-->
+<main class="scr cam {{theme}}">
+<svg class="scene" viewBox="0 0 390 844" width="390" height="844" role="img" aria-label="Live camera view: a steel thali with a katori of rajma, rice and a small salad">
+  <defs>
+    <filter id="cmSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="cmSoft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="cmGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer></filter>
+    <clipPath id="cmBed"><circle cx="200" cy="404" r="134"/></clipPath>
+    <clipPath id="cmRajma"><circle cx="146" cy="350" r="44"/></clipPath>
+  </defs>
+  <!-- table -->
+  <rect width="390" height="844" fill="#3b3530"/>
+  <rect x="0" y="0" width="128" height="844" fill="#3e3833"/>
+  <rect x="262" y="0" width="128" height="844" fill="#38322d"/>
+  <path d="M128 0V844M262 0V844" stroke="#2c2723" stroke-width="1.5"/>
+  <path d="M40 0C44 220 36 480 46 844M190 0C186 300 196 560 188 844M318 0C322 260 314 600 322 844" stroke="#342e2a" stroke-width="1" fill="none"/>
+  <!-- thali shadow, rim, bed -->
+  <circle cx="208" cy="414" r="152" fill="#000" opacity=".42" filter="url(#cmSoft)"/>
+  <circle cx="200" cy="404" r="150" fill="#8c918e"/>
+  <path d="M86 336A136 136 0 0 1 214 268" fill="none" stroke="#c4c8c5" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  <path d="M318 470A136 136 0 0 1 250 532" fill="none" stroke="#6f7471" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <circle cx="200" cy="404" r="134" fill="#a2a7a4" stroke="#7a7f7c" stroke-width="1.5"/>
+  <g clip-path="url(#cmBed)">
+    <path d="M40 330L250 240L290 262L70 380Z" fill="#fff" opacity=".07"/>
+    <circle cx="200" cy="404" r="60" fill="none" stroke="#959a97" stroke-width="1"/>
+  </g>
+  <!-- rice mound -->
+  <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#000" opacity=".28" filter="url(#cmSoft2)" transform="translate(4 6)"/>
+  <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#d6cfbf"/>
+  <path d="M300 404C304 428 292 452 268 460C246 466 226 460 214 444C238 450 268 446 284 426C292 416 296 410 300 404Z" fill="#bfb7a5"/>
+  <path d="M220 384C222 366 240 356 258 358C246 364 232 374 228 392Z" fill="#ddd7c9"/>
+  <g stroke="#ebe6da" stroke-width="2" stroke-linecap="round"><path d="M236 382l5-2M252 372l5 1M268 384l4 3M246 400l5-1M262 410l4 2M282 398l3 4M232 416l5 1M250 428l4-3M270 432l5 0M288 420l2 4M240 446l5 1M276 448l4-2"/></g>
+  <g stroke="#c4bcaa" stroke-width="1.6" stroke-linecap="round"><path d="M244 390l4 2M260 396l4-2M276 404l3 3M228 400l4 2M256 440l4 1M292 410l2 4"/></g>
+  <!-- salad -->
+  <g>
+    <circle cx="126" cy="470" r="14" fill="#6c7a52"/><circle cx="126" cy="470" r="11.5" fill="#b3bc97"/><circle cx="126" cy="470" r="6" fill="#cdd3b4"/>
+    <circle cx="148" cy="486" r="14" fill="#6c7a52"/><circle cx="148" cy="486" r="11.5" fill="#b3bc97"/><circle cx="148" cy="486" r="6" fill="#cdd3b4"/>
+    <circle cx="170" cy="464" r="13" fill="#97433a"/><path d="M170 456l5 8-5 8-5-8z" fill="#b8665a" opacity=".9"/><circle cx="170" cy="464" r="3" fill="#cf8c7f"/>
+    <circle cx="132" cy="498" r="11" fill="none" stroke="#d2c8c4" stroke-width="3"/>
+    <circle cx="174" cy="492" r="12" fill="#97433a"/><circle cx="174" cy="492" r="3" fill="#cf8c7f"/>
+    <path d="M188 506C198 504 208 498 218 488" fill="none" stroke="#56703a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- spoon -->
+  <g>
+    <path d="M276 498L326 466" stroke="#000" stroke-width="7" stroke-linecap="round" opacity=".25" filter="url(#cmSoft2)" transform="translate(3 4)"/>
+    <ellipse cx="262" cy="506" rx="15" ry="10" transform="rotate(-33 262 506)" fill="#b8bdba"/>
+    <ellipse cx="260" cy="507" rx="9" ry="5.5" transform="rotate(-33 260 507)" fill="#9da29f"/>
+    <path d="M276 498L326 466" stroke="#b8bdba" stroke-width="5" stroke-linecap="round"/>
+    <path d="M286 490L322 467" stroke="#dfe2e0" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <!-- rajma katori -->
+  <circle cx="151" cy="356" r="55" fill="#000" opacity=".4" filter="url(#cmSoft2)"/>
+  <circle cx="146" cy="350" r="54" fill="#a6aba8" stroke="#7d827f" stroke-width="1.2"/>
+  <path d="M104 330A46 46 0 0 1 150 300" fill="none" stroke="#d4d7d5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <circle cx="146" cy="350" r="46.5" fill="#6a6f6c"/>
+  <circle cx="146" cy="350" r="44" fill="#55251a"/>
+  <g clip-path="url(#cmRajma)">
+    <circle cx="140" cy="342" r="40" fill="#5f2a1e"/>
+    <g fill="#6d3022"><ellipse cx="128" cy="330" rx="7" ry="4.2" transform="rotate(-20 128 330)"/><ellipse cx="146" cy="324" rx="7" ry="4.2" transform="rotate(15 146 324)"/><ellipse cx="164" cy="334" rx="7" ry="4.2" transform="rotate(40 164 334)"/><ellipse cx="120" cy="350" rx="7" ry="4.2" transform="rotate(70 120 350)"/><ellipse cx="138" cy="346" rx="7" ry="4.2" transform="rotate(-35 138 346)"/><ellipse cx="156" cy="352" rx="7" ry="4.2" transform="rotate(10 156 352)"/><ellipse cx="172" cy="356" rx="7" ry="4.2" transform="rotate(-60 172 356)"/><ellipse cx="130" cy="366" rx="7" ry="4.2" transform="rotate(25 130 366)"/><ellipse cx="148" cy="370" rx="7" ry="4.2" transform="rotate(-10 148 370)"/><ellipse cx="164" cy="374" rx="7" ry="4.2" transform="rotate(50 164 374)"/><ellipse cx="140" cy="386" rx="7" ry="4.2" transform="rotate(-50 140 386)"/></g>
+    <g fill="#46190f"><ellipse cx="137" cy="334" rx="6.5" ry="4" transform="rotate(60 137 334)"/><ellipse cx="156" cy="340" rx="6.5" ry="4" transform="rotate(-25 156 340)"/><ellipse cx="126" cy="358" rx="6.5" ry="4" transform="rotate(-5 126 358)"/><ellipse cx="146" cy="358" rx="6.5" ry="4" transform="rotate(80 146 358)"/><ellipse cx="160" cy="364" rx="6.5" ry="4" transform="rotate(20 160 364)"/><ellipse cx="154" cy="384" rx="6.5" ry="4" transform="rotate(-30 154 384)"/></g>
+    <g fill="#9a5642" opacity=".8"><ellipse cx="127" cy="328" rx="2.4" ry="1.2" transform="rotate(-20 127 328)"/><ellipse cx="145" cy="322" rx="2.4" ry="1.2"/><ellipse cx="137" cy="344" rx="2.4" ry="1.2" transform="rotate(-35 137 344)"/><ellipse cx="155" cy="350" rx="2.4" ry="1.2"/><ellipse cx="129" cy="364" rx="2.4" ry="1.2" transform="rotate(25 129 364)"/><ellipse cx="147" cy="368" rx="2.4" ry="1.2"/></g>
+  </g>
+  <!-- grain and dim: the live frame sits a step back so the guide reads -->
+  <rect width="390" height="844" filter="url(#cmGrain)"/>
+  <rect width="390" height="844" fill="#000" opacity=".26"/>
+</svg>
+
+<svg class="guide" viewBox="0 0 390 844" aria-hidden="true">
+  <g>
+    <circle cx="195" cy="404" r="162" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="11 8" stroke-linecap="round" opacity=".95"/>
+    <path d="M195 234v16M195 558v16M25 404h16M349 404h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>
+
+<p class="hint h1 glass-d">Fit the plate inside the circle</p>
+<p class="hint h2 glass-d">Keep a katori or spoon in view for size</p>
+
+<div class="hs between" style="position:absolute;top:58px;left:16px;right:16px;z-index:5">
+  <a class="gbtn glass-d" href="log-sheet.dc.html" aria-label="Close camera"><i class="i i-x s18 b"></i></a>
+</div>
+
+<div class="band" aria-hidden="true"></div>
+<nav class="modes" aria-label="Camera mode">
+  <a href="barcode.dc.html">Packet</a>
+  <span class="on" aria-current="true">Plate</span>
+  <a href="menu.dc.html">Menu</a>
+</nav>
+<button class="lib" aria-label="Choose from photo library">
+  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#4a423b"/><circle cx="25" cy="26" r="17" fill="#8f9491"/><circle cx="25" cy="26" r="13.5" fill="#a5aaa7"/><circle cx="19" cy="21" r="6.5" fill="#7a6a2e"/><circle cx="19" cy="21" r="5" fill="#b08a2f"/><ellipse cx="30" cy="31" rx="7" ry="5" fill="#cbb98c"/><rect width="48" height="48" fill="#000" opacity=".12"/></svg>
+</button>
+<a class="shutter" href="portion.dc.html" aria-label="Take photo"></a>
+<button class="flash glass-d" aria-label="Flash, off"><i class="i i-flash s20"></i></button>
+<!--sb:light-->
+<!--home:light-->
+</main>

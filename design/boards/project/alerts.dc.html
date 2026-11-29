@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alerts</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="family.dc.html" aria-label="Back to Family"><i class="i i-chev-l s20 b"></i></a>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="lt">Alerts</h1>
+  </div>
+
+  <h2 class="sh" style="margin-top:16px">Today</h2>
+  <section class="card" style="padding:14px 16px 12px" aria-label="Skip today alert, 11:40 AM">
+    <div class="hs between">
+      <span class="hs g8"><i class="vg vg-skip s20"></i><span class="hl vw vw-skip">Skip today</span></span>
+      <span class="sub c-ink2">11:40 AM</span>
+    </div>
+    <p class="co" style="margin-top:8px">Mummy logged lite salt at 11:40 AM. It's a potassium salt substitute, and she has kidney disease and takes telmisartan.</p>
+    <div class="hs g8" style="margin-top:12px">
+      <button class="btn2 sm"><i class="i i-phone s18 b"></i>Call Mummy</button>
+      <a class="btnp" href="verdict-skip.dc.html" style="font-size:15px">See her check</a>
+    </div>
+  </section>
+
+  <h2 class="sh">Earlier</h2>
+  <div class="grp">
+    <a class="r ti" href="lab-result.dc.html">
+      <span class="tile"><i class="i i-testtube s20"></i></span>
+      <span class="t"><span class="bd">Lab result: potassium 5.2</span><span class="s">9 November, above range</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <h2 class="sh">Alert me about</h2>
+  <div class="grp">
+    <div class="r"><span class="t bd">Skip today meals</span><span class="tg on" role="switch" aria-checked="true" aria-label="Skip today meals"></span></div>
+    <div class="r"><span class="t bd">Lab results out of range</span><span class="tg on" role="switch" aria-checked="true" aria-label="Lab results out of range"></span></div>
+    <div class="r"><span class="t bd">Missed medicines</span><span class="tg" role="switch" aria-checked="false" aria-label="Missed medicines"></span></div>
+    <button class="r" style="width:100%;text-align:left" aria-label="Quiet hours, 10:00 PM to 7:00 AM. Change">
+      <span class="t bd">Quiet hours</span>
+      <span class="v">10:00 PM to 7:00 AM</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+  </div>
+  <p class="sf">Alerts arrive within a minute. During quiet hours they wait until 7:00 AM.</p>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

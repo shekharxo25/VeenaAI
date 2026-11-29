@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Conditions (Health)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.r.cond{display:block;padding:14px 16px 16px}.mod{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface2)}.mod .i{margin-top:2px;flex:none}.mod b{display:block;font:600 15px/21px var(--text)}.mod span{display:block;font:400 15px/21px var(--text);color:var(--ink2)}.mod .dr{color:var(--pen)}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="health.dc.html" aria-label="Back to Health"><i class="i i-chev-l s20 b"></i></a>
+    <button class="gcap"><i class="i i-pencil s20"></i>Edit</button>
+  </div>
+  <div class="ltwrap" style="margin-top:2px">
+    <h1 class="lt">Conditions</h1>
+    <p class="sub c-ink2" style="margin-top:4px">VeenaAI checks every meal against all three, together.</p>
+  </div>
+
+  <div class="grp" style="margin-top:16px">
+    <div class="r cond">
+      <p class="hl">Type 2 diabetes</p>
+      <p class="sub c-ink2">Diagnosed 2016, with Dr Shah</p>
+      <div class="mod"><i class="i i-check s18 b"></i><p><b>Full guidance</b><span>Tracks carbs at every meal.</span></p></div>
+    </div>
+    <div class="r cond">
+      <p class="hl">Kidney disease, stage 3b</p>
+      <p class="sub c-ink2">Diagnosed 2021, with Dr Mehta</p>
+      <div class="mod"><i class="i i-shield s18 b"></i><p><b>Safety rules now</b><span>Full guidance for kidney health arrives in April 2027.</span><span class="dr">Dr Mehta's potassium target is tracked already.</span></p></div>
+    </div>
+    <div class="r cond">
+      <p class="hl">High blood pressure</p>
+      <p class="sub c-ink2">Diagnosed 2014</p>
+      <div class="mod"><i class="i i-check s18 b"></i><p><b>Full guidance</b><span>Tracks sodium at every meal.</span></p></div>
+    </div>
+  </div>
+
+  <div class="grp" style="margin-top:12px">
+    <a class="r tight" href="conditions.dc.html" style="color:var(--pen)!important"><i class="i i-plus s20 b"></i><span class="t bde">Add a condition</span></a>
+  </div>
+  <p class="sf">Full guidance means VeenaAI tracks budgets for this condition. Safety rules mean it always checks medicines, allergies and dangerous combinations.</p>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

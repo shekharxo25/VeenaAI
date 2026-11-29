@@ -1,0 +1,39 @@
+<!--{"title":"Doctor's targets","w":390,"h":844,"style":".onav{position:absolute;top:54px;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:20}.oprog{position:absolute;top:108px;left:16px;right:16px;height:3px;border-radius:2px;background:var(--rule);z-index:20}.oprog>i{display:block;height:100%;border-radius:2px;background:var(--ink2)}.obody{position:absolute;left:0;right:0;top:124px;bottom:0;overflow:hidden}.obar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;display:flex;flex-direction:column;gap:2px;background:linear-gradient(to bottom,transparent,var(--ground) 20px);z-index:30}.obar.two{padding-bottom:24px}.r.dr::after{content:'';position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:1px;background:var(--pen)}.xl-t{display:flex;flex-direction:column;padding:8px 0}.xl-t+.xl-t{border-top:1px solid var(--rule)}.xl-t .w{font:500 17px/23px var(--disp);font-stretch:90%;color:var(--ink);font-variant-numeric:tabular-nums}.xl-t .m{font:400 15px/21px var(--text);color:var(--ink2)}"}-->
+<main class="scr {{theme}}">
+<!--sb-->
+<div class="onav">
+  <a class="gbtn" href="labs-confirm.dc.html" aria-label="Back"><i class="i i-chev-l s20 b"></i></a>
+</div>
+<div class="oprog" role="progressbar" aria-label="Setting up, step 7 of 11" aria-valuemin="0" aria-valuemax="11" aria-valuenow="7"><i style="width:63.6%"></i></div>
+
+<div class="obody">
+  <h1 class="t1 px16">Did your doctor give you any limits?</h1>
+  <p class="co c-ink2 px16" style="margin-top:8px">Add them here and every check uses them.</p>
+
+  <div class="grp" style="margin-top:16px">
+    <a class="r ti dr" href="targets.dc.html" aria-label="Potassium under 2,000 milligrams a day. Set by Dr Mehta, 12 October. Edit" style="padding-top:12px;padding-bottom:12px">
+      <span class="tile"><i class="i i-stetho s20 c-pen"></i></span>
+      <span class="t"><span class="bde c-pen" style="display:block">Potassium under <span class="num">2,000 mg</span> a day</span><span class="fn c-pen" style="display:block;margin-top:1px">Dr Mehta, 12 October</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <button class="r ti" style="width:100%;text-align:left"><span class="tile" style="background:var(--penWash)"><i class="i i-plus s20 b c-pen"></i></span><span class="t bd c-pen">Add another</span></button>
+  </div>
+  <p class="sf">Your doctor's targets always win over standard limits.</p>
+
+  <h2 class="sh">Where to look</h2>
+  <div class="card" style="padding:12px 16px 6px">
+    <p class="sub c-ink2">On a prescription or discharge note, a limit may look like this:</p>
+    <div style="margin-top:6px" role="list" aria-label="Examples of how doctors write limits">
+      <div class="xl-t" role="listitem"><span class="w">K+ &lt; 2 g/day</span><span class="m">means potassium under 2,000 mg a day</span></div>
+      <div class="xl-t" role="listitem"><span class="w">Fluids 1.5 L/day</span><span class="m">means fluid under 1.5 L a day</span></div>
+      <div class="xl-t" role="listitem"><span class="w">Salt &lt; 5 g/day</span><span class="m">means sodium under 2,000 mg a day</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="obar two">
+  <a class="btn xl" href="habits.dc.html">Continue</a>
+  <a class="btnp" href="habits.dc.html" style="align-self:center">Skip for now</a>
+</div>
+<!--home-->
+</main>

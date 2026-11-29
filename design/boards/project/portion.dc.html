@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Confirm dish and portion</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.vsheet{position:absolute;left:0;right:0;top:58px;bottom:0;background:var(--surface);border-radius:38px 38px 0 0;overflow:hidden;z-index:71}.pt .home{z-index:90}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:20px 16px 34px;background:linear-gradient(to bottom,transparent,var(--surface) 20px);z-index:5}.thumb{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none;display:block}.cands{background:var(--surface2);margin:0 16px}.cands .r{min-height:52px;padding:8px 16px}.cands .r.sel{background:var(--penWash)}.rad{width:24px;height:24px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ruleStrong);flex:none;display:flex;align-items:center;justify-content:center}.sel .rad{background:var(--pen);box-shadow:none;color:var(--onPen)}.conf{font:500 13px/18px var(--text);color:var(--ink2);white-space:nowrap}.sel .conf{color:var(--pen)}.item{display:grid;grid-template-columns:60px 1fr;column-gap:8px;align-items:center}.item .lab{font:600 17px/23px var(--text);padding-left:4px}.est{display:flex;align-items:center;gap:6px;margin:8px 0 0 68px;font:400 13px/18px var(--text);color:var(--ink2)}.qcard{margin-top:14px;padding:12px 14px 14px;border-radius:16px;background:var(--surface2)}.qopt{flex:1;height:44px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--ruleStrong);display:flex;align-items:center;justify-content:center;font:500 16px/1 var(--text);color:var(--ink)}</style>
+</helmet>
+<main class="scr pt {{theme}}" style="background:#000">
+<div class="sb light" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="behind" style="background:#2a2521;top:12px" aria-hidden="true"></div>
+<div class="scrim" style="z-index:2"></div>
+<section class="vsheet" aria-label="Confirm dish and portion">
+  <div class="grabber"></div>
+  <div class="hs between" style="padding:8px 16px 0;height:52px">
+    <a class="gbtn" href="today.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+    <a class="gcap" href="camera.dc.html"><i class="i i-camera s20"></i>Retake</a>
+  </div>
+
+  <div class="hs g12 px16" style="margin-top:10px">
+    <svg class="thumb" viewBox="40 236 320 336" role="img" aria-label="Your photo: a steel thali with rajma, rice and salad">
+      <rect x="40" y="236" width="320" height="336" fill="#3b3530"/>
+      <circle cx="200" cy="404" r="150" fill="#8c918e"/><circle cx="200" cy="404" r="134" fill="#a2a7a4"/>
+      <path d="M206 392C204 360 232 344 258 350C286 352 306 372 304 398C308 424 296 452 268 460C240 468 214 456 208 432C200 418 208 406 206 392Z" fill="#d6cfbf"/>
+      <circle cx="126" cy="470" r="14" fill="#b3bc97"/><circle cx="148" cy="486" r="14" fill="#b3bc97"/><circle cx="170" cy="464" r="13" fill="#97433a"/><circle cx="174" cy="492" r="12" fill="#97433a"/>
+      <circle cx="146" cy="350" r="54" fill="#a6aba8"/><circle cx="146" cy="350" r="46" fill="#5a271c"/>
+      <rect x="40" y="236" width="320" height="336" fill="#000" opacity=".12"/>
+    </svg>
+    <div>
+      <p class="fn c-ink2">Lunch, 1:12 PM</p>
+      <h1 class="t2" style="margin-top:1px">Confirm dish and portion</h1>
+    </div>
+  </div>
+
+  <h2 class="sh" style="margin:18px 20px 8px">What is this?</h2>
+  <div class="grp cands" role="radiogroup" aria-label="What is this?">
+    <button class="r sel" role="radio" aria-checked="true" style="width:100%;text-align:left"><span class="rad"><i class="i i-check s14 b"></i></span><span class="t bd">Rajma chawal<span class="c-ink2" lang="hi" style="margin-left:8px">राजमा चावल</span></span><span class="conf">Likely</span></button>
+    <button class="r" role="radio" aria-checked="false" style="width:100%;text-align:left"><span class="rad"></span><span class="t bd">Chole chawal<span class="c-ink2" lang="hi" style="margin-left:8px">छोले चावल</span></span><span class="conf">Maybe</span></button>
+    <button class="r" role="radio" aria-checked="false" style="width:100%;text-align:left"><span class="rad"></span><span class="t bd">Dal chawal<span class="c-ink2" lang="hi" style="margin-left:8px">दाल चावल</span></span><span class="conf">Maybe</span></button>
+  </div>
+
+  <h2 class="sh" style="margin:22px 20px 8px">How much, in katoris</h2>
+  <div class="px16">
+    <div class="item"><span class="lab">Rajma</span>
+    <div class="portion" role="radiogroup" aria-label="Rajma, katoris, not chosen yet">
+      <span role="radio" aria-checked="false">½</span><span role="radio" aria-checked="false">1</span><span role="radio" aria-checked="false">1½</span><span role="radio" aria-checked="false">2</span><span role="radio" aria-checked="false" style="font-family:var(--text);font-size:15px;padding-top:3px">Other</span>
+    </div></div>
+    <p class="est"><i class="i i-photo s16"></i><span>From the photo: <span class="num w5 c-ink">1 to 1½ katori</span></span></p>
+
+    <div class="qcard reveal">
+      <p class="hl">Is the rajma closer to 1 katori or 1½?</p>
+      <p class="fn c-ink2" style="margin-top:2px">Your kidney check changes between the two.</p>
+      <div class="hs g8" style="margin-top:12px" role="group" aria-label="Choose the closer portion">
+        <button class="qopt"><span><span class="num" style="font-size:17px">1</span> katori</span></button>
+        <button class="qopt"><span><span class="num" style="font-size:17px">1½</span> katori</span></button>
+      </div>
+    </div>
+
+    <div class="item" style="margin-top:16px"><span class="lab">Rice</span>
+    <div class="portion" role="radiogroup" aria-label="Rice, katoris">
+      <span role="radio" aria-checked="false">½</span><span class="on" role="radio" aria-checked="true">1</span><span role="radio" aria-checked="false">1½</span><span role="radio" aria-checked="false">2</span><span role="radio" aria-checked="false" style="font-family:var(--text);font-size:15px;padding-top:3px">Other</span>
+    </div></div>
+    <p class="est"><i class="i i-photo s16"></i><span>From the photo: <span class="num w5 c-ink">about 1 katori</span></span></p>
+  </div>
+
+  <div class="actionbar">
+    <a class="btn xl" href="verdict-less.dc.html">Check this meal</a>
+  </div>
+</section>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping list</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.actionbar{position:absolute;left:0;right:0;bottom:0;padding:24px 16px 30px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(to bottom,transparent,var(--ground) 24px);z-index:30}.sl .r{min-height:46px;padding-top:8px;padding-bottom:8px;cursor:pointer}.sl .r+.r::before{left:52px}.sl .cb{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ruleStrong);flex:none;display:flex;align-items:center;justify-content:center;color:var(--onPen)}.sl .cb.on{background:var(--pen);box-shadow:none}.sl .qty{font-family:var(--disp);font-weight:500;font-stretch:90%;font-variant-numeric:tabular-nums;font-size:17px;line-height:22px;color:var(--ink);white-space:nowrap}.sl .done .bd,.sl .done .qty{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--ink2);text-decoration-thickness:1px}.sl .sh{margin-top:18px}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content sl">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="week-plan.dc.html" aria-label="Back to Week plan"><i class="i i-chev-l s20 b"></i></a>
+    <button class="gbtn" aria-label="Share list"><i class="i i-share s20"></i></button>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="lt">Shopping list</h1>
+    <p class="sub c-ink2" style="margin-top:2px">For 30 November to 6 December, 9 of 12 still to buy</p>
+  </div>
+
+  <h2 class="sh">Vegetables</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Lauki</span><span class="qty">1</span></div>
+    <div class="r done" role="checkbox" aria-checked="true"><span class="cb on"><i class="i i-check s16 b"></i></span><span class="t bd">Onions</span><span class="qty">6</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Tomatoes</span><span class="qty">2</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Cucumber</span><span class="qty">2</span></div>
+  </div>
+
+  <h2 class="sh">Dals and grains</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Rajma</span><span class="qty">250 g</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Chana dal</span><span class="qty">500 g</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Moong dal</span><span class="qty">500 g</span></div>
+    <div class="r done" role="checkbox" aria-checked="true"><span class="cb on"><i class="i i-check s16 b"></i></span><span class="t bd">Rice</span><span class="qty">2 kg</span></div>
+  </div>
+
+  <h2 class="sh">Dairy</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Curd</span><span class="qty">500 g</span></div>
+  </div>
+
+  <h2 class="sh">Spices and oil</h2>
+  <div class="grp" role="list">
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Amchur</span><span class="qty">1 packet</span></div>
+    <div class="r done" role="checkbox" aria-checked="true"><span class="cb on"><i class="i i-check s16 b"></i></span><span class="t bd">Jeera</span><span class="qty">1 packet</span></div>
+    <div class="r" role="checkbox" aria-checked="false"><span class="cb"></span><span class="t bd">Mustard oil</span><span class="qty">1 L</span></div>
+  </div>
+</div>
+<div class="actionbar">
+  <button class="btn xl"><i class="i i-share s20 b"></i>Share list</button>
+  <p class="fn c-ink2" style="text-align:center">Shares as plain text, ready for WhatsApp.</p>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

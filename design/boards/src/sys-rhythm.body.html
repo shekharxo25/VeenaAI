@@ -1,0 +1,42 @@
+<!--{"title":"Rhythm: a streak rebuilt","w":1440,"h":900,"style":".sy-head{position:absolute;left:64px;top:56px}.sy-k{font:500 15px/21px var(--text);color:var(--ink2)}.sy-h{font:600 52px/56px var(--disp);font-stretch:90%;letter-spacing:-.8px;margin-top:4px}.sy-foot{position:absolute;left:64px;right:64px;bottom:26px;display:flex;justify-content:space-between;font:400 13px/18px var(--text);color:var(--ink3)}.sy-t{font:600 22px/27px var(--disp);font-stretch:90%;letter-spacing:-.2px}.cap2{font:400 13px/18px var(--text);color:var(--ink2)}.tn{font-family:var(--disp);font-weight:500;font-stretch:90%;font-variant-numeric:tabular-nums}.fl{position:absolute;left:64px;top:172px;width:796px;display:grid;grid-template-columns:196px 1fr 214px;column-gap:28px}.fc{border-top:1.5px solid var(--ink);padding-top:10px}.fc h3{font:600 20px/25px var(--disp);font-stretch:90%;letter-spacing:-.15px}.fc p,.fc li{font:400 14px/20px var(--text);color:var(--ink2);margin-top:8px}.fc li{position:relative;padding-left:14px;margin-top:6px}.fc li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:1.5px;background:var(--ink3)}.fc ul{margin-top:8px}.fc ul li:first-child{margin-top:0}.ru{position:absolute;left:64px;top:488px;width:796px}.ru ol{margin-top:8px}.ru li{display:grid;grid-template-columns:30px 214px 1fr;column-gap:12px;align-items:baseline;padding:8px 0 9px;border-top:1px solid var(--rule)}.rn{font-size:20px;line-height:22px;color:var(--ink2)}.rt2{font:600 15px/21px var(--text)}.rx{font:400 14px/20px var(--text);color:var(--ink2)}.ex{position:absolute;left:900px;right:64px;top:172px;border-top:1.5px solid var(--ink);padding-top:10px}.ex .sy-t{font-size:20px;line-height:25px}.exc{background:var(--surface);border-radius:20px;padding:14px 20px 18px;margin-top:10px}.exc .lab{font:600 15px/21px var(--text);color:var(--ink2)}.exc svg{display:block;margin-top:12px}.lg{display:flex;gap:22px;margin-top:14px;align-items:center}.lg span{display:flex;align-items:center;gap:8px;font:400 13px/18px var(--text);color:var(--ink2)}.lg .sw2{display:block;height:22px;overflow:hidden;flex:none}.lg svg{display:block;margin:0}.pl{margin-top:16px;padding-top:12px;border-top:1px solid var(--rule)}.pl p{font:400 15px/21px var(--text)}.pl p b{font-weight:600}.ms{position:absolute;left:900px;right:64px;top:548px}.ms ul{margin-top:8px}.ms li{display:flex;justify-content:space-between;gap:16px;font:400 14px/20px var(--text);padding:7px 0 8px;border-top:1px solid var(--rule)}.ms li span:last-child{color:var(--ink2);text-align:right}.kill{font:600 17px/23px var(--text);margin-top:12px;padding-top:10px;border-top:1.5px solid var(--ink)}"}-->
+<main class="scr {{theme}}" style="width:1440px;height:900px">
+  <header class="sy-head">
+    <p class="sy-k">VeenaAI design system</p>
+    <h1 class="sy-h">Rhythm: a streak rebuilt for chronic illness</h1>
+  </header>
+
+  <section class="fl" aria-label="The filter"><div class="fc"><h3>Why it works in Duolingo</h3><p>The daily action is small: one lesson. Practice compounds. Losing a visible count is a mild sting that brings people back.</p></div><div class="fc"><h3>Why it might not work here</h3><ul><li>Counting eating well would reward hiding a Skip today meal, and corrupt the record that safety and caregivers rely on.</li><li>Hospital stays, fasts (Ekadashi, Navratri, Ramzan), weddings and bad weeks would break a daily count.</li><li>Loss aversion about health turns into shame, and shame stops people opening the app.</li><li>A nag that competes with a medicine reminder is a safety problem.</li><li>Points, badges and leaderboards compare illnesses. That is unkind.</li></ul></div><div class="fc"><h3>What we changed</h3><p>Count the check, never the verdict. Weekly, with a goal the person picks. Forgiveness first. Off clinical screens. Notify rarely, and only when it is truly at risk. Measure it, and remove it if day 7 does not move.</p></div></section>
+
+  <section class="ru" aria-label="The rules, in order">
+    <h2 class="sy-t">The rules, in order</h2>
+    <ol><li><span class="rn tn">1</span><span class="rt2">One small action counts.</span><span class="rx">A day counts when the person checks or logs at least one meal. A Skip today counts exactly as much as a Go ahead. A logged fasting day counts.</span></li><li><span class="rn tn">2</span><span class="rt2">Forgiveness first.</span><span class="rx">A weekly goal of 3, 5 or 7 days, default 5. Pause covers hospital stays, travel or illness for up to 14 days at a time, as often as needed, never bought.</span></li><li><span class="rn tn">3</span><span class="rt2">Notify only when it is at risk.</span><span class="rx">Opt-in, at most once a week, never in quiet hours or within 30 minutes of a medicine reminder, never the same message twice in a row.</span></li><li><span class="rn tn">4</span><span class="rt2">Nothing to win.</span><span class="rx">No points, badges, flames, levels, leaderboards or confetti, and no comparing people. Meeting the goal changes one line of text.</span></li><li><span class="rn tn">5</span><span class="rt2">Behind a flag.</span><span class="rx"><span class="tn">FeatureFlags.rhythm</span> for half of new users at install. Day 7 and day 30 retention are compared between the halves.</span></li></ol>
+  </section>
+
+  <section class="ex" aria-label="How it looks">
+    <h2 class="sy-t">How it looks</h2>
+    <div class="exc">
+      <p class="lab">Rhythm</p>
+      <!--gen:rhythm {"days":["full","full","empty","full","todo","todo","todo"],"size":36,"gap":24}-->
+      <p class="hl" style="margin-top:6px">Checked before eating on 3 of 5 days this week</p>
+      <p class="sub c-ink2">Steady for 6 weeks</p>
+    </div>
+    <div class="lg" aria-label="Day states"><span><i class="sw2"><!--gen:rhythm {"days":["full"],"labels":[""],"size":22,"gap":0}--></i>Counted</span><span><i class="sw2"><!--gen:rhythm {"days":["todo"],"labels":[""],"size":22,"gap":0}--></i>Not yet</span><span><i class="sw2"><!--gen:rhythm {"days":["today"],"labels":[""],"size":22,"gap":0}--></i>Today, not checked</span><span><i class="sw2"><!--gen:rhythm {"days":["paused"],"labels":[""],"size":22,"gap":0}--></i>Paused</span></div>
+    <div class="pl">
+      <p><b>Lives in</b> Day summary, Week, Rhythm detail, Settings.</p>
+      <p><b>Never on a clinical screen:</b> not the plate, a verdict, a lab result, a medicine or urgent help.</p>
+    </div>
+  </section>
+
+  <section class="ms" aria-label="What to measure">
+    <h2 class="sy-t">What we measure</h2>
+    <ul>
+      <li><span>Day 7 and day 30 retention</span><span>flag on vs off, the one number</span></li>
+      <li><span>Pauses used, weeks met and missed</span><span>is forgiveness used</span></li>
+      <li><span>Notifications turned off</span><span>flag on vs off</span></li>
+      <li><span>Share of checks ending in Skip today</span><span>must not drop</span></li>
+    </ul>
+    <p class="kill">Remove it if day 7 is flat after four weeks.</p>
+  </section>
+
+  <footer class="sy-foot"><span>VeenaAI iOS design v2, November 2026</span><span>Rhythm counts checks, not what the verdict was. Source: DESIGN.md, section 15</span></footer>
+</main>

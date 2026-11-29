@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lock screen</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.ls{background:#000}.ls .wall{position:absolute;inset:0;width:auto;height:auto;z-index:0}.ls .sb .time{display:none}.ls-lock{position:absolute;top:56px;left:50%;margin-left:-8px;z-index:52}.ls-date{position:absolute;top:82px;left:0;right:0;text-align:center;color:#fff;font:600 20px/24px var(--sys);opacity:.9;z-index:2}.ls-time{position:absolute;top:104px;left:0;right:0;text-align:center;color:#fff;font:600 108px/1 var(--disp);font-stretch:100%;font-variant-numeric:tabular-nums;letter-spacing:-2px;z-index:2}.ls-btn{position:absolute;bottom:40px;width:50px;height:50px;border-radius:25px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;color:#fff;z-index:2}.lw{position:absolute;top:226px;z-index:2;color:#fff}.lw-c{left:79px;width:72px;height:72px;border-radius:36px;background:rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:600 13px/16px var(--sys);text-decoration:none}.lw-r{left:163px;width:150px;height:72px;display:flex;flex-direction:column;justify-content:center;font:400 15px/19px var(--sys)}.lw-r b{font-weight:600}.ng{position:absolute;left:14px;right:14px;bottom:112px;z-index:3}.ng-h{display:flex;align-items:center;gap:8px;padding:0 2px 10px 4px}.ng-h .nm{flex:1;color:#fff;font:600 22px/26px var(--disp);font-stretch:100%}.ng-h .pill{height:30px;padding:0 12px;border-radius:15px;background:rgba(255,255,255,.16);color:#fff;font:500 14px/30px var(--sys)}.ng-h .x{width:30px;height:30px;border-radius:15px;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center}.nt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px 13px 12px;border-radius:22px;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);color:var(--ink);text-decoration:none}.nt+.nt{margin-top:8px}.nt .ai{width:38px;height:38px;flex:none;display:block}.nt .ai svg{display:block}.nt .tl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.nt .tl b{font:600 15px/20px var(--text)}.nt .tl span{font:400 13px/18px var(--text);color:var(--ink2);white-space:nowrap}.nt .bd2{font:400 15px/20px var(--text);text-wrap:pretty}.nt .ts{display:flex;align-items:center;gap:4px;font:500 13px/18px var(--text);color:var(--ink2)}</style>
+</helmet>
+<main class="scr {{theme}} ls">
+<div class="scr dark wall" aria-hidden="true"></div>
+<div class="sb light" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<svg class="ls-lock" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path d="M4 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="1.5" y="8.5" width="13" height="10" rx="2.5" fill="#fff"/></svg>
+<p class="ls-date">Thursday, 26 November</p>
+<p class="ls-time">9:41</p>
+
+<a class="lw lw-c" href="camera.dc.html" aria-label="Check a meal. Opens the camera.">
+  <svg width="32" height="18" viewBox="0 0 32 18" aria-hidden="true"><path d="M2.5 4h27" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M4.5 5.5h23c-.6 5.6-4.4 9.5-11.5 9.5S5.1 11.1 4.5 5.5z" fill="#fff"/><path d="M11.5 17h9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-opacity=".8"/></svg>
+  <span>Check</span>
+</a>
+<div class="lw lw-r" role="img" aria-label="Next medicine: Amlodipine 5 mg at 9:00 PM">
+  <span class="hs g4"><i class="i i-pills s16 b"></i><b>Next medicine</b></span>
+  <span>Amlodipine 5 mg</span>
+  <span>9:00 PM</span>
+</div>
+
+<section class="ng" aria-label="VeenaAI notifications">
+  <div class="ng-h">
+    <span class="nm">VeenaAI</span>
+    <button class="pill">Show less</button>
+    <button class="x" aria-label="Clear notifications"><i class="i i-x s14 b"></i></button>
+  </div>
+
+  <a class="nt" href="medicines-list.dc.html">
+    <span class="ai"><svg width="38" height="38" viewBox="0 0 1024 1024" role="img" aria-label="VeenaAI app icon"><rect width="1024" height="1024" rx="229" fill="#18246F"/><circle cx="512" cy="512" r="372" fill="#DDE1DD"/><circle cx="512" cy="512" r="352" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5"/><circle cx="512" cy="512" r="330" fill="#F6F7F6"/><clipPath id="n10"><circle cx="512" cy="312" r="92"/></clipPath><circle cx="512" cy="318" r="114" fill="#000" fill-opacity=".10"/><circle cx="512" cy="312" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="512" cy="312" r="92" fill="#E9ECE9"/><rect clip-path="url(#n10)" x="420" y="303" width="184" height="101" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#n10)" x1="420" x2="604" y1="303" y2="303" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/><clipPath id="n11"><circle cx="685" cy="612" r="92"/></clipPath><circle cx="685" cy="618" r="114" fill="#000" fill-opacity=".10"/><circle cx="685" cy="612" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="685" cy="612" r="92" fill="#E9ECE9"/><rect clip-path="url(#n11)" x="593" y="634" width="184" height="70" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#n11)" x1="593" x2="777" y1="634" y2="634" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/><clipPath id="n12"><circle cx="339" cy="612" r="92"/></clipPath><circle cx="339" cy="618" r="114" fill="#000" fill-opacity=".10"/><circle cx="339" cy="612" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="339" cy="612" r="92" fill="#E9ECE9"/><rect clip-path="url(#n12)" x="247" y="575" width="184" height="129" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#n12)" x1="247" x2="431" y1="575" y2="575" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/></svg></span>
+    <span class="grow">
+      <span class="ts"><i class="i i-clock s14 b"></i>Time Sensitive</span>
+      <span class="tl"><b>Medicine reminder</b><span>1h ago</span></span>
+      <span class="bd2" style="display:block">Time for your 8:00 AM medicines.</span>
+    </span>
+  </a>
+
+  <a class="nt" href="day-summary.dc.html">
+    <span class="ai"><svg width="38" height="38" viewBox="0 0 1024 1024" role="img" aria-label="VeenaAI app icon"><rect width="1024" height="1024" rx="229" fill="#18246F"/><circle cx="512" cy="512" r="372" fill="#DDE1DD"/><circle cx="512" cy="512" r="352" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5"/><circle cx="512" cy="512" r="330" fill="#F6F7F6"/><clipPath id="n20"><circle cx="512" cy="312" r="92"/></clipPath><circle cx="512" cy="318" r="114" fill="#000" fill-opacity=".10"/><circle cx="512" cy="312" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="512" cy="312" r="92" fill="#E9ECE9"/><rect clip-path="url(#n20)" x="420" y="303" width="184" height="101" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#n20)" x1="420" x2="604" y1="303" y2="303" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/><clipPath id="n21"><circle cx="685" cy="612" r="92"/></clipPath><circle cx="685" cy="618" r="114" fill="#000" fill-opacity=".10"/><circle cx="685" cy="612" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="685" cy="612" r="92" fill="#E9ECE9"/><rect clip-path="url(#n21)" x="593" y="634" width="184" height="70" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#n21)" x1="593" x2="777" y1="634" y2="634" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/><clipPath id="n22"><circle cx="339" cy="612" r="92"/></clipPath><circle cx="339" cy="618" r="114" fill="#000" fill-opacity=".10"/><circle cx="339" cy="612" r="112" fill="#FFFFFF" stroke="#C4CAC6" stroke-width="6"/><circle cx="339" cy="612" r="92" fill="#E9ECE9"/><rect clip-path="url(#n22)" x="247" y="575" width="184" height="129" fill="#18246F" fill-opacity=".22"/><line clip-path="url(#n22)" x1="247" x2="431" y1="575" y2="575" stroke="#18246F" stroke-opacity=".7" stroke-width="8"/></svg></span>
+    <span class="grow">
+      <span class="tl"><b>Evening summary</b><span>Yesterday</span></span>
+      <span class="bd2" style="display:block">Your evening summary is ready.</span>
+    </span>
+  </a>
+
+</section>
+
+<button class="ls-btn" style="left:46px" aria-label="Flashlight"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5h9v3.5l-2 3.5V21a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1-.5-.5V9.5l-2-3.5z"/><path d="M12 13v2.5" stroke-linecap="round"/></svg></button>
+<a class="ls-btn" href="camera.dc.html" style="right:46px" aria-label="Camera"><i class="i i-camera s24"></i></a>
+<div class="home light" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="veena.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#C9CDCA}.st-ts{padding:0 16px 14px 60px;position:relative}.st-ts+.r::before{content:'';position:absolute;top:0;left:60px;right:0;height:1px;background:var(--rule);transform:scaleY(.6);transform-origin:top}.st-sl{display:flex;align-items:center;gap:12px;height:32px}.st-sl .trk{position:relative;flex:1;height:4px;border-radius:2px;background:var(--fillTog)}.st-sl .trk .fill{position:absolute;left:0;top:0;bottom:0;width:66.6%;border-radius:2px;background:var(--pen)}.st-sl .trk .tick{position:absolute;top:-3px;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:var(--ruleStrong)}.st-sl .trk .knob{position:absolute;top:50%;left:66.6%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06)}.st-prev{display:flex;align-items:flex-start;gap:10px;font:400 20px/27px var(--text)}.grp .seg{width:176px}.content.scroll{overflow-y:auto;scrollbar-width:none;padding-bottom:40px}.content.scroll::-webkit-scrollbar{display:none}</style>
+</helmet>
+<main class="scr {{theme}}">
+<div class="sb" aria-hidden="true"><span class="time">9:41</span><span class="ic"><i class="s1"></i><i class="s2"></i><i class="s3"></i></span></div><div class="di" aria-hidden="true"></div>
+<div class="content scroll">
+  <div class="hs between" style="height:52px;padding:0 16px">
+    <a class="gbtn" href="today.dc.html" aria-label="Back to Today"><i class="i i-chev-l s20 b"></i></a>
+  </div>
+
+  <div class="px16" style="margin-top:4px">
+    <h1 class="lt">Settings</h1>
+  </div>
+
+  <div class="grp" style="margin-top:14px">
+    <a class="r" href="conditions.dc.html" style="padding-top:10px;padding-bottom:10px">
+      <span class="avatar" style="width:48px;height:48px;font-size:20px" aria-hidden="true">K</span>
+      <span class="t"><span class="hl">Kamla Patel</span><span class="s">Type 2 diabetes, kidney disease, blood pressure</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <div class="grp" style="margin-top:16px">
+    <div class="r ti">
+      <span class="tile"><i class="i i-lang s20"></i></span>
+      <span class="t bd">Language</span>
+      <div class="seg" role="radiogroup" aria-label="Language"><span class="on" role="radio" aria-checked="true">English</span><span role="radio" aria-checked="false" lang="hi">हिन्दी</span></div>
+    </div>
+    <div class="r ti" style="padding-bottom:4px">
+      <span class="tile"><i class="i i-textsize s20"></i></span>
+      <span class="t bd">Text size</span>
+      <span class="v">Larger</span>
+    </div>
+    <div class="st-ts">
+      <div class="st-sl" role="slider" aria-label="Text size" aria-valuetext="Larger, 5 of 7">
+        <span class="fn" aria-hidden="true">A</span>
+        <div class="trk"><span class="fill"></span><i class="tick" style="left:0"></i><i class="tick" style="left:16.66%"></i><i class="tick" style="left:33.33%"></i><i class="tick" style="left:50%"></i><i class="tick" style="left:83.33%"></i><i class="tick" style="left:100%"></i><span class="knob"></span></div>
+        <span style="font:400 22px/1 var(--text)" aria-hidden="true">A</span>
+      </div>
+      <div class="well st-prev" style="margin-top:8px" aria-label="Preview: Have less, decided by kidney health">
+        <i class="vg vg-less s24" style="margin-top:2px"></i>
+        <span><span class="vw vw-less">Have less</span>, decided by kidney health</span>
+      </div>
+    </div>
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-speaker s20"></i></span>
+      <span class="t"><span class="bd">Read-aloud voice</span><span class="s">Hindi, female, normal speed</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+  </div>
+
+  <div class="grp" style="margin-top:16px">
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-scale s20"></i></span>
+      <span class="t bd">Units</span>
+      <span class="v">Katori first</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-moon s20"></i></span>
+      <span class="t"><span class="bd">Quiet hours</span><span class="s">10:00 PM to 7:00 AM</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-bell s20"></i></span>
+      <span class="t bd">Notifications</span>
+      <span class="v">Medicines, alerts</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+    <a class="r ti" href="rhythm.dc.html">
+      <span class="tile"><i class="i i-calendar s20"></i></span>
+      <span class="t"><span class="bd">Rhythm</span><span class="s">5 days a week, reminder off</span></span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+  </div>
+
+  <div class="grp" style="margin-top:16px">
+    <div class="r ti">
+      <span class="tile"><i class="i i-faceid s20"></i></span>
+      <span class="t"><span class="bd">App lock</span><span class="s">Face ID</span></span>
+      <span class="tg on" role="switch" aria-checked="true" aria-label="App lock with Face ID"></span>
+    </div>
+    <a class="r ti" href="plans.dc.html">
+      <span class="tile"><i class="i i-grid s20"></i></span>
+      <span class="t bd">Plans</span>
+      <span class="v">Free</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <a class="r ti" href="privacy.dc.html">
+      <span class="tile"><i class="i i-lockshield s20"></i></span>
+      <span class="t bd">Privacy and data</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <a class="r ti" href="evidence.dc.html">
+      <span class="tile"><i class="i i-books s20"></i></span>
+      <span class="t bd">About the evidence</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </a>
+    <button class="r ti" style="width:100%;text-align:left">
+      <span class="tile"><i class="i i-qbubble s20"></i></span>
+      <span class="t bd">Help and feedback</span>
+      <i class="i i-chev-r s16 chev"></i>
+    </button>
+  </div>
+</div>
+<div class="home" aria-hidden="true"></div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { theme: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

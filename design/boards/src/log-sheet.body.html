@@ -1,0 +1,50 @@
+<!--{"title":"Log sheet","w":390,"h":844,"style":".lsx .sb{z-index:80}.lsx .di{z-index:81}.lsx .home{z-index:90}.ls-head{display:flex;align-items:center;justify-content:space-between;height:56px;padding:4px 12px 0 20px}.usual{display:flex;gap:8px;overflow:hidden;padding:0 16px;margin-top:8px}.uchip{display:flex;flex-direction:column;justify-content:center;flex:none;height:52px;padding:0 16px;border-radius:26px;background:var(--surface2);color:var(--ink);text-align:left}.uchip .n{font:500 15px/19px var(--text)}.uchip .p{font:400 13px/17px var(--text);color:var(--ink2)}.ls-photo{display:flex;align-items:center;gap:14px;height:72px;margin:16px 16px 0;padding:0 14px 0 12px;border-radius:20px;background:var(--surface2);color:var(--ink)!important}.ls-photo .cam{width:48px;height:48px;border-radius:24px;background:var(--pen);color:var(--onPen);display:flex;align-items:center;justify-content:center;flex:none}.ls-grp{background:var(--surface2);margin:12px 16px 0}.ls-grp .tile{background:var(--surface)}.ls-grp button.r{width:100%;text-align:left}"}-->
+<main class="scr lsx {{theme}}">
+<!--sb-->
+<div class="content" aria-hidden="true" inert>
+  <div class="hs between ltwrap" style="padding-top:10px;align-items:flex-start">
+    <div>
+      <h1 class="lt">Today</h1>
+      <p class="dateline" style="margin-top:2px">Thursday, 26 November</p>
+    </div>
+    <span class="gbtn" style="margin-top:-2px"><span class="num6" style="font-size:17px;color:var(--ink)">K</span></span>
+  </div>
+  <section class="card" style="margin-top:14px;padding:8px 8px 4px">
+    <div class="hs center"><!--gen:plate {"size":340,"id":"tp","label":"Today's plate","katoris":[{"name":"Carbs","val":"74 g","frac":0.41,"state":0},{"name":"Sodium","val":"640 mg","frac":0.43,"state":0},{"name":"Fluid","val":"0.7 L","frac":0.47,"state":0},{"name":"Protein","val":"18 g","frac":0.40,"state":0},{"name":"Potassium","val":"560 mg","frac":0.28,"state":0}],"fig":"1,440","unit":"mg potassium","cap":"left today"}--></div>
+  </section>
+</div>
+
+<div class="scrim"></div>
+<section class="sheet" aria-label="Check my lunch" style="padding-bottom:26px">
+  <div class="grabber"></div>
+  <div class="ls-head">
+    <h1 class="t2">Check my lunch</h1>
+    <a class="gbtn" href="today.dc.html" aria-label="Close"><i class="i i-x s18 b"></i></a>
+  </div>
+
+  <h2 class="sh" style="margin:6px 20px 0">Your usual</h2>
+  <div class="usual" role="list">
+    <a class="uchip" role="listitem" href="verdict-less.dc.html" aria-label="Rajma chawal, 1 katori rajma and 1 katori rice. Check again."><span class="n">Rajma chawal</span><span class="p">1 katori each</span></a>
+    <button class="uchip" role="listitem" aria-label="Dal roti, 1 katori dal and 2 roti. Check again."><span class="n">Dal roti</span><span class="p">1 katori, 2 roti</span></button>
+    <button class="uchip" role="listitem" aria-label="Khichdi, 1½ katori. Check again."><span class="n">Khichdi</span><span class="p">1½ katori</span></button>
+    <a class="uchip" role="listitem" href="verdict-go.dc.html" aria-label="Idli sambar, 2 idli and 1 katori sambar. Check again."><span class="n">Idli sambar</span><span class="p">2 idli, 1 katori</span></a>
+  </div>
+
+  <a class="ls-photo" href="camera.dc.html">
+    <span class="cam" aria-hidden="true"><i class="i i-camera s24 b"></i></span>
+    <span class="grow"><span class="hl" style="display:block">Take a photo</span><span class="sub c-ink2" style="display:block">Point at your plate or thali</span></span>
+    <i class="i i-chev-r s16 chev"></i>
+  </a>
+
+  <div class="grp ls-grp">
+    <a class="r ti" href="voice.dc.html"><span class="tile"><i class="i i-mic s20"></i></span><span class="t bd">Say it</span><span class="v" style="font-size:15px">Hold to speak</span></a>
+    <a class="r ti" href="barcode.dc.html"><span class="tile"><i class="i i-barcode s20"></i></span><span class="t bd">Scan a packet</span><i class="i i-chev-r s16 chev"></i></a>
+    <a class="r ti" href="menu.dc.html"><span class="tile"><i class="i i-menucard s20"></i></span><span class="t bd">Restaurant menu</span><i class="i i-chev-r s16 chev"></i></a>
+    <a class="r ti" href="kitchen.dc.html"><span class="tile"><i class="i i-book s20"></i></span><span class="t bd">From my recipes</span><i class="i i-chev-r s16 chev"></i></a>
+    <button class="r ti"><span class="tile"><i class="i i-qbubble s20"></i></span><span class="t bd">Ask a question</span><i class="i i-chev-r s16 chev"></i></button>
+    <a class="r ti" href="search.dc.html"><span class="tile"><i class="i i-search s20"></i></span><span class="t bd">Search dishes</span><i class="i i-chev-r s16 chev"></i></a>
+  </div>
+  <p class="sf" style="margin:10px 20px 0">1 full check left today. Safety checks always run.</p>
+</section>
+<!--home-->
+</main>

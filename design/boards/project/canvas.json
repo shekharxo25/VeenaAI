@@ -1,0 +1,977 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-29T00:30:50Z"
+ },
+ "title": "VeenaAI iOS design v2",
+ "launch": {
+  "view": "canvas",
+  "page": "system"
+ },
+ "pages": [
+  {
+   "id": "system",
+   "name": "Design system"
+  },
+  {
+   "id": "firstrun",
+   "name": "First run"
+  },
+  {
+   "id": "today",
+   "name": "Today"
+  },
+  {
+   "id": "check",
+   "name": "Check a meal"
+  },
+  {
+   "id": "kitchen",
+   "name": "Kitchen"
+  },
+  {
+   "id": "health",
+   "name": "Health"
+  },
+  {
+   "id": "family",
+   "name": "Family and account"
+  },
+  {
+   "id": "platform",
+   "name": "Widgets and lock screen"
+  },
+  {
+   "id": "modes",
+   "name": "Dark, Hindi, AX5"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "VeenaAI design v2",
+   "page": "system",
+   "is_interactive": true
+  },
+  "sys-colour.dc.html": {
+   "x": 1520,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "Colour: steel plate",
+   "page": "system"
+  },
+  "sys-type.dc.html": {
+   "x": 3040,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "Type: Anek and Hind",
+   "page": "system"
+  },
+  "sys-components.dc.html": {
+   "x": 4560,
+   "y": 300,
+   "w": 1440,
+   "h": 900,
+   "title": "Components",
+   "page": "system"
+  },
+  "sys-motion.dc.html": {
+   "x": 0,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "Motion",
+   "page": "system"
+  },
+  "sys-flow.dc.html": {
+   "x": 1520,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "First run: what each screen gives",
+   "page": "system"
+  },
+  "sys-permissions.dc.html": {
+   "x": 3040,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "Permissions and notifications",
+   "page": "system"
+  },
+  "sys-rhythm.dc.html": {
+   "x": 4560,
+   "y": 1320,
+   "w": 1440,
+   "h": 900,
+   "title": "Rhythm: a streak rebuilt",
+   "page": "system"
+  },
+  "welcome.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Welcome",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "who.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Who is this for",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "conditions.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Conditions",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "first-check.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "First check",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "medicines.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Medicines (first run)",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "camera-ask.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Camera, before asking",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "labs.dc.html": {
+   "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Lab report, reading",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "labs-confirm.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Check what we read",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "targets.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Doctor's targets",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "habits.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Food habits",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "budgets.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Your daily budgets",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "notify-ask.dc.html": {
+   "x": 1880,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Reminders, before asking",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "plans.dc.html": {
+   "x": 2350,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Plans",
+   "page": "firstrun",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "today.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Today",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "today-scrolled.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Today, scrolled",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "nutrient.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Potassium",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "day-summary.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Thursday",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "week.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Last 7 days",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "rhythm.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Rhythm",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "logged.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Today: lunch logged",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "today-empty.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Today, nothing logged",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "offline.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Today, offline",
+   "page": "today",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "log-sheet.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Log sheet",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "camera.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Camera",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "portion.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Confirm dish and portion",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "voice.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Voice log",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "voice-confirm.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Voice log: confirm",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "barcode.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Packet label",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "menu.dc.html": {
+   "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Menu results",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "search.dc.html": {
+   "x": 3290,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Search dishes",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-go.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: Go ahead",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-less.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: Have less",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-breakdown.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: every condition",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "swaps.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Safer swaps",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-skip.dc.html": {
+   "x": 1880,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: Skip today",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "ask-first.dc.html": {
+   "x": 2350,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: Ask first",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "urgent.dc.html": {
+   "x": 2820,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Urgent help",
+   "page": "check",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "kitchen.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Kitchen",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "recipe.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Recipe: Rajma masala",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "recipe-off.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Recipe: kidney edits off",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "cooking.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Cooking mode",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "week-plan.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Week plan",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "shopping.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Shopping list",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "family-meal.dc.html": {
+   "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Family meal",
+   "page": "kitchen",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "health.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Health",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "lab-result.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Lab result: Potassium",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "lab-review.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Check what we read",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "scan-error.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Lab scan error",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "medicines-list.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Medicines",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "medicine.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Medicine: Telmisartan",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "health-conditions.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Conditions (Health)",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "visit-prep.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Visit with Dr Mehta",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "readings.dc.html": {
+   "x": 1410,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Readings",
+   "page": "health",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "family.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Family",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "caregiver.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Mummy's today",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "alerts.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Alerts",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "sharing.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Sharing with Priya",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "settings.dc.html": {
+   "x": 0,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Settings",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "privacy.dc.html": {
+   "x": 470,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Privacy and data",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "evidence.dc.html": {
+   "x": 940,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "About the evidence",
+   "page": "family",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "widgets.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Home screen widgets",
+   "page": "platform",
+   "radius": 44
+  },
+  "lock-screen.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Lock screen",
+   "page": "platform",
+   "radius": 44
+  },
+  "live-activity.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Live Activity: cooking timer",
+   "page": "platform",
+   "radius": 44
+  },
+  "today-dark.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Today, dark",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-dark.dc.html": {
+   "x": 470,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: Have less, dark",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "recipe-dark.dc.html": {
+   "x": 940,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Recipe card, dark",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "today-hi.dc.html": {
+   "x": 1410,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "आज (हिन्दी)",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-hi.dc.html": {
+   "x": 1880,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict: Have less, Hindi",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-hi-ax3.dc.html": {
+   "x": 2350,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Hindi verdict at AX3 text size",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "verdict-ax5.dc.html": {
+   "x": 2820,
+   "y": 300,
+   "w": 390,
+   "h": 844,
+   "title": "Verdict at AX5 text size",
+   "page": "modes",
+   "radius": 44,
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "sys-colour.dc.html",
+  "sys-type.dc.html",
+  "sys-components.dc.html",
+  "sys-motion.dc.html",
+  "sys-flow.dc.html",
+  "sys-permissions.dc.html",
+  "sys-rhythm.dc.html",
+  "welcome.dc.html",
+  "who.dc.html",
+  "conditions.dc.html",
+  "first-check.dc.html",
+  "medicines.dc.html",
+  "camera-ask.dc.html",
+  "labs.dc.html",
+  "labs-confirm.dc.html",
+  "targets.dc.html",
+  "habits.dc.html",
+  "budgets.dc.html",
+  "notify-ask.dc.html",
+  "plans.dc.html",
+  "today.dc.html",
+  "today-scrolled.dc.html",
+  "nutrient.dc.html",
+  "day-summary.dc.html",
+  "week.dc.html",
+  "rhythm.dc.html",
+  "logged.dc.html",
+  "today-empty.dc.html",
+  "offline.dc.html",
+  "log-sheet.dc.html",
+  "camera.dc.html",
+  "portion.dc.html",
+  "voice.dc.html",
+  "voice-confirm.dc.html",
+  "barcode.dc.html",
+  "menu.dc.html",
+  "search.dc.html",
+  "verdict-go.dc.html",
+  "verdict-less.dc.html",
+  "verdict-breakdown.dc.html",
+  "swaps.dc.html",
+  "verdict-skip.dc.html",
+  "ask-first.dc.html",
+  "urgent.dc.html",
+  "kitchen.dc.html",
+  "recipe.dc.html",
+  "recipe-off.dc.html",
+  "cooking.dc.html",
+  "week-plan.dc.html",
+  "shopping.dc.html",
+  "family-meal.dc.html",
+  "health.dc.html",
+  "lab-result.dc.html",
+  "lab-review.dc.html",
+  "scan-error.dc.html",
+  "medicines-list.dc.html",
+  "medicine.dc.html",
+  "health-conditions.dc.html",
+  "visit-prep.dc.html",
+  "readings.dc.html",
+  "family.dc.html",
+  "caregiver.dc.html",
+  "alerts.dc.html",
+  "sharing.dc.html",
+  "settings.dc.html",
+  "privacy.dc.html",
+  "evidence.dc.html",
+  "widgets.dc.html",
+  "lock-screen.dc.html",
+  "live-activity.dc.html",
+  "today-dark.dc.html",
+  "verdict-dark.dc.html",
+  "recipe-dark.dc.html",
+  "today-hi.dc.html",
+  "verdict-hi.dc.html",
+  "verdict-hi-ax3.dc.html",
+  "verdict-ax5.dc.html"
+ ],
+ "notes": {
+  "system-title": {
+   "x": 0,
+   "y": 0,
+   "text": "VeenaAI iOS design v2: the system",
+   "kind": "title1",
+   "maxW": 6000,
+   "page": "system"
+  },
+  "firstrun-title": {
+   "x": 0,
+   "y": 0,
+   "text": "First run: give before you ask",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "firstrun"
+  },
+  "today-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Today: the plate, the day, the rhythm",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "today"
+  },
+  "check-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Check a meal: photo, voice, label, menu, search, verdict",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "check"
+  },
+  "kitchen-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Kitchen: recipes with the kitchen's edits in pen",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "kitchen"
+  },
+  "health-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Health: conditions, medicines, labs, the doctor",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "health"
+  },
+  "family-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Family, plans, settings and privacy",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "family"
+  },
+  "platform-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Widgets, Live Activity and the lock screen",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "platform"
+  },
+  "modes-title": {
+   "x": 0,
+   "y": 0,
+   "text": "Every person, every mode: dark, Hindi and the largest text",
+   "kind": "title1",
+   "maxW": 3210,
+   "page": "modes"
+  },
+  "system-read": {
+   "x": 6080,
+   "y": 300,
+   "w": 520,
+   "page": "system",
+   "fill": "gray",
+   "text": "How to read this canvas\n\nPages run top to bottom through the product: first run, Today, checking a meal, Kitchen, Health, Family, the lock screen, then dark, Hindi and the largest text size.\n\nPress Play on any phone screen to click through it like the app.\n\nEvery phone screen has a Theme tweak (light or dark).\n\nAll nutrient values, lab values, limits and medicine rules are illustrative sample data, not clinical fact.\n\nThe written spec is DESIGN.md in the repository."
+  }
+ },
+ "designSystems": []
+}
