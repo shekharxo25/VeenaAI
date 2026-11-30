@@ -211,16 +211,19 @@ Every glyph is also drawn with a 1.5 pt edge in its text colour, so the silhouet
 | Role | Latin | Devanagari | Why |
 |---|---|---|---|
 | Titles, numbers, the verdict word | Anek Latin | Anek Devanagari | One family designed in India with true Devanagari partners. Slightly condensed widths fit long Hindi titles; `tnum` gives tabular figures |
-| Body, lists, buttons | Hind | Hind (Devanagari) | Indian Type Foundry; designed for both scripts with matched x-height and rhythm |
+| Body, lists, buttons | Martel Sans | Martel Sans (Devanagari) | A humanist sans with calligraphic stress and open letters, in both scripts from one hand (Dan Reynolds). It reads like a letter from a person, where Hind read like a form. Slightly wider than Hind, so wrapping is checked on every screen |
+| Handwritten moments only | Kalam | Kalam (Devanagari) | Indian Type Foundry's handwriting face. Used only where a person's hand is the meaning: the kitchen's pen edits on recipes ("for kidney health") and a limit the doctor wrote ("Under 2,000 mg a day", the corrected 2,000 mg on budgets). Never for anything the person must act on, never below 16 pt, always in `pen` |
 
 Files (OFL 1.1, bundled with their licences in `DesignSystem/Resources/Fonts/` and registered under `UIAppFonts`):
 - `AnekLatin[wdth,wght].ttf` (variable; set width 90 and weights 400, 500, 600 via font variation attributes) or the static instances `AnekLatin_SemiCondensed-Regular/Medium/SemiBold.ttf` if the variable route adds launch cost. Verified: the font carries `tnum`, `case`, `zero`, the ₹ sign and a true minus; default digits are proportional, so `.monospacedDigit()` is required on every changing number.
 - `AnekDevanagari-Regular/Medium/SemiBold.ttf`.
-- `Hind-Regular/Medium/SemiBold.ttf`.
+- `MartelSans-Regular/SemiBold/Bold/ExtraBold.ttf`. Martel has no medium, so text roles map one step up: regular stays Regular, medium uses SemiBold, semibold uses Bold. At the same size its SemiBold weighs what Hind's Medium did, so the hierarchy is unchanged.
+- `Kalam-Regular.ttf`.
+- All of them, with their licences, are in `design/fonts/`.
 
 ### 4.2 Scale
 
-Every style maps to a `Font.TextStyle` with `relativeTo:` so it scales to AX5. No fixed sizes in views. Weights: 400 and 500 for text, 600 for titles and the one figure that matters. Nothing at 700 or above. Sentence case everywhere; no all-caps, no letter-spaced labels, no italics for emphasis.
+Every style maps to a `Font.TextStyle` with `relativeTo:` so it scales to AX5. No fixed sizes in views. Weights: Regular and SemiBold for text (Bold only for `headline`), Anek 600 for titles and 650 for the stamped figure. Nothing heavier. Sentence case everywhere; no all-caps, no letter-spaced labels, no italics for emphasis.
 
 | Token | Default size / leading | Family, weight | relativeTo | Tracking | Use |
 |---|---|---|---|---|---|
@@ -228,17 +231,18 @@ Every style maps to a `Font.TextStyle` with `relativeTo:` so it scales to AX5. N
 | `largeTitle` | 34 / 38 | Anek 600 | .largeTitle | −0.4 | Screen titles, the verdict word |
 | `title` | 28 / 32 | Anek 600 | .title | −0.3 | Recipe name, first-run headings |
 | `title2` | 22 / 27 | Anek 600 | .title2 | −0.2 | Card titles, dish names |
-| `headline` | 17 / 23 | Hind 600 | .headline | 0 | Row titles that matter, "Decided by" |
-| `body` | 17 / 25 | Hind 400 | .body | 0 | Default text |
-| `bodyEmph` | 17 / 25 | Hind 500 | .body | 0 | Pen edits, emphasis without italics |
-| `callout` | 16 / 23 | Hind 400 | .callout | 0 | Reasons, helper text in cards |
-| `subheadline` | 15 / 21 | Hind 400 | .subheadline | 0 | Secondary row text, dates |
-| `footnote` | 13 / 18 | Hind 400 | .footnote | 0 | Sources, edit captions |
-| `caption` | 12 / 16 | Hind 500 | .caption | +0.1 | The floor. Katori labels, chart axes |
+| `headline` | 17 / 23 | Martel Sans Bold | .headline | 0 | Row titles that matter, "Decided by" |
+| `body` | 17 / 25 | Martel Sans Regular | .body | 0 | Default text |
+| `bodyEmph` | 17 / 25 | Martel Sans SemiBold | .body | 0 | Pen edits, emphasis without italics |
+| `callout` | 16 / 23 | Martel Sans Regular | .callout | 0 | Reasons, helper text in cards |
+| `subheadline` | 15 / 21 | Martel Sans Regular | .subheadline | 0 | Secondary row text, dates |
+| `footnote` | 13 / 18 | Martel Sans Regular | .footnote | 0 | Sources |
+| `caption` | 12 / 16 | Martel Sans SemiBold | .caption | +0.1 | The floor. Katori labels, chart axes |
+| `hand` | 16 / 20 and up | Kalam Regular, `pen` | .callout | 0 | Edit captions on recipes ("for kidney health"), a limit the doctor wrote. Nothing else |
 | `number` | inherits size | Anek 500, tnum | inherits | 0 | Every value with a unit |
-| `figure` | 40 to 52 | Anek 650, width 75 %, tnum | .largeTitle ×1.2 | −0.2 | The stamped figure: hero numbers only (plate centre, room left for the next meal, nutrient detail, a lab result). Unit beside it in Hind 500, 15, `ink2` |
+| `figure` | 40 to 52 | Anek 650, width 75 %, tnum | .largeTitle ×1.2 | −0.2 | The stamped figure: hero numbers only (plate centre, room left for the next meal, nutrient detail, a lab result). Unit beside it in Martel Sans SemiBold, 15, `ink2` |
 
-Hindi: Anek Devanagari and Hind at the same point sizes, line height ×1.2 (body 17 / 30). Test every screen in Hindi at AX3 and fix clipping; `Text` never gets `lineLimit(1)` on Hindi strings without a `minimumScaleFactor` floor of 0.9 and a tested fallback layout.
+Hindi: Anek Devanagari and Martel Sans at the same point sizes, line height ×1.2 (body 17 / 30). Test every screen in Hindi at AX3 and fix clipping; `Text` never gets `lineLimit(1)` on Hindi strings without a `minimumScaleFactor` floor of 0.9 and a tested fallback layout.
 
 Numbers: one format everywhere. Thousands use Indian grouping in both languages (1,200; 12,000; 1,20,000). Units follow the number with a space (520 mg, 7.4 %, 5.2 mmol/L). Ranges use "to" in prose ("1 to 1½ katori") and an en dash only in tables (3.5–5.0). Fractions of household measures use ½, ¼, ¾. Latin digits in both languages; Devanagari digits are a later setting if research asks for it.
 
@@ -254,8 +258,10 @@ public enum VNFont {
     public static let title      = anek(28, .semibold, relativeTo: .title)
     public static let title2     = anek(22, .semibold, relativeTo: .title2)
     public static let figure     = anek(52, .semibold, relativeTo: .largeTitle)
-    public static let headline   = Font.custom("Hind-SemiBold", size: 17, relativeTo: .headline)
-    public static let body       = Font.custom("Hind-Regular",  size: 17, relativeTo: .body)
+    public static let headline   = Font.custom("MartelSans-Bold",     size: 17, relativeTo: .headline)
+    public static let body       = Font.custom("MartelSans-Regular",  size: 17, relativeTo: .body)
+    public static let bodyEmph   = Font.custom("MartelSans-SemiBold", size: 17, relativeTo: .body)
+    public static let hand       = Font.custom("Kalam-Regular",       size: 17, relativeTo: .callout)
     // ...callout, subheadline, footnote, caption likewise
 }
 
@@ -263,7 +269,7 @@ public enum VNFont {
 Text(value, format: .number).font(VNFont.title2).monospacedDigit()
 ```
 
-The Devanagari cascade is set once with `UIFontDescriptor` cascade lists so a mixed English and Hindi string picks Anek Devanagari or Hind for Devanagari runs without per-view work.
+The Devanagari cascade is set once with `UIFontDescriptor` cascade lists so a mixed English and Hindi string picks Anek Devanagari or Martel Sans for Devanagari runs without per-view work.
 
 ---
 

@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">'
-         '<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;family=Hind:wght@400;500;600&amp;display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..600&amp;family=Anek+Devanagari:wght@400..600&amp;display=swap" rel="stylesheet">')
 
 TABS = {
     'en': [('today', 'Today', 'plate', 'today.dc.html'), ('kitchen', 'Kitchen', 'pan', 'kitchen.dc.html'),
